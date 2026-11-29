@@ -63,5 +63,6 @@ window.NH_TIME_GALLERY = {
   58: { unit: "induan", note: "Lystrosaurus in the Karoo, about 250 Ma, just after the end-Permian extinction." },
   59: { unit: "ypresian", note: "Gastornis in a subtropical forest in what is now Wyoming, about 52 Ma." },
   60: { unit: "hauterivian", note: "Amargasaurus on a Patagonian floodplain. At about 129 Ma on this chart, that date falls in the Hauterivian." },
-  61: { unit: "selandian", note: "Titanoboa in a Paleocene swamp in what is now northern Colombia, about 60 Ma. On this chart that date falls in the Selandian, within the Paleocene epoch of the Paleogene." }
+  61: { unit: "selandian", note: "Titanoboa in a Paleocene swamp in what is now northern Colombia, about 60 Ma. On this chart that date falls in the Selandian, within the Paleocene epoch of the Paleogene." },
+  62: { unit: "chattian", note: "Pelagornis sandersi off a South Carolina coast, about 25 Ma. The type comes from the Chandler Bridge Formation, which is late Oligocene (Chattian)." }
 };
