@@ -1,0 +1,463 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+{% include head-layout.html %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbital precession and sun-synchronous orbits — Steven Philley</title>
+<meta name="description" content="Sun-synchronous desk. dΩ/dt = −(3/2) n J2 (R_E/p)^2 cos i. At 705 km a circle needs 98.208° to match 360°/365.242 days, 0.9856°/day. USGS states Landsat 8 and 9 at 98.2°. Critical inclination 63.435°. Not a mission.">
+<link rel="canonical" href="https://stevenphilley.com/science/astronomy/sun-synchronous/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steven Philley">
+<meta property="og:title" content="Orbital precession and sun-synchronous orbits">
+<meta property="og:description" content="At 705 km a circle needs 98.208° so the node keeps pace with the mean Sun, 0.9856°/day. USGS states Landsat 8 and 9 at 98.2°. That figure is not substituted. Not a mission.">
+<meta property="og:url" content="https://stevenphilley.com/science/astronomy/sun-synchronous/">
+<meta property="og:image" content="https://stevenphilley.com/publicphotos/img/earthrise.jpg">
+<meta property="og:image:alt" content="Earthrise over the lunar horizon — NASA / Bill Anders">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orbital precession and sun-synchronous orbits">
+<meta name="twitter:description" content="705 km circular needs 98.208° for sun-synchronism. Landsat’s stated 98.2° is not substituted. The node rate is the J2 bulge.">
+<meta name="twitter:image" content="https://stevenphilley.com/publicphotos/img/earthrise.jpg">
+<script src="/js/sp-theme-boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+body{background:var(--base-2,#14161c);color:var(--ink,#e8e6e1)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 88px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.12em);text-transform:uppercase}
+.subnav a{border:1px solid var(--line,#2c303a);padding:7px 12px;color:var(--ink-soft,#9b9a96);text-decoration:none}
+.subnav a:hover,.subnav a[aria-current="page"]{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1)}
+.subnav a[aria-current="page"]{background:color-mix(in srgb,var(--accent,#c8b48a) 12%,transparent)}
+.subnav-phone{display:none}
+.kicker{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.16em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:28px 0 10px}
+h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(44px,9vw,88px);line-height:.88;margin:0}
+.lede{max-width:68ch;margin:16px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-135,13.5px);line-height:var(--lh-prose,1.7);color:var(--ink-soft,#9b9a96)}
+.lede a,.note-schematic a,.why a,.prose a,.refs a,.page-credit a,.glossary a,.scale-note a,.comfort caption a{color:var(--ink,#e8e6e1)}
+.note-schematic{margin:14px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:var(--lh-prose,1.6);color:var(--muted,#63666e);max-width:72ch}
+.band{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.16em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:36px 0 14px;display:flex;align-items:center;gap:14px}
+.band::after{content:"";flex:1;height:1px;background:var(--line,#2c303a)}
+.band.has-help .band-label{min-width:0}
+.help-q{appearance:none;flex:0 0 auto;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));background:transparent;color:var(--accent,#c8b48a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:18px;line-height:1;letter-spacing:0;text-transform:none;cursor:pointer}
+.help-q:hover,.help-q:focus-visible,.help-q[aria-expanded="true"]{border-color:var(--accent,#c8b48a);color:var(--ink,#e8e6e1);outline:none}
+.help-dialog{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;overflow:auto;background:rgba(0,0,0,.62)}
+.help-dialog[hidden]{display:none}
+.help-card{width:min(640px,100%);margin:0 auto;background:var(--base-2,#14161c);border:1px solid var(--line,#2c303a);color:var(--ink,#e8e6e1)}
+.help-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2c303a)}
+.help-head h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:32px;letter-spacing:.06em;margin:0;text-transform:none}
+.help-head button{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:inherit;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;padding:8px 12px;min-height:44px;min-width:44px;cursor:pointer}
+.help-head button:hover,.help-head button:focus-visible{border-color:var(--accent,#c8b48a);color:inherit;outline:none}
+.help-lead{margin:0;padding:10px 14px 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.5;color:var(--muted,#63666e)}
+.help-card h3{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:14px 14px 0}
+.help-card table{width:calc(100% - 28px);margin:4px 14px 0;border-collapse:collapse}
+.help-card caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.help-card th,.help-card td{text-align:left;vertical-align:top;padding:7px 8px 7px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45;font-weight:400}
+.help-card th{width:34%;color:var(--ink,#e8e6e1)}
+.help-card td{color:var(--ink-soft,#9b9a96)}
+.help-foot{height:12px}
+.stage{display:grid;grid-template-columns:minmax(280px,1.25fr) minmax(250px,.75fr);gap:12px;align-items:stretch}
+.diagram{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.28);padding:12px 12px 14px;min-width:0;display:flex;flex-direction:column}
+.diagram .hint{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e);margin:0 0 8px}
+.diagram .hint.strip-label{margin:14px 0 6px}
+.diagram canvas{display:block;width:100%;height:auto;touch-action:manipulation;background:transparent}
+.diagram canvas:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;color:var(--muted,#63666e)}
+.swatch{width:18px;height:0;border-top:2px solid var(--accent,#c8b48a);flex:0 0 auto}
+.swatch.vel{border-top-color:var(--accent-2,#7eb6e8)}
+.swatch.adapt{border-top-style:dashed;border-top-color:var(--accent-2,#7eb6e8)}
+.swatch.now{border-top-color:var(--ink,#e8e6e1)}
+.controls{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.pick-label{margin:2px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e)}
+.slider-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slider-row label{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e);min-width:8.5ch}
+.slider-row input[type="range"]{flex:1 1 140px;min-width:120px;min-height:44px;accent-color:var(--accent,#c8b48a)}
+.slider-row input[type="range"]:focus-visible,.slider-row input[type="number"]:focus-visible,.slider-row select:focus-visible,.presets button:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+.slider-row input[type="number"],.slider-row select{min-height:44px;padding:0 8px;background:transparent;border:1px solid var(--line,#2c303a);color:var(--ink,#e8e6e1);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:16px}
+.slider-row input[type="number"]{width:8.5rem;max-width:100%}
+.slider-row input:disabled{opacity:.45}
+.field-err{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45;color:var(--accent,#c8b48a)}
+.field-err[hidden]{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:var(--ink-soft,#9b9a96);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;padding:10px 12px;min-height:44px;min-width:44px;cursor:pointer;line-height:1.25;text-align:center}
+.presets button:hover,.presets button:focus-visible{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1);outline:none}
+.presets button[aria-pressed="true"]{color:var(--base-2,#14161c);background:var(--ink,#e8e6e1);border-color:var(--ink,#e8e6e1)}
+.scale-note{margin:10px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:1.5;color:var(--ink-soft,#9b9a96)}
+.detail{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:20px 20px 18px;display:flex;flex-direction:column;min-width:0}
+.detail .tier{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.detail h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);letter-spacing:.04em;margin:0 0 8px;line-height:.95}
+.detail .range{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);letter-spacing:.04em;color:var(--accent,#c8b48a);margin:0 0 14px}
+.stats{margin:0 0 12px;padding:0;list-style:none;border-top:1px solid var(--line,#2c303a)}
+.stats li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45}
+.stats .k{color:var(--muted,#63666e);letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.stats .v{color:var(--ink,#e8e6e1);text-align:right}
+.why{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-13,13px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96)}
+.prose{margin-top:8px}
+.prose p{margin:0 0 12px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-13,13px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96);max-width:72ch}
+.prose strong{color:var(--ink,#e8e6e1);font-weight:500}
+.table-wrap{overflow-x:auto;margin:0 0 12px;max-width:72ch;border:1px solid var(--line,#2c303a)}
+.comfort{width:100%;border-collapse:collapse;min-width:560px}
+.comfort caption{caption-side:bottom;padding:8px 10px 10px;text-align:left;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:1.5;color:var(--muted,#63666e)}
+.comfort th,.comfort td{padding:7px 8px;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.4;text-align:left;font-weight:400;color:var(--ink-soft,#9b9a96);white-space:nowrap}
+.comfort th{color:var(--ink,#e8e6e1)}
+.glossary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gloss{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:14px 16px}
+.gloss dt{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.gloss dd{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.6);color:var(--ink-soft,#9b9a96)}
+.gloss-wide{grid-column:1 / -1}
+.refs{margin-top:8px;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:18px 18px 16px}
+.refs h3{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 12px}
+.refs ul{margin:0;padding:0;list-style:none}
+.refs li{padding:8px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.55);color:var(--ink-soft,#9b9a96)}
+.refs li:first-child{border-top:0;padding-top:0}
+.page-credit{margin-top:14px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-105,10.5px);line-height:var(--lh-prose,1.55);color:var(--muted,#63666e);max-width:72ch}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.more a{display:block;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:16px;text-decoration:none;color:inherit}
+.more a:hover{border-color:color-mix(in srgb,var(--accent,#c8b48a) 40%,var(--line,#2c303a))}
+.more .n{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.more h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.04em;margin:0;line-height:1}
+.more p{margin:8px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.55);color:var(--ink-soft,#9b9a96)}
+.dial-link{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line,#2c303a);color:var(--accent,#c8b48a);letter-spacing:0;flex-shrink:0}
+.dial-link:hover,.dial-link:focus-visible{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1);outline:none}
+.dial-link svg{width:14px;height:14px;display:block}
+.top-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media (max-width:899px){
+  .subnav-desk{display:none}
+  .subnav-phone{display:block;margin:18px 0 0}
+  .subnav-phone summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line,#2c303a);padding:0 14px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.12em);text-transform:uppercase;color:var(--ink,#e8e6e1)}
+  .subnav-phone summary::-webkit-details-marker{display:none}
+  .subnav-phone summary:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+  .subnav-phone summary::after{content:"Open";color:var(--accent,#c8b48a);font-size:var(--fs-10,10px)}
+  .subnav-phone[open] summary::after{content:"Close"}
+  .subnav-phone .subnav{margin-top:8px}
+  .help-dialog{padding:12px 10px 24px}
+  .help-head{align-items:flex-start}
+  .help-head h2{font-size:28px}
+  .help-card th,.help-card td{display:block;width:auto}
+  .help-card td{border-top:0;padding-top:2px}
+}
+@media (max-width:860px){
+  .stage,.glossary,.more{grid-template-columns:1fr}
+  .stats li{flex-direction:column;gap:2px}
+  .stats .v{text-align:left}
+}
+</style>
+<noscript>
+<style>
+@media (max-width:899px){
+  .subnav-desk{display:flex !important}
+  .subnav-phone{display:none !important}
+}
+</style>
+</noscript>
+</head>
+<body>
+{% include nav.html %}
+
+<div class="wrap">
+  <div class="sp-subnav">
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <a href="/science/">Science</a>
+      <a href="/science/astronomy/">Astronomy</a>
+      <a href="/science/atmosphere/">Atmosphere</a>
+      <div class="top-tools">
+      <a class="dial-link" href="/circular-calendar.html" aria-label="Annual Dial" title="Annual Dial">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 7.25v5.1l3.35 1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      </div>
+    </div>
+  </div>
+
+<nav class="subnav subnav-desk" aria-label="Astronomy sections">
+    <a href="/science/astronomy/">Solar map</a>
+    <a href="/science/astronomy/moon/">Moon</a>
+    <a href="/science/astronomy/libration/">Libration</a>
+    <a href="/science/astronomy/eclipses/">Eclipses</a>
+    <a href="/science/astronomy/tides/">Tides</a>
+    <a href="/science/astronomy/tidal-locking/">Tidal locking</a>
+    <a href="/science/astronomy/local-sky/">Local sky</a>
+    <a href="/science/astronomy/seasons/">Seasons</a>
+    <a href="/science/astronomy/obliquity/">Obliquity</a>
+    <a href="/science/astronomy/twilight/">Twilight</a>
+    <a href="/science/astronomy/airmass/">Airmass</a>
+    <a href="/science/astronomy/refraction/">Refraction</a>
+    <a href="/science/astronomy/precession/">Precession</a>
+    <a href="/science/astronomy/analemma/">Analemma</a>
+    <a href="/science/astronomy/sundial/">Sundial</a>
+    <a href="/science/astronomy/sidereal/">Sidereal</a>
+    <a href="/science/astronomy/star-trails/">Star trails</a>
+    <a href="/science/astronomy/foucault/">Foucault</a>
+    <a href="/science/astronomy/planet-days/">Planet days</a>
+    <a href="/science/astronomy/synodic/">Synodic</a>
+    <a href="/science/astronomy/retrograde/">Retrograde</a>
+    <a href="/science/astronomy/opposition/">Opposition</a>
+    <a href="/science/astronomy/kepler/">Kepler</a>
+    <a href="/science/astronomy/binary-stars/">Binary stars</a>
+    <a href="/science/astronomy/barycenter/">Barycenter</a>
+    <a href="/science/astronomy/resonances/">Resonances</a>
+    <a href="/science/astronomy/asteroids/">Asteroids</a>
+    <a href="/science/astronomy/escape/">Escape</a>
+    <a href="/science/astronomy/atmospheric-escape/">Gases</a>
+    <a href="/science/astronomy/hohmann/">Hohmann</a>
+    <a href="/science/astronomy/vis-viva/">Vis-viva</a>
+    <a href="/science/astronomy/satellites/">Satellites</a>
+    <a href="/science/astronomy/sun-synchronous/" aria-current="page">Sun-synchronous</a>
+    <a href="/science/astronomy/spin-gravity/">Spin gravity</a>
+    <a href="/science/astronomy/time-dilation/">Time dilation</a>
+    <a href="/science/astronomy/light-time/">Light time</a>
+    <a href="/science/astronomy/link-budget/">Link budget</a>
+    <a href="/science/astronomy/eccentricity/">Eccentricity</a>
+    <a href="/science/astronomy/comets/">Comets</a>
+    <a href="/science/astronomy/interstellar/">Interstellar</a>
+    <a href="/science/astronomy/solar-cycle/">Solar cycle</a>
+    <a href="/science/astronomy/aurora/">Aurora</a>
+    <a href="/science/astronomy/magnetospheres/">Magnetospheres</a>
+    <a href="/science/astronomy/van-allen/">Van Allen</a>
+    <a href="/science/astronomy/cme/">Solar wind</a>
+    <a href="/science/astronomy/parker-spiral/">Parker spiral</a>
+    <a href="/science/astronomy/oberth/">Oberth</a>
+    <a href="/science/astronomy/rocket/">Rocket</a>
+    <a href="/science/astronomy/solar-sail/">Solar sail</a>
+    <a href="/science/astronomy/gravity-assist/">Gravity assist</a>
+    <a href="/science/astronomy/c3/">C3</a>
+    <a href="/science/astronomy/lagrange/">Lagrange</a>
+    <a href="/science/astronomy/roche/">Roche</a>
+    <a href="/science/astronomy/rings/">Rings</a>
+    <a href="/science/astronomy/hill/">Hill</a>
+    <a href="/science/astronomy/angular-size/">Angular size</a>
+    <a href="/science/astronomy/telescope/">Telescope</a>
+    <a href="/science/astronomy/seeing/">Seeing</a>
+    <a href="/science/astronomy/venus/">Venus</a>
+    <a href="/science/astronomy/mercury/">Mercury</a>
+    <a href="/science/astronomy/mars/">Mars</a>
+    <a href="/science/astronomy/jupiter/">Jupiter</a>
+    <a href="/science/astronomy/saturn/">Saturn</a>
+    <a href="/science/astronomy/uranus/">Uranus</a>
+    <a href="/science/astronomy/neptune/">Neptune</a>
+    <a href="/science/astronomy/dwarf-planets/">Dwarf planets</a>
+    <a href="/science/astronomy/ocean-worlds/">Ocean worlds</a>
+    <a href="/science/astronomy/phases/">Phases</a>
+    <a href="/science/astronomy/stars/">Stars</a>
+    <a href="/science/astronomy/magnitude/">Magnitude</a>
+    <a href="/science/astronomy/meteors/">Meteors</a>
+    <a href="/science/astronomy/impacts/">Impacts</a>
+    <a href="/science/astronomy/blackbody/">Blackbody</a>
+    <a href="/science/astronomy/spectra/">Spectra</a>
+    <a href="/science/astronomy/21cm/">21 cm</a>
+    <a href="/science/astronomy/hr/">HR diagram</a>
+    <a href="/science/astronomy/stellar-lifetime/">Stellar lifetime</a>
+    <a href="/science/astronomy/star-formation/">Star formation</a>
+    <a href="/science/astronomy/fusion/">Fusion</a>
+    <a href="/science/astronomy/black-holes/">Black holes</a>
+    <a href="/science/astronomy/accretion/">Accretion</a>
+    <a href="/science/astronomy/compact-stars/">Compact stars</a>
+    <a href="/science/astronomy/supernovae/">Supernovae</a>
+    <a href="/science/astronomy/gravitational-waves/">Gravitational waves</a>
+    <a href="/science/astronomy/pulsars/">Pulsars</a>
+    <a href="/science/astronomy/lensing/">Lensing</a>
+    <a href="/science/astronomy/redshift/">Redshift</a>
+    <a href="/science/astronomy/parallax/">Parallax</a>
+    <a href="/science/astronomy/proper-motion/">Proper motion</a>
+    <a href="/science/astronomy/aberration/">Aberration</a>
+    <a href="/science/astronomy/distance-ladder/">Distance ladder</a>
+    <a href="/science/astronomy/cosmology/">Cosmology</a>
+    <a href="/science/astronomy/cmb/">CMB</a>
+    <a href="/science/astronomy/nearest-stars/">Nearest stars</a>
+    <a href="/science/astronomy/exoplanets/">Exoplanets</a>
+    <a href="/science/astronomy/transit/">Transit</a>
+    <a href="/science/astronomy/radial-velocity/">Radial velocity</a>
+    <a href="/science/astronomy/frost-line/">Frost line</a>
+    <a href="/science/astronomy/habitable-zone/">Habitable zone</a>
+    <a href="/science/astronomy/temperatures/">Temperatures</a>
+    <a href="/science/astronomy/scale-height/">Scale height</a>
+    <a href="/science/astronomy/density/">Density</a>
+    <a href="/science/astronomy/rotation-curve/">Rotation curves</a>
+    <a href="/science/astronomy/galaxy/">Galaxy</a>
+</nav>
+
+  <details class="subnav-phone">
+    <summary>Sections · Sun-synchronous</summary>
+    <nav class="subnav" id="phone-sections" aria-label="Astronomy sections"></nav>
+  </details>
+
+  <p class="kicker">Vol. Science · Astronomy · The node</p>
+  <h1>Orbital precession<br>and sun-synchronous orbits</h1>
+  <p class="lede">Earth’s equator carries a bulge. Averaged around one orbit, that extra mass twists a tilted orbital plane, so the place where the orbit crosses the equator — the node — slides along the equator. The first-order rates, with p = a(1 − e²) and n = √(μ / a³), are <strong>dΩ/dt = −(3/2) n J<sub>2</sub> (R<sub>E</sub>/p)² cos i</strong> and <strong>dω/dt = (3/4) n J<sub>2</sub> (R<sub>E</sub>/p)² (5 cos² i − 1)</strong>. R<sub>E</sub>, μ, and J<sub>2</sub> are the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" rel="noopener" target="_blank">Earth Fact Sheet</a>: 6,378.137 km, 0.39860 × 10<sup>6</sup> km<sup>3</sup>/s<sup>2</sup>, and 1,082.63 × 10<sup>−6</sup>. The mean Sun advances 360° in the sheet’s tropical orbit period, 365.242 days, which is <strong>0.9856°/day</strong>. A circular orbit at <strong>705 km</strong> has semi-major axis 7,083.137 km and needs inclination <strong>98.208°</strong> for the node to keep that pace. <a href="https://www.usgs.gov/landsat-missions/landsat-8" rel="noopener" target="_blank">USGS</a> states Landsat 8 and Landsat 9 at 705 km and <strong>98.2°</strong>, one orbit every 99 minutes. The button loads those stated figures, with e = 0 because the pages do not give an eccentricity. At 98.2° the node moves <strong>0.9847°/day</strong>, the period is <strong>98.88 min</strong>, and the apsidal rate is <strong>−3.1007°/day</strong>. 98.2° and 99 minutes are not substituted. Over one tropical year the mean local time of the node is 1.46 min earlier.</p>
+  <p class="lede">The same arithmetic at other cited orbits: Sentinel-2’s stated 786 km and 98.6° computes a sun-synchronous inclination of 98.544° and a period of 100.58 min. The station button is the cited about 420 km and 51.6°, a prograde orbit whose node regresses at −4.9510°/day. A Molniya button loads the Earth Observatory’s 63.4°, eccentricity 0.722, and 12-hour period. The apsidal rate is exactly zero at <strong>63.435°</strong> and 116.565°, where 5 cos² i − 1 = 0. 63.4° is the round figure. It is not substituted, and at 63.4° the apsidal rate is 0.000358°/day.</p>
+  <p class="note-schematic">Educational calculator. First-order J<sub>2</sub> only. No drag, no Sun, no Moon, and no higher zonal harmonic. Not an orbit determination, not a launch window, and not a prediction of a real pass. Preset altitudes, inclinations, and the Molniya eccentricity are approximate published figures. A stated “99 minutes” or “98.2°” is not written back into the rate. The drawing’s day-0 angle is chosen so a sun-synchronous descending node reads 10:12 a.m. It is not a measured right ascension. The ellipse is a symbol, not to the scale of the radius.</p>
+
+  <div class="band has-help">
+    <span class="band-label">Interactive · altitude or semi-major axis, eccentricity, inclination</span>
+    <button type="button" class="help-q" id="sso-help" aria-haspopup="dialog" aria-controls="sso-help-dialog" aria-expanded="false" aria-label="How this sun-synchronous desk works">?</button>
+  </div>
+
+  <div class="stage">
+    <div class="diagram">
+      <p class="hint" id="orbit-hint">North-pole view · the node line against the mean Sun · tilt of the plane beside it</p>
+      <canvas id="orbit" width="880" height="620" tabindex="0" role="img" aria-label="Earth from the north. The orbital node turns through the year relative to the Sun. A fixed plane is drawn beside the sun-synchronous node."></canvas>
+      <ul class="legend">
+        <li><span class="swatch" aria-hidden="true"></span> This orbit</li>
+        <li><span class="swatch adapt" aria-hidden="true"></span> Sun-synchronous at this a, e</li>
+        <li><span class="swatch now" aria-hidden="true"></span> Fixed plane · no nodal rate</li>
+      </ul>
+      <p class="scale-note" id="clock-note">Day 0.0 of 365.242. This orbit: descending node 10:12 a.m., ascending node 10:12 p.m. The sun-synchronous descending node is 10:12 a.m. Day 0 places a sun-synchronous descending node at 10:12 a.m., the USGS Landsat crossing. That angle is chosen. It is not a measured right ascension.</p>
+
+      <div class="controls">
+        <p class="pick-label">Driver</p>
+        <div class="presets" role="group" aria-label="Which length drives the calculator">
+          <button type="button" id="mode-alt" aria-pressed="true">Mean altitude</button>
+          <button type="button" id="mode-sma" aria-pressed="false">Semi-major axis</button>
+        </div>
+        <p class="pick-label">Cited orbits · approximate · not a catalog</p>
+        <div class="presets" role="group" aria-label="Orbit presets">
+          <button type="button" data-preset="landsat" aria-pressed="true">Landsat 8/9</button>
+          <button type="button" data-preset="sentinel">Sentinel-2</button>
+          <button type="button" data-preset="iss">ISS</button>
+          <button type="button" data-preset="molniya">Molniya</button>
+        </div>
+        <div class="presets">
+          <button type="button" id="set-sso">Set sun-synchronous inclination</button>
+          <button type="button" id="set-crit">Set critical inclination</button>
+          <button type="button" id="play" aria-pressed="true">Pause year</button>
+        </div>
+
+        <div class="slider-row">
+          <label for="alt-num">Altitude</label>
+          <input id="alt-slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Mean altitude slider, kilometres, logarithmic">
+          <input id="alt-num" type="number" min="100" max="60000" step="any" value="705" inputmode="decimal">
+          <span class="pick-label">km · a − R<sub>E</sub></span>
+        </div>
+        <div class="slider-row">
+          <label for="sma-num">Axis a</label>
+          <input id="sma-slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Semi-major axis slider, kilometres, logarithmic" disabled>
+          <input id="sma-num" type="number" min="6478.137" max="66378.137" step="any" value="7083.137" inputmode="decimal" disabled>
+          <span class="pick-label">km</span>
+        </div>
+        <div class="slider-row">
+          <label for="e-num">e</label>
+          <input id="e-slider" type="range" min="0" max="0.95" step="0.001" value="0" aria-label="Eccentricity slider">
+          <input id="e-num" type="number" min="0" max="0.95" step="any" value="0" inputmode="decimal">
+          <span class="pick-label">eccentricity</span>
+        </div>
+        <div class="slider-row">
+          <label for="i-num">i</label>
+          <input id="i-slider" type="range" min="0" max="180" step="0.1" value="98.2" aria-label="Inclination slider, degrees">
+          <input id="i-num" type="number" min="0" max="180" step="any" value="98.2" inputmode="decimal">
+          <span class="pick-label">degrees</span>
+        </div>
+        <div class="slider-row">
+          <label for="day-num">Day</label>
+          <input id="day-slider" type="range" min="0" max="365.242" step="0.1" value="0" aria-label="Day of the tropical year">
+          <input id="day-num" type="number" min="0" max="365.242" step="any" value="0" inputmode="decimal">
+          <span class="pick-label">of 365.242</span>
+        </div>
+        <p class="field-err" id="field-err" hidden>Mean altitude is 100 to 60,000 km. Semi-major axis is that span plus the equatorial radius. Eccentricity is 0 to 0.95. Inclination is 0 to 180°. Day is 0 to 365.242.</p>
+      </div>
+    </div>
+
+    <aside class="detail">
+      <p class="tier" id="d-tier">Node advances east</p>
+      <h2 id="d-name">0.9847°/day</h2>
+      <p class="range" id="d-range">705 km mean · e 0 · 98.2°</p>
+      <ul class="stats">
+        <li><span class="k">Nodal dΩ/dt</span><span class="v" id="s-node">0.9847°/day</span></li>
+        <li><span class="k">Mean Sun</span><span class="v" id="s-sun">0.9856°/day</span></li>
+        <li><span class="k">Apsidal dω/dt</span><span class="v" id="s-ap">−3.1007°/day</span></li>
+        <li><span class="k">Period</span><span class="v" id="s-p">98.88 min</span></li>
+        <li><span class="k">Semi-major axis</span><span class="v" id="s-a">7,083.1 km</span></li>
+        <li><span class="k">Perigee</span><span class="v" id="s-hp">705 km</span></li>
+        <li><span class="k">Apogee</span><span class="v" id="s-ha">705 km</span></li>
+        <li><span class="k">Sun-synchronous i</span><span class="v" id="s-sso">98.208°</span></li>
+        <li><span class="k">Local time, one year</span><span class="v" id="s-walk">1.46 min earlier</span></li>
+      </ul>
+      <p class="why" id="d-why">At 705 km mean altitude, e = 0, i = 98.2°, the node moves 0.9847°/day. The mean Sun moves 0.9856°/day, which is 360° divided by the fact sheet’s 365.242-day tropical orbit period. The inclination that matches the mean Sun, at this semi-major axis and eccentricity, is 98.208°. Over one tropical year the mean local time of the ascending node is 1.46 min earlier. Inclination is past 90°, so cos i is negative and the nodal rate is eastward, the direction the mean Sun travels. The apsidal rate is zero at 63.435° and 116.565°, where 5 cos² i − 1 = 0. The familiar 63.4° is a round figure for the prograde root. It is not substituted. USGS states Landsat 8 and Landsat 9 at 705 km and 98.2°, one orbit every 99 minutes, and an equatorial crossing of 10:12 a.m. ± 5 minutes. This period is 98.88 min. The stated 98.2° and the 99 minutes are not substituted. The source does not give an eccentricity, so the button is circular.</p>
+    </aside>
+  </div>
+
+  <p class="band">Why the bulge turns the plane</p>
+  <div class="prose">
+    <p><strong>The equator is the heavy part.</strong> Earth is wider at the equator than through the poles. A satellite on a tilted orbit is tugged a little harder when it is nearer that belt of extra mass. Over a whole revolution the tugs do not, at this first order, change the inclination. They twist the orbital angular momentum around Earth’s axis. The line where the orbit crosses the equator, the line of nodes, slides along the equator. That slide is dΩ/dt. The sign is built in: the factor is −cos i. Below 90°, cos i is positive and the node moves west, against Earth’s spin. That westward slide is the regression of the nodes.</p>
+    <p><strong>Sun-synchronous means the node keeps the Sun’s pace.</strong> The mean Sun’s right ascension advances once around the sky in one tropical year. The fact sheet prints that year as 365.242 days, so the rate is 360/365.242 = 0.9856°/day eastward. Set dΩ/dt equal to that rate and solve for i. Because the formula carries a minus sign, cos i has to be negative, so i has to be greater than 90°. The orbit is retrograde: the satellite moves against Earth’s spin, and the node moves with the Sun. A prograde orbit’s node runs the other way. No choice of altitude makes a prograde orbit sun-synchronous under this term. At 705 km the matching inclination is 98.208°, eight degrees past the pole. Higher up, the bulge’s lever is weaker, so the orbit has to lean further past 90° to keep the same rate. High enough, and even a due-retrograde orbit cannot keep up. The Molniya ellipse on this page is in that regime: the card says none.</p>
+    <p><strong>Local time of the ascending node is a clock, not a second formula.</strong> The ascending node is the south-to-north equator crossing. The local solar time on the ground under that crossing is the local time of the ascending node. The descending node, half an orbit later, is twelve hours away on that same clock. If the angle between the node and the mean Sun stays fixed, the clock does not walk through the year. Shadows and the Sun’s elevation at the crossing stay in the same season-to-season pattern. USGS states Landsat 8 and Landsat 9 cross the equator at 10:12 a.m. ± 5 minutes. That is the descending node, so the ascending-node time is about 10:12 p.m. ESA’s Sentinel-2 document picks 10:30 at the descending node as a compromise between sunlight and cloud. The drawing starts a sun-synchronous descending node at 10:12 a.m. so the picture can be compared with the Landsat sentence. The angle is chosen. It is not the satellite’s measured right ascension, and the equation of time is not in it.</p>
+    <p><strong>Earth-observing missions want that repeating light.</strong> <a href="https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/" rel="noopener" target="_blank">NASA Earth Observatory</a> puts it plainly: a sun-synchronous orbit crosses the equator at approximately the same local time each day, so the angle between the Sun and the surface stays about as consistent as the season allows, and a change in the picture is easier to read as a change on the ground. Landsat and Sentinel-2 are the morning examples on the buttons. The same page notes that the path is narrow and that drag and third-body tugs take a satellite out of it, so operators adjust. This desk does not model those adjustments. The <a href="/science/astronomy/satellites/">satellites</a> desk is the two-body circle with no J2 at all. Its ground track has no extra nodal drift. The drift is this page.</p>
+    <p><strong>Critical inclination is a different zero.</strong> The apsidal rate vanishes when 5 cos² i − 1 = 0, so cos² i = 1/5, and i = arccos(1/√5) = arcsin(√(4/5)). That is 63.435° and, on the retrograde side, 116.565°. Perigee then stops sliding around the orbit. A Molniya orbit uses the prograde root so apogee stays over high latitudes, where a geostationary satellite, parked over the equator, looks down at a poor angle. NASA Earth Observatory states the type as inclination 63.4°, eccentricity 0.722, and a 12-hour period. The button loads those three. The semi-major axis is this page’s GM solved for 12 hours, 26,610.2 km, and the altitudes fall out of that ellipse: perigee 1,019.5 km, apogee 39,444.6 km. The Observatory does not print those altitudes. At the stated 63.4° the apsidal rate is 0.000358°/day, not zero. The <a href="/science/astronomy/precession/">precession</a> desk is a different twist: Earth’s axis, the equinox, and the pole star. Not this node.</p>
+  </div>
+
+  <p class="band">Terms</p>
+  <dl class="glossary">
+    <div class="gloss"><dt>Node</dt><dd>The line where the orbital plane cuts the equator. Ω is the right ascension of the ascending node, the south-to-north crossing, measured from the equinox. dΩ/dt is how fast that line slides.</dd></div>
+    <div class="gloss"><dt>J2</dt><dd>The zonal harmonic that stands for the equatorial bulge. The fact sheet prints J2 × 10<sup>−6</sup> = 1,082.63, so J2 = 0.00108263. Peet’s lecture uses 0.0010826 in one numerical example. That rounding is not substituted.</dd></div>
+    <div class="gloss"><dt>Semi-latus rectum</dt><dd>p = a(1 − e²). For a circle, p = a. The rates carry (R<sub>E</sub>/p)², so an eccentric orbit at the same semi-major axis feels a stronger bulge term. Mean altitude on this page is a − R<sub>E</sub>, not the perigee height, once e is not zero.</dd></div>
+    <div class="gloss"><dt>Mean Sun</dt><dd>A sun that walks east at a steady 360° per tropical year. The sheet’s tropical orbit period is 365.242 days. 360/365.242 prints as 0.9856°/day. A day in the conversion is 86,400 seconds, the sheet’s 24.0000-hour mean solar day. The equation of time is not added.</dd></div>
+    <div class="gloss"><dt>Critical inclination</dt><dd>63.435° and 116.565°, where the apsidal factor 5 cos² i − 1 is zero. Argument of perigee holds still. Molniya uses the prograde root. The familiar 63.4° is the Earth Observatory’s round figure.</dd></div>
+    <div class="gloss gloss-wide"><dt>Local time of the node</dt><dd>Mean local solar time at the ascending node is 12 h plus (Ω − α<sub>sun</sub>)/15. The descending node is 12 h away. Holding Ω − α<sub>sun</sub> fixed holds the clock. Landsat’s 10:12 a.m. and Sentinel-2’s 10:30 are descending-node times from the operators. The drawing can start on 10:12 a.m. It does not forecast a pass.</dd></div>
+  </dl>
+
+  <div class="refs">
+    <h3>Sources</h3>
+    <ul>
+      <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" rel="noopener" target="_blank">NASA NSSDCA — Earth Fact Sheet</a> — equatorial radius 6,378.137 km; GM 0.39860 × 10<sup>6</sup> km<sup>3</sup>/s<sup>2</sup>; J2 (× 10<sup>−6</sup>) 1,082.63; tropical orbit period 365.242 days; length of day 24.0000 hours. This desk uses those five. The same GM and equatorial radius as the <a href="/science/astronomy/satellites/">satellites</a> desk. 365.2422 is not printed on the sheet and is not used. 360/365.242 is the 0.9856°/day target.</li>
+      <li><a href="https://control.asu.edu/Classes/MAE462/462Lecture13.pdf" rel="noopener" target="_blank">Peet, M. M., MAE 462 Lecture 13, “The Effect of a Non-Spherical Earth”</a> — the averaged nodal rate Ω̇ = −(3/2) n J2 (R<sub>E</sub>/p)² cos i, and the apsidal rate (3/2) n J2 (R<sub>E</sub>/p)² (2 − (5/2) sin² i). That sine form equals (3/4) n J2 (R<sub>E</sub>/p)² (5 cos² i − 1), which is what this page evaluates. Critical inclination arcsin(√(4/5)), printed there as 63.43° or 116.57°. This page prints the unrounded arcsin, 63.435° and 116.565°. His sun-synchronous example uses 365.25 days, 0.9855°/day, and J2 = 0.0010826, and a 695 by 705 km ellipse he evaluates as 98.33°. None of those stand-ins are loaded.</li>
+      <li><a href="https://www.usgs.gov/landsat-missions/landsat-8" rel="noopener" target="_blank">USGS — Landsat 8</a> — sun-synchronous, near-polar, 98.2° inclination, altitude 705 km (438 mi), one orbit every 99 minutes, equatorial crossing 10:12 a.m. ± 5 minutes. The button loads 705 km, e = 0, and 98.2°. The period here is 98.88 min. 99 minutes and 98.2° are not substituted.</li>
+      <li><a href="https://www.usgs.gov/landsat-missions/landsat-9" rel="noopener" target="_blank">USGS — Landsat 9</a> — the same orbit sentences: 98.2°, 705 km, 99 minutes, equatorial crossing 10:12 a.m. ± 5 minutes. One button covers both, because the two pages state the same figures.</li>
+      <li><a href="https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-2/facts-and-figures" rel="noopener" target="_blank">ESA — Sentinel-2 facts and figures</a> — polar, sun-synchronous, altitude 786 km.</li>
+      <li><a href="https://sentinels.copernicus.eu/documents/247904/349490/S2_SP-1322_2.pdf" rel="noopener" target="_blank">ESA SP-1322/2, Sentinel-2</a> — sun-synchronous at 786 km mean altitude, local time of the descending node 10:30. The document calls 10:30 a compromise between cloud and solar illumination. Inclination is not taken from this PDF.</li>
+      <li><a href="https://www.eoportal.org/satellite-missions/copernicus-sentinel-2" rel="noopener" target="_blank">ESA eoPortal — Sentinel-2</a> — sun-synchronous, altitude 786 km, inclination 98.6°, period 101 minutes, 10:30 LTDN. The button loads 786 km, e = 0, and 98.6°. This page’s period is 100.58 min and its sun-synchronous inclination is 98.544°. 98.6° and 101 minutes are not substituted.</li>
+      <li><a href="https://www.nasa.gov/wp-content/uploads/2023/06/lg-2023-05-010-jsc-iss-litho-updates.pdf" rel="noopener" target="_blank">NASA — International Space Station lithograph, 2023</a> — average altitude of about 420 km. The same figure as the satellites desk. The ISS button uses it as a circular altitude. The lithograph’s round speed is not used.</li>
+      <li><a href="https://esrs.jsc.nasa.gov/Tools/orbitTutorial.htm" rel="noopener" target="_blank">NASA Earth Science and Remote Sensing Unit — orbit tutorial</a> — inclination 51.6°. The button loads that inclination. It is not a second altitude.</li>
+      <li><a href="https://wsn.spaceflight.esa.int/docs/Factsheets/1%20ISS%20LR.pdf" rel="noopener" target="_blank">ESA — International Space Station fact sheet</a> — inclination 51.6°, orbital altitude 370–460 km. The band is cited and is not a second preset. The button’s altitude is the lithograph’s about 420 km, inside that band.</li>
+      <li><a href="https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/" rel="noopener" target="_blank">NASA Earth Observatory — Catalog of Earth Satellite Orbits</a> — a sun-synchronous orbit crosses the equator at approximately the same local time each day. The Molniya orbit combines inclination 63.4° with eccentricity 0.722, and each orbit lasts 12 hours, adapted there from Pisacane. The button loads those three and computes the axis. The same catalog says a satellite at a height of 100 km must have inclination 96° to stay sun-synchronous. At 100 km and e = 0 this page computes 95.996°. Their 96° is that rounding and is not substituted. 100 km is not a preset. The catalog’s station inclination 51.6397° is not the button. The button is 51.6°.</li>
+    </ul>
+  </div>
+  <p class="page-credit">Classroom J2 rates. Not a mission. Fact-sheet R<sub>E</sub>, GM, J2, and a tropical year of 365.242 days. At 705 km a circle needs 98.208° to match 0.9856°/day. Landsat’s stated 98.2° gives 0.9847°/day and a period of 98.88 min. Critical inclination is 63.435°. Earthrise preview: NASA / Bill Anders (public domain).</p>
+
+  <p class="band">Keep going</p>
+  <div class="more">
+    <a href="/science/astronomy/satellites/"><p class="n">The circle</p><h3>Satellites</h3><p>Period, speed, and ground track with no J2. The cited 420 km circle is 92.97 min. This page is the nodal drift that desk leaves out.</p></a>
+    <a href="/science/astronomy/vis-viva/"><p class="n">The speed</p><h3>Vis-viva</h3><p>v = √[μ (2/r − 1/a)] on one ellipse. The period here still comes from a alone. The rates also feel e, through p.</p></a>
+    <a href="/science/astronomy/kepler/"><p class="n">The year</p><h3>Kepler</h3><p>P² = a³ for a circular orbit around the Sun. The tropical year on this page is the fact sheet’s 365.242 days, the Sun’s pace the node is trying to match.</p></a>
+    <a href="/science/astronomy/eccentricity/"><p class="n">The shape</p><h3>Eccentricity</h3><p>r<sub>p</sub> = a(1 − e) and r<sub>a</sub> = a(1 + e). The Molniya button is that stretch, with a period of 12 hours.</p></a>
+    <a href="/science/astronomy/precession/"><p class="n">The equinox</p><h3>Precession</h3><p>Earth’s axis, and the pole star it points at. A different precession from this orbital node.</p></a>
+    <a href="/science/astronomy/"><p class="n">Neighborhood</p><h3>Solar map</h3><p>The Sun the node is keeping pace with. Still a schematic.</p></a>
+  </div>
+
+  {% include footer.html %}
+</div>
+
+<div id="sso-help-dialog" class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="sso-help-title" hidden>
+  <div class="help-card">
+    <div class="help-head">
+      <h2 id="sso-help-title">Sun-synchronous desk</h2>
+      <button type="button" data-help-close>Close</button>
+    </div>
+    <p class="help-lead">A classroom calculator for the first-order J2 nodal and apsidal rates, and for the inclination that matches the mean Sun. Not a mission plan.</p>
+    <h3>Controls</h3>
+    <table>
+      <caption>What each control does</caption>
+      <tbody>
+        <tr><th scope="row">Driver</th><td>Mean altitude edits a − R<sub>E</sub> and the semi-major axis follows. Semi-major axis edits a and the mean altitude follows. The idle field stays visible and is disabled. Mean altitude is not perigee height once e is not zero.</td></tr>
+        <tr><th scope="row">Altitude</th><td>100 to 60,000 km. The slider is logarithmic. 705 km is the Landsat figure the page opens on.</td></tr>
+        <tr><th scope="row">Axis</th><td>Equatorial radius plus that altitude span. The Molniya button puts the axis here, because the source states a 12-hour period rather than an altitude.</td></tr>
+        <tr><th scope="row">Eccentricity</th><td>0 to 0.95. p = a(1 − e²). If perigee meets the equatorial radius, the rates are withheld.</td></tr>
+        <tr><th scope="row">Inclination</th><td>0 to 180°. Past 90° the nodal rate is eastward. The sun-synchronous root is on that side.</td></tr>
+        <tr><th scope="row">Presets</th><td>Landsat 8/9, Sentinel-2, ISS, and a Molniya orbit. Each number is an approximate published figure, cited below the drawing. Periods and the sun-synchronous inclination are computed. Round published periods and inclinations are not substituted.</td></tr>
+        <tr><th scope="row">Set inclination</th><td>Sun-synchronous writes the inclination that matches 0.9856°/day at the current a and e. Critical writes 63.435°, where the apsidal rate is zero. If no sun-synchronous inclination exists, that button stays disabled.</td></tr>
+        <tr><th scope="row">Year</th><td>Day 0 to 365.242. Play walks one tropical year in about 20 seconds. The solid node is this orbit. The dashed node is sun-synchronous at the same a and e. The muted node is a plane that does not precess. Left and Right step the day. Shift steps by ten days. If the system asks for reduced motion, the year starts paused.</td></tr>
+        <tr><th scope="row">Phone</th><td>Below 900 pixels the long section row becomes a single Sections control. The site menu is the Menu button in the top bar.</td></tr>
+        <tr><th scope="row">This dialog</th><td>The question mark opens it. Escape closes it. Tab stays inside until you close it. Click the dim page behind the card to close it.</td></tr>
+      </tbody>
+    </table>
+    <div class="help-foot"></div>
+  </div>
+</div>
+
+<script src="/science/astronomy/sun-synchronous/sso.js"></script>
+<script src="/science/astronomy/sun-synchronous/sso-page.js"></script>
+</body>
+</html>
