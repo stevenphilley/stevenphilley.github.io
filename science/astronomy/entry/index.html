@@ -1,0 +1,491 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+{% include head-layout.html %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atmospheric entry and reentry — Steven Philley</title>
+<meta name="description" content="Atmospheric entry desk. β = m/(Cd A). Allen–Eggers a_max = Ve² sin|γ| / (2 e H). Earth at 7.8 km/s, −1.5°, and β = 300 kg/m² is 3.514 g at 61.06 km. Sutton–Graves uses Dec and Braun’s k. Ignores lift, gravity, and curvature. Not for mission design.">
+<link rel="canonical" href="https://stevenphilley.com/science/astronomy/entry/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steven Philley">
+<meta property="og:title" content="Atmospheric entry and reentry">
+<meta property="og:description" content="7.8 km/s at −1.5° and β = 300 kg/m² is 3.514 g at 61.06 km. Heat flux peaks at 70.40 km, 87.97 W/cm². Apollo 4’s model is 31.80 g. The guide’s 8.79 g is not substituted. Not for mission design.">
+<meta property="og:url" content="https://stevenphilley.com/science/astronomy/entry/">
+<meta property="og:image" content="https://stevenphilley.com/publicphotos/img/earthrise.jpg">
+<meta property="og:image:alt" content="Earthrise over the lunar horizon — NASA / Bill Anders">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Atmospheric entry and reentry">
+<meta name="twitter:description" content="Allen–Eggers at 7.8 km/s, −1.5°, β = 300 kg/m²: 3.514 g at 61.06 km. Sutton–Graves heat peaks higher. Not for mission design.">
+<meta name="twitter:image" content="https://stevenphilley.com/publicphotos/img/earthrise.jpg">
+<script src="/js/sp-theme-boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+
+body{background:var(--base-2,#14161c);color:var(--ink,#e8e6e1)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 88px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.12em);text-transform:uppercase}
+.subnav a{border:1px solid var(--line,#2c303a);padding:7px 12px;color:var(--ink-soft,#9b9a96);text-decoration:none}
+.subnav a:hover,.subnav a[aria-current="page"]{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1)}
+.subnav a[aria-current="page"]{background:color-mix(in srgb,var(--accent,#c8b48a) 12%,transparent)}
+.subnav-phone{display:none}
+.kicker{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.16em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:28px 0 10px}
+h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(44px,9vw,88px);line-height:.88;margin:0}
+.lede{max-width:68ch;margin:16px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-135,13.5px);line-height:var(--lh-prose,1.7);color:var(--ink-soft,#9b9a96)}
+.lede a,.note-schematic a,.why a,.prose a,.refs a,.page-credit a,.glossary a,.scale-note a,.comfort caption a{color:var(--ink,#e8e6e1)}
+.note-schematic{margin:14px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:var(--lh-prose,1.6);color:var(--muted,#63666e);max-width:72ch}
+.band{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.16em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:36px 0 14px;display:flex;align-items:center;gap:14px}
+.band::after{content:"";flex:1;height:1px;background:var(--line,#2c303a)}
+.band.has-help .band-label{min-width:0}
+.help-q{appearance:none;flex:0 0 auto;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));background:transparent;color:var(--accent,#c8b48a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:18px;line-height:1;letter-spacing:0;text-transform:none;cursor:pointer}
+.help-q:hover,.help-q:focus-visible,.help-q[aria-expanded="true"]{border-color:var(--accent,#c8b48a);color:var(--ink,#e8e6e1);outline:none}
+.help-dialog{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;overflow:auto;background:rgba(0,0,0,.62)}
+.help-dialog[hidden]{display:none}
+.help-card{width:min(640px,100%);margin:0 auto;background:var(--base-2,#14161c);border:1px solid var(--line,#2c303a);color:var(--ink,#e8e6e1)}
+.help-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2c303a)}
+.help-head h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:32px;letter-spacing:.06em;margin:0;text-transform:none}
+.help-head button{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:inherit;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;padding:8px 12px;min-height:44px;min-width:44px;cursor:pointer}
+.help-head button:hover,.help-head button:focus-visible{border-color:var(--accent,#c8b48a);color:inherit;outline:none}
+.help-lead{margin:0;padding:10px 14px 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.5;color:var(--muted,#63666e)}
+.help-card h3{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:14px 14px 0}
+.help-card table{width:calc(100% - 28px);margin:4px 14px 0;border-collapse:collapse}
+.help-card caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.help-card th,.help-card td{text-align:left;vertical-align:top;padding:7px 8px 7px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45;font-weight:400}
+.help-card th{width:34%;color:var(--ink,#e8e6e1)}
+.help-card td{color:var(--ink-soft,#9b9a96)}
+.help-foot{height:12px}
+.stage{display:grid;grid-template-columns:minmax(280px,1.25fr) minmax(250px,.75fr);gap:12px;align-items:stretch}
+.diagram{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.28);padding:12px 12px 14px;min-width:0;display:flex;flex-direction:column}
+.diagram .hint{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e);margin:0 0 8px}
+.diagram .hint.strip-label{margin:14px 0 6px}
+.diagram canvas{display:block;width:100%;height:auto;touch-action:manipulation;background:transparent}
+.diagram canvas:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;color:var(--muted,#63666e)}
+.swatch{width:18px;height:0;border-top:2px solid var(--accent,#c8b48a);flex:0 0 auto}
+.swatch.vel{border-top-color:var(--accent-2,#7eb6e8)}
+.swatch.adapt{border-top-style:dashed;border-top-color:var(--accent-2,#7eb6e8)}
+.swatch.heat{border-top-style:dashed;border-top-color:var(--accent-2,#7eb6e8)}
+.swatch.now{border-top-color:var(--ink,#e8e6e1)}
+.slider-row select{min-width:8.5rem;background:var(--base-2,#14161c)}
+.controls{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.pick-label{margin:2px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e)}
+.slider-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slider-row label{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e);min-width:8.5ch}
+.slider-row input[type="range"]{flex:1 1 140px;min-width:120px;min-height:44px;accent-color:var(--accent,#c8b48a)}
+.slider-row input[type="range"]:focus-visible,.slider-row input[type="number"]:focus-visible,.slider-row select:focus-visible,.presets button:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+.slider-row input[type="number"],.slider-row select{min-height:44px;padding:0 8px;background:transparent;border:1px solid var(--line,#2c303a);color:var(--ink,#e8e6e1);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:16px}
+.slider-row input[type="number"]{width:8.5rem;max-width:100%}
+.slider-row input:disabled{opacity:.45}
+.field-err{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45;color:var(--accent,#c8b48a)}
+.field-err[hidden]{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:var(--ink-soft,#9b9a96);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;padding:10px 12px;min-height:44px;min-width:44px;cursor:pointer;line-height:1.25;text-align:center}
+.presets button:hover,.presets button:focus-visible{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1);outline:none}
+.presets button[aria-pressed="true"]{color:var(--base-2,#14161c);background:var(--ink,#e8e6e1);border-color:var(--ink,#e8e6e1)}
+.scale-note{margin:10px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:1.5;color:var(--ink-soft,#9b9a96)}
+.detail{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:20px 20px 18px;display:flex;flex-direction:column;min-width:0}
+.detail .tier{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.detail h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);letter-spacing:.04em;margin:0 0 8px;line-height:.95}
+.detail .range{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);letter-spacing:.04em;color:var(--accent,#c8b48a);margin:0 0 14px}
+.stats{margin:0 0 12px;padding:0;list-style:none;border-top:1px solid var(--line,#2c303a)}
+.stats li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45}
+.stats .k{color:var(--muted,#63666e);letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.stats .v{color:var(--ink,#e8e6e1);text-align:right}
+.why{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-13,13px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96)}
+.prose{margin-top:8px}
+.prose p{margin:0 0 12px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-13,13px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96);max-width:72ch}
+.prose strong{color:var(--ink,#e8e6e1);font-weight:500}
+.table-wrap{overflow-x:auto;margin:0 0 12px;max-width:72ch;border:1px solid var(--line,#2c303a)}
+.comfort{width:100%;border-collapse:collapse;min-width:560px}
+.comfort caption{caption-side:bottom;padding:8px 10px 10px;text-align:left;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:1.5;color:var(--muted,#63666e)}
+.comfort th,.comfort td{padding:7px 8px;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.4;text-align:left;font-weight:400;color:var(--ink-soft,#9b9a96);white-space:nowrap}
+.comfort th{color:var(--ink,#e8e6e1)}
+.glossary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gloss{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:14px 16px}
+.gloss dt{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.gloss dd{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.6);color:var(--ink-soft,#9b9a96)}
+.gloss-wide{grid-column:1 / -1}
+.refs{margin-top:8px;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:18px 18px 16px}
+.refs h3{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 12px}
+.refs ul{margin:0;padding:0;list-style:none}
+.refs li{padding:8px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.55);color:var(--ink-soft,#9b9a96)}
+.refs li:first-child{border-top:0;padding-top:0}
+.page-credit{margin-top:14px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-105,10.5px);line-height:var(--lh-prose,1.55);color:var(--muted,#63666e);max-width:72ch}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.more a{display:block;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:16px;text-decoration:none;color:inherit}
+.more a:hover{border-color:color-mix(in srgb,var(--accent,#c8b48a) 40%,var(--line,#2c303a))}
+.more .n{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.more h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.04em;margin:0;line-height:1}
+.more p{margin:8px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.55);color:var(--ink-soft,#9b9a96)}
+.dial-link{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line,#2c303a);color:var(--accent,#c8b48a);letter-spacing:0;flex-shrink:0}
+.dial-link:hover,.dial-link:focus-visible{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1);outline:none}
+.dial-link svg{width:14px;height:14px;display:block}
+.top-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media (max-width:899px){
+  .subnav-desk{display:none}
+  .subnav-phone{display:block;margin:18px 0 0}
+  .subnav-phone summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line,#2c303a);padding:0 14px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.12em);text-transform:uppercase;color:var(--ink,#e8e6e1)}
+  .subnav-phone summary::-webkit-details-marker{display:none}
+  .subnav-phone summary:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+  .subnav-phone summary::after{content:"Open";color:var(--accent,#c8b48a);font-size:var(--fs-10,10px)}
+  .subnav-phone[open] summary::after{content:"Close"}
+  .subnav-phone .subnav{margin-top:8px}
+  .help-dialog{padding:12px 10px 24px}
+  .help-head{align-items:flex-start}
+  .help-head h2{font-size:28px}
+  .help-card th,.help-card td{display:block;width:auto}
+  .help-card td{border-top:0;padding-top:2px}
+}
+@media (max-width:860px){
+  .stage,.glossary,.more{grid-template-columns:1fr}
+  .stats li{flex-direction:column;gap:2px}
+  .stats .v{text-align:left}
+}
+.slider-row select{background:var(--base-2,#14161c)}
+</style>
+<noscript>
+<style>
+@media (max-width:899px){
+  .subnav-desk{display:flex !important}
+  .subnav-phone{display:none !important}
+}
+</style>
+</noscript>
+</head>
+
+<body>
+{% include nav.html %}
+
+<div class="wrap">
+  <div class="sp-subnav">
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <a href="/science/">Science</a>
+      <a href="/science/astronomy/">Astronomy</a>
+      <a href="/science/atmosphere/">Atmosphere</a>
+      <div class="top-tools">
+      <a class="dial-link" href="/circular-calendar.html" aria-label="Annual Dial" title="Annual Dial">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 7.25v5.1l3.35 1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      </div>
+    </div>
+  </div>
+
+<nav class="subnav subnav-desk" aria-label="Astronomy sections">
+
+    <a href="/science/astronomy/">Solar map</a>
+    <a href="/science/astronomy/moon/">Moon</a>
+    <a href="/science/astronomy/libration/">Libration</a>
+    <a href="/science/astronomy/eclipses/">Eclipses</a>
+    <a href="/science/astronomy/tides/">Tides</a>
+    <a href="/science/astronomy/tidal-locking/">Tidal locking</a>
+    <a href="/science/astronomy/local-sky/">Local sky</a>
+    <a href="/science/astronomy/seasons/">Seasons</a>
+    <a href="/science/astronomy/obliquity/">Obliquity</a>
+    <a href="/science/astronomy/twilight/">Twilight</a>
+    <a href="/science/astronomy/airmass/">Airmass</a>
+    <a href="/science/astronomy/refraction/">Refraction</a>
+    <a href="/science/astronomy/precession/">Precession</a>
+    <a href="/science/astronomy/analemma/">Analemma</a>
+    <a href="/science/astronomy/sundial/">Sundial</a>
+    <a href="/science/astronomy/sidereal/">Sidereal</a>
+    <a href="/science/astronomy/star-trails/">Star trails</a>
+    <a href="/science/astronomy/foucault/">Foucault</a>
+    <a href="/science/astronomy/planet-days/">Planet days</a>
+    <a href="/science/astronomy/synodic/">Synodic</a>
+    <a href="/science/astronomy/retrograde/">Retrograde</a>
+    <a href="/science/astronomy/opposition/">Opposition</a>
+    <a href="/science/astronomy/kepler/">Kepler</a>
+    <a href="/science/astronomy/binary-stars/">Binary stars</a>
+    <a href="/science/astronomy/barycenter/">Barycenter</a>
+    <a href="/science/astronomy/resonances/">Resonances</a>
+    <a href="/science/astronomy/asteroids/">Asteroids</a>
+    <a href="/science/astronomy/escape/">Escape</a>
+    <a href="/science/astronomy/atmospheric-escape/">Gases</a>
+    <a href="/science/astronomy/entry/" aria-current="page">Entry</a>
+    <a href="/science/astronomy/hohmann/">Hohmann</a>
+    <a href="/science/astronomy/vis-viva/">Vis-viva</a>
+    <a href="/science/astronomy/satellites/">Satellites</a>
+    <a href="/science/astronomy/sun-synchronous/">Sun-synchronous</a>
+    <a href="/science/astronomy/spin-gravity/">Spin gravity</a>
+    <a href="/science/astronomy/time-dilation/">Time dilation</a>
+    <a href="/science/astronomy/light-time/">Light time</a>
+    <a href="/science/astronomy/link-budget/">Link budget</a>
+    <a href="/science/astronomy/eccentricity/">Eccentricity</a>
+    <a href="/science/astronomy/comets/">Comets</a>
+    <a href="/science/astronomy/interstellar/">Interstellar</a>
+    <a href="/science/astronomy/solar-cycle/">Solar cycle</a>
+    <a href="/science/astronomy/aurora/">Aurora</a>
+    <a href="/science/astronomy/magnetospheres/">Magnetospheres</a>
+    <a href="/science/astronomy/van-allen/">Van Allen</a>
+    <a href="/science/astronomy/cme/">Solar wind</a>
+    <a href="/science/astronomy/parker-spiral/">Parker spiral</a>
+    <a href="/science/astronomy/oberth/">Oberth</a>
+    <a href="/science/astronomy/rocket/">Rocket</a>
+    <a href="/science/astronomy/solar-sail/">Solar sail</a>
+    <a href="/science/astronomy/gravity-assist/">Gravity assist</a>
+    <a href="/science/astronomy/c3/">C3</a>
+    <a href="/science/astronomy/lagrange/">Lagrange</a>
+    <a href="/science/astronomy/roche/">Roche</a>
+    <a href="/science/astronomy/rings/">Rings</a>
+    <a href="/science/astronomy/hill/">Hill</a>
+    <a href="/science/astronomy/angular-size/">Angular size</a>
+    <a href="/science/astronomy/telescope/">Telescope</a>
+    <a href="/science/astronomy/seeing/">Seeing</a>
+    <a href="/science/astronomy/venus/">Venus</a>
+    <a href="/science/astronomy/mercury/">Mercury</a>
+    <a href="/science/astronomy/mars/">Mars</a>
+    <a href="/science/astronomy/jupiter/">Jupiter</a>
+    <a href="/science/astronomy/saturn/">Saturn</a>
+    <a href="/science/astronomy/uranus/">Uranus</a>
+    <a href="/science/astronomy/neptune/">Neptune</a>
+    <a href="/science/astronomy/dwarf-planets/">Dwarf planets</a>
+    <a href="/science/astronomy/ocean-worlds/">Ocean worlds</a>
+    <a href="/science/astronomy/phases/">Phases</a>
+    <a href="/science/astronomy/stars/">Stars</a>
+    <a href="/science/astronomy/magnitude/">Magnitude</a>
+    <a href="/science/astronomy/meteors/">Meteors</a>
+    <a href="/science/astronomy/impacts/">Impacts</a>
+    <a href="/science/astronomy/blackbody/">Blackbody</a>
+    <a href="/science/astronomy/spectra/">Spectra</a>
+    <a href="/science/astronomy/21cm/">21 cm</a>
+    <a href="/science/astronomy/hr/">HR diagram</a>
+    <a href="/science/astronomy/stellar-lifetime/">Stellar lifetime</a>
+    <a href="/science/astronomy/star-formation/">Star formation</a>
+    <a href="/science/astronomy/fusion/">Fusion</a>
+    <a href="/science/astronomy/black-holes/">Black holes</a>
+    <a href="/science/astronomy/accretion/">Accretion</a>
+    <a href="/science/astronomy/compact-stars/">Compact stars</a>
+    <a href="/science/astronomy/supernovae/">Supernovae</a>
+    <a href="/science/astronomy/gravitational-waves/">Gravitational waves</a>
+    <a href="/science/astronomy/pulsars/">Pulsars</a>
+    <a href="/science/astronomy/lensing/">Lensing</a>
+    <a href="/science/astronomy/redshift/">Redshift</a>
+    <a href="/science/astronomy/parallax/">Parallax</a>
+    <a href="/science/astronomy/proper-motion/">Proper motion</a>
+    <a href="/science/astronomy/aberration/">Aberration</a>
+    <a href="/science/astronomy/distance-ladder/">Distance ladder</a>
+    <a href="/science/astronomy/cosmology/">Cosmology</a>
+    <a href="/science/astronomy/cmb/">CMB</a>
+    <a href="/science/astronomy/nearest-stars/">Nearest stars</a>
+    <a href="/science/astronomy/exoplanets/">Exoplanets</a>
+    <a href="/science/astronomy/transit/">Transit</a>
+    <a href="/science/astronomy/radial-velocity/">Radial velocity</a>
+    <a href="/science/astronomy/frost-line/">Frost line</a>
+    <a href="/science/astronomy/habitable-zone/">Habitable zone</a>
+    <a href="/science/astronomy/temperatures/">Temperatures</a>
+    <a href="/science/astronomy/scale-height/">Scale height</a>
+    <a href="/science/astronomy/density/">Density</a>
+    <a href="/science/astronomy/rotation-curve/">Rotation curves</a>
+    <a href="/science/astronomy/galaxy/">Galaxy</a>
+</nav>
+
+  <details class="subnav-phone">
+    <summary>Sections · Entry</summary>
+    <nav class="subnav" id="phone-sections" aria-label="Astronomy sections"></nav>
+  </details>
+
+  <p class="kicker">Vol. Science · Astronomy · The fire</p>
+  <h1>Atmospheric entry<br>and reentry</h1>
+  <p class="lede">A capsule meets the air at kilometres per second. The drag that slows it is written as a ballistic coefficient, <strong>β = m / (C<sub>d</sub> A)</strong>, with <strong>A = π d² / 4</strong> for a circular reference diameter. In an exponential atmosphere, <strong>ρ = ρ<sub>0</sub> exp(−h/H)</strong>, the Allen–Eggers ballistic path keeps a constant flight-path angle and leaves lift, gravity, and curvature out. The flight-path angle on this page is negative below the local horizontal. The closed forms use <strong>s = sin|γ|</strong>. Peak deceleration is <strong>a<sub>max</sub> = V<sub>e</sub>² s / (2 e H)</strong>. It does not contain β. The density there is <strong>ρ = β s / H</strong>, so the altitude is <strong>h = H ln(ρ<sub>0</sub> / ρ)</strong>, and the speed there is <strong>V<sub>e</sub> / √e</strong>. Along that same path the speed is <strong>V(h) = V<sub>e</sub> exp(−ρ(h) H / (2 β s))</strong> and the deceleration is <strong>a = ρ V² / (2 β)</strong>.</p>
+  <p class="lede">Stagnation-point convective heat flux follows the Sutton–Graves relation as Dec and Braun print it, <strong>q = k √(ρ / r<sub>n</sub>) V³</strong>, with q in W/m² when ρ is kg/m³, r<sub>n</sub> is metres, and V is m/s. Their constant is <strong>k = 1.74153×10<sup>−4</sup></strong> for Earth and <strong>k = 1.9027×10<sup>−4</sup></strong> for Mars. A NASA aerothermodynamics short course prints 1.7415×10<sup>−4</sup> for Earth. That shorter figure is not substituted. Venus has no cited k on either page, so the heat-flux curve stays off. On this trajectory the heat flux peaks where <strong>ρ = β s / (3 H)</strong>, at speed <strong>V<sub>e</sub> e<sup>−1/6</sup></strong>. “g” on the card is a / g<sub>0</sub> with <strong>g<sub>0</sub> = 9.80665 m/s²</strong> exactly, the same standard gravity as the <a href="/science/astronomy/rocket/">rocket</a> desk. It is not the fact-sheet surface gravity. The scale height itself is the <a href="/science/astronomy/scale-height/">scale height</a> desk. The speed you need before you ever meet the air is the <a href="/science/astronomy/escape/">escape</a> desk.</p>
+  <p class="lede">The page opens on a typed example, not a spacecraft: Earth, <strong>7.8 km/s</strong>, <strong>−1.5°</strong>, <strong>β = 300 kg/m²</strong>, and a typed nose radius of <strong>1 m</strong>. The card prints <strong>7.800 km/s</strong>. Peak deceleration is <strong>34.46 m/s²</strong>, <strong>3.514 g</strong>, at <strong>61.06 km</strong>, where the density is <strong>9.239×10<sup>−4</sup> kg/m³</strong> and the speed is <strong>4.731 km/s</strong>. Peak heat flux is <strong>879,666 W/m²</strong>, <strong>87.97 W/cm²</strong>, at <strong>70.40 km</strong>. The parts calculator opens beside it and does not drive that β: <strong>500 kg</strong>, <strong>C<sub>d</sub> = 1.2</strong>, diameter <strong>2 m</strong>, area <strong>3.1416 m²</strong>, <strong>β = 132.63 kg/m²</strong>. Those three numbers are typed. They are not a capsule.</p>
+  <p class="lede">The mission buttons load a NASA entry-vehicle guide and leave the deceleration to the formula. <strong>Apollo 4</strong> loads the relative pair, 10.73 km/s and −7.19°, with the guide’s ~340 kg/m² and the 4.66 m nose. This model gives <strong>31.80 g</strong> at <strong>46.69 km</strong>. The guide’s flown peak is 8.79 g, with lift. 8.79 is not substituted, and the inertial pair 11.14 km/s and −6.93° is not substituted. <strong>Stardust</strong> loads 12.45 km/s, the unlabeled −8.23°, β = 60.0 kg/m², and a 0.23 m nose. This model gives <strong>48.96 g</strong> at <strong>60.30 km</strong> and <strong>780.1 W/cm²</strong>. The guide’s 32.89 g and the inertial 12.8 km/s are not substituted. <strong>Pathfinder</strong> loads the inertial pair, 7.26 km/s and −14.06°, with ~61.5 kg/m² and a 0.66 m nose. This model gives <strong>21.83 g</strong> at <strong>27.13 km</strong>. The guide’s 16 g is not substituted. <strong>MSL</strong> loads 5.8 km/s, the unlabeled −16°, the bracketed 146 kg/m², and a 1.125 m nose. This model gives <strong>15.81 g</strong> at <strong>16.23 km</strong>. The guide’s ~9.7 g is not substituted. MSL’s trim L/D is 0.24, so the zero-lift formula is not the flight.</p>
+  <p class="note-schematic">Simplified model for learning, not for mission design. Allen–Eggers ignores lift, gravity, and curvature, and it takes V<sub>e</sub> as the speed where the density has already vanished, not the speed at a 120 km interface. One fact-sheet scale height is used at every altitude. Sutton–Graves here is the cold-wall convective stagnation point only. It is not radiative heating, not a heat-shield thickness, and not a flown peak. The guide’s g and the guide’s W/cm² stay in the references. They are not written back onto the card.</p>
+
+  <div class="band has-help">
+    <span class="band-label">Interactive · β, speed, angle, planet</span>
+    <button type="button" class="help-q" id="entry-help" aria-haspopup="dialog" aria-controls="entry-help-dialog" aria-expanded="false" aria-label="How this atmospheric entry desk works">?</button>
+  </div>
+
+  <div class="stage">
+    <div class="diagram">
+      <p class="hint" id="chart-hint">Earth · altitude upward · curves divided by their peaks</p>
+      <canvas id="chart" width="880" height="520" tabindex="0" role="img" aria-label="Earth entry. Peak deceleration 3.514 g at 61.06 km. Peak heat flux 87.97 W/cm² at 70.40 km."></canvas>
+      <ul class="legend">
+        <li><span class="swatch now" aria-hidden="true"></span> Speed · V / V<sub>e</sub></li>
+        <li><span class="swatch" aria-hidden="true"></span> Deceleration · a / a<sub>max</sub></li>
+        <li><span class="swatch heat" aria-hidden="true"></span> Heat flux · q / q<sub>max</sub></li>
+      </ul>
+      <p class="scale-note" id="scale-note">Marker at the deceleration peak until you move it. Each curve is divided by its own closed-form peak.</p>
+
+      <div class="controls">
+        <p class="pick-label">Presets · one typed example, then the guide</p>
+        <div class="presets" role="group" aria-label="Entry presets">
+          <button type="button" data-preset="example" aria-pressed="true">Typed · 7.8 km/s</button>
+          <button type="button" data-preset="apollo4">Apollo 4</button>
+          <button type="button" data-preset="stardust">Stardust</button>
+          <button type="button" data-preset="pathfinder">Pathfinder</button>
+          <button type="button" data-preset="msl">MSL</button>
+        </div>
+        <p class="pick-label">What drives β</p>
+        <div class="presets" role="group" aria-label="Ballistic coefficient driver">
+          <button type="button" id="mode-beta" aria-pressed="true">Type β</button>
+          <button type="button" id="mode-parts" aria-pressed="false">From mass, C<sub>d</sub>, diameter</button>
+        </div>
+        <div class="slider-row">
+          <label for="planet">Planet</label>
+          <select id="planet" aria-label="Planet atmosphere">
+            <option value="earth" selected>Earth</option>
+            <option value="mars">Mars</option>
+            <option value="venus">Venus</option>
+          </select>
+        </div>
+        <div class="slider-row">
+          <label for="v-num">Speed</label>
+          <input id="v-slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Entry speed, kilometres per second, logarithmic">
+          <input id="v-num" type="number" min="0.5" max="20" step="any" value="7.8" inputmode="decimal">
+          <span class="pick-label">km/s</span>
+        </div>
+        <div class="slider-row">
+          <label for="fpa-num">Angle</label>
+          <input id="fpa-slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Flight-path angle, degrees, negative below the horizontal">
+          <input id="fpa-num" type="number" min="-90" max="-0.05" step="any" value="-1.5" inputmode="decimal">
+          <span class="pick-label">deg</span>
+        </div>
+        <div class="slider-row">
+          <label for="b-num">β</label>
+          <input id="b-slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Ballistic coefficient, kilograms per square metre, logarithmic">
+          <input id="b-num" type="number" min="1" max="20000" step="any" value="300" inputmode="decimal">
+          <span class="pick-label">kg/m²</span>
+        </div>
+        <div class="slider-row">
+          <label for="m-num">Mass</label>
+          <input id="m-slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Mass, kilograms, logarithmic" disabled>
+          <input id="m-num" type="number" min="1" max="20000" step="any" value="500" inputmode="decimal" disabled>
+          <span class="pick-label">kg</span>
+        </div>
+        <div class="slider-row">
+          <label for="cd-num">C<sub>d</sub></label>
+          <input id="cd-slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Drag coefficient" disabled>
+          <input id="cd-num" type="number" min="0.1" max="3" step="any" value="1.2" inputmode="decimal" disabled>
+          <span class="pick-label">—</span>
+        </div>
+        <div class="slider-row">
+          <label for="d-num">Diam.</label>
+          <input id="d-slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Reference diameter, metres, logarithmic" disabled>
+          <input id="d-num" type="number" min="0.1" max="20" step="any" value="2" inputmode="decimal" disabled>
+          <span class="pick-label">m</span>
+        </div>
+        <p class="scale-note" id="parts-note">Not driving. 500 kg, Cd 1.2, diameter 2 m.</p>
+        <div class="slider-row">
+          <label for="rn-num">Nose</label>
+          <input id="rn-slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Nose radius, metres, logarithmic">
+          <input id="rn-num" type="number" min="0.05" max="20" step="any" value="1" inputmode="decimal">
+          <span class="pick-label">m</span>
+        </div>
+        <p class="field-err" id="field-err" hidden>That combination is outside the desk.</p>
+      </div>
+    </div>
+
+    <div class="detail">
+      <p class="tier" id="d-tier">Earth · 8.5 km · ρ0 1.217 kg/m³</p>
+      <h2 id="d-title">3.514 g</h2>
+      <p class="range" id="d-range">Peak deceleration at 61.06 km</p>
+      <ul class="stats" id="d-stats">
+        <li><span class="k">Peak deceleration</span><span class="v">34.46 m/s² · 3.514 g</span></li>
+        <li><span class="k">Altitude of peak deceleration</span><span class="v">61.06 km</span></li>
+        <li><span class="k">Density there</span><span class="v">9.239×10⁻⁴ kg/m³</span></li>
+        <li><span class="k">Speed there</span><span class="v">4.731 km/s</span></li>
+        <li><span class="k">Ballistic coefficient</span><span class="v">300 kg/m²</span></li>
+        <li><span class="k">Peak heat flux</span><span class="v">879,666 W/m² · 87.97 W/cm²</span></li>
+        <li><span class="k">Altitude of peak heat</span><span class="v">70.40 km</span></li>
+        <li><span class="k">Speed there</span><span class="v">6.603 km/s</span></li>
+        <li><span class="k">Nose radius</span><span class="v">1 m</span></li>
+        <li><span class="k">Entry speed</span><span class="v">7.800 km/s</span></li>
+        <li><span class="k">Flight-path angle</span><span class="v">−1.5°</span></li>
+      </ul>
+      <p class="why" id="d-why">Peak deceleration is 34.46 m/s², 3.514 g, at 61.06 km. Heat flux peaks higher, at 70.40 km, because q follows √ρ V³ and the craft is still fast when the air is thin. Simplified model for learning, not for mission design.</p>
+    </div>
+  </div>
+
+  <div class="band">Why the shape, the angle, and the cube</div>
+  <div class="prose">
+    <p><strong>Blunt is a way to spread the fire.</strong> In the Sutton–Graves relation on this page, q falls as 1/√r<sub>n</sub>. A larger nose puts the same shock layer over a wider face, so the stagnation point is not as sharp. Allen’s case for a blunt entry body is the detached bow shock: the hottest gas stands off the wall instead of licking a sharp tip. This desk draws the 1/√r<sub>n</sub> and does not compute a shock standoff. The typed 1 m nose and Apollo 4’s 4.66 m nose are not the same heat flux at the same speed and density. The guide also prints a 3 m effective radius for Apollo 4. That figure is not substituted.</p>
+    <p><strong>Steep pulls more g because a<sub>max</sub> is proportional to sin|γ|.</strong> The same entry speed, sent down a steeper slope, has less time to bleed speed in thin air, so the peak waits until the air is thicker and the deceleration is harder. β does not appear in a<sub>max</sub>. A heavier craft, or a smaller drag area, reaches that same peak lower down, where ρ = β s / H. If that density is greater than the surface density, the closed-form peak is underground and the craft meets the surface first. Shallow is not free. The path is longer, gravity — which this formula leaves out — bends it, and a skip or a capture is a different problem. The <a href="/science/astronomy/satellites/">satellites</a> desk is the orbit you are leaving. This page starts after that orbit has already intersected the air.</p>
+    <p><strong>Heat goes as V³ at a given density and nose radius.</strong> Double the speed and the convective flux in this relation is eight times larger. That is why a lunar return, near 11 km/s, is a different fire from a low-orbit return near 7.8 km/s, and why Stardust’s 12.45 km/s relative speed is the sharp end of the Earth buttons. The peak along the trajectory is not the entry speed cubed. Density is rising while speed is falling, and the heat peak sits higher than the g peak, where the craft is faster and the air is thinner by a factor of three. Radiative heating, which matters at the highest speeds, is not in this k. The guide itself says engineering methods and CFD disagree for Stardust, and that classic Fay–Riddell is not trustworthy there. This page does not repair that.</p>
+    <p><strong>The atmosphere is one number from a fact sheet.</strong> Earth is scale height 8.5 km and surface density 1.217 kg/m³. Mars is 11.0 km and ~0.016 ± 0.006 kg/m³. Venus is 15.9 km and ~65 kg/m³. The tildes stay. Mars altitudes on the card use 0.016, and the ±0.006 ends are printed beside that altitude rather than averaged. The <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html" rel="noopener" target="_blank">Saturnian Satellite Fact Sheet</a> prints Titan’s mass and radius and does not print a scale height or a surface density. The <a href="/science/astronomy/scale-height/">scale height</a> desk already leaves that cell as a dash. This page does not invent one. Huygens is therefore not a button. The guide prints Huygens as ballistic, L/D = 0, inertial −65.5° and relative −65.4°, 6.0 km/s at 1270 km, nose radius 1.25 m, and a ballistic coefficient of 34.5–37.5 kg/m². The range is not averaged, and there is no fact-sheet H to hang it on.</p>
+  </div>
+
+  <div class="band">Glossary</div>
+  <dl class="glossary">
+    <div class="gloss"><dt>Ballistic coefficient</dt><dd>β = m / (C<sub>d</sub> A). A larger β is a heavier craft, or a smaller drag area, and the deceleration peak sits deeper. A on this page is the area of the reference diameter, π d² / 4.</dd></div>
+    <div class="gloss"><dt>Flight-path angle</dt><dd>The angle of the velocity below the local horizontal, negative on the way in. The formulas use the sine of its magnitude. A positive angle is a climb, and this desk rejects it.</dd></div>
+    <div class="gloss"><dt>Allen–Eggers</dt><dd>Exponential air, straight path, constant angle, drag only. a<sub>max</sub> = V<sub>e</sub>² sin|γ| / (2 e H). The e in the denominator is the base of the natural logarithm, from the maximum of ρ V² along that path.</dd></div>
+    <div class="gloss"><dt>Sutton–Graves</dt><dd>q = k √(ρ / r<sub>n</sub>) V³ at the stagnation point, cold wall. k is Dec and Braun’s Earth or Mars constant. It is not a heat-shield design.</dd></div>
+    <div class="gloss gloss-wide"><dt>What is left out</dt><dd>Lift, so a trimmed Apollo or MSL entry is not this g. Gravity, so the path does not bend and a shallow entry can look finished before the ground. Curvature of the planet. A real density profile, which is not one scale height from the surface to space. Rotation of the atmosphere, which is why the guide prints both an inertial and a relative speed. Radiative heating. Ablation. This is a simplified model for learning, not for mission design.</dd></div>
+  </dl>
+
+  <div class="band">References</div>
+  <div class="refs">
+    <h3>Sources for the numbers on this page</h3>
+    <ul>
+      <li><a href="https://ntrs.nasa.gov/citations/19930091020" rel="noopener" target="_blank">Allen, H. J., and Eggers, A. J., Jr., NACA Technical Report 1381, 1958</a> — “A Study of the Motion and Aerodynamic Heating of Ballistic Missiles Entering the Earth’s Atmosphere at High Supersonic Speeds.” The ballistic closed forms on this page are that approximation: exponential atmosphere, constant flight-path angle, gravity neglected beside drag. Lift is out. The report is the citation. A published trajectory g is not copied in.</li>
+      <li><a href="https://ntrs.nasa.gov/citations/19720003329" rel="noopener" target="_blank">Sutton, K., and Graves, R. A., Jr., NASA TR R-376, 1971</a> — a general stagnation-point convective-heating equation for arbitrary gas mixtures. Dec and Braun cite this report for the relation they write as q = k √(ρ / r<sub>n</sub>) V³.</li>
+      <li><a href="https://ntrs.nasa.gov/citations/20060004824" rel="noopener" target="_blank">Dec, J. A., and Braun, R. D., “An Approximate Ablative Thermal Protection System Sizing Tool for Entry System Design,” NTRS 20060004824</a> — cold-wall Sutton–Graves, q in W/m². k = 1.74153×10<sup>−4</sup> for Earth and k = 1.9027×10<sup>−4</sup> for Mars. The same paper quotes Pathfinder as a 0.6625 m nose, β = 63 kg/m², and 7.26 km/s inertial, citing Spencer and coauthors. This page does not substitute 0.6625 or 63 for the guide’s 0.66 m and ~61.5 kg/m². 7.26 km/s agrees with the guide’s inertial speed.</li>
+      <li><a href="https://tfaws.nasa.gov/TFAWS12/Proceedings/Aerothermodynamics%20Course.pdf" rel="noopener" target="_blank">NASA TFAWS 2012, aerothermodynamics short course, stagnation-point heating</a> — prints k = 1.7415×10<sup>−4</sup> for Earth and k = 1.9027×10<sup>−4</sup> for Mars, fully catalytic. The Earth’s shorter constant is not substituted for Dec and Braun’s 1.74153×10<sup>−4</sup>.</li>
+      <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" rel="noopener" target="_blank">NSSDCA Earth Fact Sheet</a> — surface density 1.217 kg/m³. Scale height 8.5 km. Mean surface gravity 9.820 m/s² is not the g<sub>0</sub> used to convert m/s² into g.</li>
+      <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" rel="noopener" target="_blank">NSSDCA Mars Fact Sheet</a> — scale height 11.0 km. Surface density ~0.016 ± 0.006 kg/m³. The card uses 0.016. The ends 0.010 and 0.022 are the printed uncertainty, not a second model, and they are not averaged.</li>
+      <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" rel="noopener" target="_blank">NSSDCA Venus Fact Sheet</a> — scale height 15.9 km. Surface density ~65 kg/m³. The tilde stays. No Sutton–Graves k is applied.</li>
+      <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html" rel="noopener" target="_blank">NSSDCA Saturnian Satellite Fact Sheet</a> — Titan mass 1,345.5 × 10<sup>20</sup> kg, radius 2,575 km. No scale height and no surface density. Titan is not a planet on this desk. Huygens is not a button.</li>
+      <li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?gn" rel="noopener" target="_blank">NIST — standard gravity g<sub>n</sub></a> — 9.80665 m/s² exactly. Deceleration in g is a / g<sub>0</sub>. Earth’s fact-sheet 9.820, Mars’s 3.73, and Venus’s 8.87 are not substituted.</li>
+      <li><a href="https://www.nasa.gov/wp-content/uploads/2023/08/final-planetary-mission-entry-vehicles-quick-reference-guide-v4.1-.pdf" rel="noopener" target="_blank">NASA Planetary Mission Entry Vehicles Quick Reference Guide, version 4.1</a> — also <a href="https://ntrs.nasa.gov/citations/20220010761" rel="noopener" target="_blank">NTRS 20220010761</a>. Apollo 4 (AS-501): relative 10.73 km/s and −7.19°, inertial 11.14 km/s and −6.93°, entry altitude 121.92 km, β ~340 kg/m², nose 4.66 m and 3 m effective, mass 5,424.5 kg, L/D between 0.37 and 0.44, peak deceleration 8.79 g, peak convective heating 219 W/cm². Stardust: relative 12.45 km/s, inertial 12.8 km/s, angle −8.23° at 134.4 km with no inertial or relative label, β 60.0 kg/m² and 60.4 kg/m² ablated, nose 0.23 m, mass 45.8 kg, L/D = 0, peak deceleration 32.89 g, peak convective heating ~817 W/cm². The guide says most heating models break down for Stardust and that classic Fay–Riddell is not trustworthy there. Pathfinder: inertial 7.26 km/s and −14.06° at 130.86 km, relative 7.48 km/s, β ~61.5 kg/m² at peak dynamic pressure, nose 0.66 m, mass at entry 585.3 kg, ballistic at 0° average, peak deceleration 16 g, peak convective heating 100.69 W/cm². MSL: relative 5.8 km/s, inertial 6.08 km/s, angle −16° with no frame label, β printed in brackets as [146 kg/m²], nose 1.125 m, mass 3,257 kg, trim L/D 0.24, peak deceleration ~9.7 g, peak convective heating printed in brackets as [197 W/cm²]. Huygens, not loaded: inertial −65.5° and relative −65.4°, 6.0 km/s at 1270 km, nose 1.25 m, β 34.5–37.5 kg/m², L/D = 0, mass 320 kg, peak deceleration 12.36 g. None of those flown peaks or heat rates are substituted for the closed form.</li>
+    </ul>
+  </div>
+  <p class="page-credit">Simplified model for learning, not for mission design. Fact-sheet scale heights and surface densities, the Allen–Eggers closed forms, and Dec and Braun’s two values of k. A tilde stays a tilde. A bracket stays a bracket. A range is not averaged. A missing Titan scale height stays missing. Earthrise preview: NASA / Bill Anders (public domain).</p>
+
+  <p class="band">Keep going</p>
+  <div class="more">
+    <a href="/science/astronomy/scale-height/"><p class="n">The column</p><h3>Scale height</h3><p>H = kT/(m g), and the sheet’s printed scale height beside it. Earth’s arithmetic there is 8.417 km. This page uses the sheet’s 8.5 km. Titan is a dash on both desks.</p></a>
+    <a href="/science/astronomy/escape/"><p class="n">The speed</p><h3>Escape</h3><p>What it takes to leave, before the air matters. Earth’s surface escape is 11.186 km/s. This page starts when that path has already hit the atmosphere.</p></a>
+    <a href="/science/astronomy/rocket/"><p class="n">The propellant</p><h3>Rocket</h3><p>The same g<sub>0</sub>, 9.80665 m/s², in the definition of specific impulse. Getting onto the entry path is a different equation. This page does not size a stage.</p></a>
+    <a href="/science/astronomy/atmospheric-escape/"><p class="n">The leak</p><h3>Which gases</h3><p>Jeans escape at the exobase, molecules one at a time. This page is a spacecraft, not a leaking gas.</p></a>
+    <a href="/science/astronomy/satellites/"><p class="n">The orbit</p><h3>Satellites</h3><p>The circular orbit this entry is leaving. The cited 420 km station circle is 92.97 min. No drag in that model. The drag is this page.</p></a>
+    <a href="/science/astronomy/"><p class="n">Neighborhood</p><h3>Solar map</h3><p>Earth, Mars, and Venus, where these scale heights live. Still a schematic.</p></a>
+  </div>
+
+  {% include footer.html %}
+</div>
+
+<div id="entry-help-dialog" class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="entry-help-title" hidden>
+  <div class="help-card">
+    <div class="help-head">
+      <h2 id="entry-help-title">Atmospheric entry desk</h2>
+      <button type="button" data-help-close>Close</button>
+    </div>
+    <p class="help-lead">A classroom calculator for β = m / (C<sub>d</sub> A), the Allen–Eggers peak, and Sutton–Graves convective heat flux. Simplified model for learning, not for mission design.</p>
+    <h3>Controls</h3>
+    <table>
+      <caption>What each control does</caption>
+      <tbody>
+        <tr><th scope="row">Presets</th><td>The typed example is 7.8 km/s, −1.5°, β = 300 kg/m², Earth, nose 1 m. Apollo 4, Stardust, Pathfinder, and MSL load guide figures. A flown g is not substituted. Huygens is not a button.</td></tr>
+        <tr><th scope="row">Driver</th><td>Type β uses the β field. From mass, C<sub>d</sub>, and diameter computes β = m / (C<sub>d</sub> π d² / 4) and the β field shows the result. The idle fields stay visible and are disabled.</td></tr>
+        <tr><th scope="row">Planet</th><td>Earth, Mars, and Venus. Scale height and surface density are the NSSDCA fact sheets. Titan is omitted because that sheet prints neither number.</td></tr>
+        <tr><th scope="row">Speed</th><td>0.5 to 20 km/s. This is V<sub>e</sub>, the speed at vanishing density in the closed form, not a measured interface speed. The slider is logarithmic.</td></tr>
+        <tr><th scope="row">Angle</th><td>−90° to −0.05°, negative below the local horizontal. The formulas use sin of the magnitude.</td></tr>
+        <tr><th scope="row">β</th><td>1 to 20,000 kg/m². The slider is logarithmic. In parts mode this field shows the result.</td></tr>
+        <tr><th scope="row">Mass, C<sub>d</sub>, diameter</th><td>Mass 1 to 20,000 kg. C<sub>d</sub> 0.1 to 3. Diameter 0.1 to 20 m. The opening parts, 500 kg, 1.2, and 2 m, are a typed example and give 132.63 kg/m². They do not drive the page until that mode is on.</td></tr>
+        <tr><th scope="row">Nose</th><td>0.05 to 20 m. Heat flux falls as 1/√r<sub>n</sub>. Venus still has no cited k, so the nose does not produce a heat-flux curve there.</td></tr>
+        <tr><th scope="row">Chart</th><td>Altitude upward. Speed, deceleration, and heat flux, each divided by its own closed-form peak. Dots mark peaks that sit above the surface reference. Click the chart, or press Up and Down, to move the marker. The note under the chart reads the marker.</td></tr>
+        <tr><th scope="row">Phone</th><td>Below 900 pixels the long section row becomes a single Sections control. The site menu is the Menu button in the top bar.</td></tr>
+        <tr><th scope="row">This dialog</th><td>The question mark opens it. Escape closes it. Tab stays inside until you close it. Click the dim page behind the card to close it.</td></tr>
+      </tbody>
+    </table>
+    <div class="help-foot"></div>
+  </div>
+</div>
+
+<script src="/science/astronomy/entry/entry.js"></script>
+<script src="/science/astronomy/entry/entry-page.js"></script>
+<noscript><p class="note-schematic">The chart needs a script. The lede is the closed form: a typed Earth entry at 7.8 km/s, −1.5°, and β = 300 kg/m² is 3.514 g at 61.06 km.</p></noscript>
+</body>
+</html>
+
