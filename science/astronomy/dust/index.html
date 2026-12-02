@@ -1,0 +1,500 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+{% include head-layout.html %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radiation pressure and Poynting–Robertson drag on dust — Steven Philley</title>
+<meta name="description" content="Dust desk. β = 3 L Q_pr / (16 π G M c ρ s) for a sphere. A 1 µm grain at 2 g/cm³ and Q_pr = 1 around the nominal Sun has β = 0.28712. Blowout, β = 0.5, is 0.57424 µm. Poynting–Robertson time from a circular orbit is c r² / (4 G M β): 1,394.9 Julian years at 1 AU. The Sun’s factor is 400.494 yr·(r/AU)²/β. The round 400 is not substituted. Not a trajectory.">
+<link rel="canonical" href="https://stevenphilley.com/science/astronomy/dust/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steven Philley">
+<meta property="og:title" content="Radiation pressure and Poynting–Robertson drag on dust">
+<meta property="og:description" content="β = 0.28712 for a 1 µm sphere at 2 g/cm³ and Q_pr = 1 around the nominal Sun. Blowout is 0.57424 µm. From 1 AU the inspiral is 1,394.9 Julian years. Not a trajectory.">
+<meta property="og:url" content="https://stevenphilley.com/science/astronomy/dust/">
+<meta property="og:image" content="https://stevenphilley.com/publicphotos/img/earthrise.jpg">
+<meta property="og:image:alt" content="Earthrise over the lunar horizon — NASA / Bill Anders">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Radiation pressure and Poynting–Robertson drag on dust">
+<meta name="twitter:description" content="β = 0.28712 at 1 µm, 2 g/cm³, Q_pr = 1. Blowout 0.57424 µm. 1,394.9 Julian years from 1 AU. The Sun’s factor is 400.494, not the round 400.">
+<meta name="twitter:image" content="https://stevenphilley.com/publicphotos/img/earthrise.jpg">
+<script src="/js/sp-theme-boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+body{background:var(--base-2,#14161c);color:var(--ink,#e8e6e1)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 88px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase}
+.top a{color:var(--ink-soft,#9b9a96);text-decoration:none}
+.top a:hover,.top a[aria-current="page"]{color:inherit}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.12em);text-transform:uppercase}
+.subnav a{border:1px solid var(--line,#2c303a);padding:7px 12px;color:var(--ink-soft,#9b9a96);text-decoration:none}
+.subnav a:hover,.subnav a[aria-current="page"]{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1)}
+.subnav a[aria-current="page"]{background:color-mix(in srgb,var(--accent,#c8b48a) 12%,transparent)}
+.subnav-phone{display:none}
+.kicker{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.16em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:28px 0 10px}
+h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(44px,9vw,88px);line-height:.88;margin:0}
+.lede{max-width:68ch;margin:16px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-135,13.5px);line-height:var(--lh-prose,1.7);color:var(--ink-soft,#9b9a96)}
+.lede a{color:var(--ink,#e8e6e1);text-decoration:underline;text-underline-offset:3px}
+.lede a:hover{color:var(--accent,#c8b48a)}
+.note-schematic{margin:14px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:var(--lh-prose,1.6);color:var(--muted,#63666e);max-width:68ch}
+.note-schematic a{color:var(--ink,#e8e6e1)}
+.band{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.16em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:36px 0 14px;display:flex;align-items:center;gap:14px}
+.band::after{content:"";flex:1;height:1px;background:var(--line,#2c303a)}
+.band.has-help .band-label{min-width:0}
+.help-q{appearance:none;flex:0 0 auto;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));background:transparent;color:var(--accent,#c8b48a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:18px;line-height:1;letter-spacing:0;text-transform:none;cursor:pointer}
+.help-q:hover,.help-q:focus-visible,.help-q[aria-expanded="true"]{border-color:var(--accent,#c8b48a);color:var(--ink,#e8e6e1);outline:none}
+.help-dialog{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;overflow:auto;background:rgba(0,0,0,.62)}
+.help-dialog[hidden]{display:none}
+.help-card{width:min(640px,100%);margin:0 auto;background:var(--base-2,#14161c);border:1px solid var(--line,#2c303a);color:var(--ink,#e8e6e1)}
+.help-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2c303a)}
+.help-head h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:32px;letter-spacing:.06em;margin:0;text-transform:none}
+.help-head button{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:inherit;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;padding:8px 12px;min-height:44px;min-width:44px;cursor:pointer}
+.help-head button:hover,.help-head button:focus-visible{border-color:var(--accent,#c8b48a);color:inherit;outline:none}
+.help-lead{margin:0;padding:10px 14px 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.5;color:var(--muted,#63666e);text-transform:none;letter-spacing:0}
+.help-card h3{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:14px 14px 0}
+.help-card table{width:calc(100% - 28px);margin:4px 14px 0;border-collapse:collapse}
+.help-card caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.help-card th,.help-card td{text-align:left;vertical-align:top;padding:7px 8px 7px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45;font-weight:400;text-transform:none;letter-spacing:0}
+.help-card th{width:34%;color:var(--ink,#e8e6e1)}
+.help-card td{color:var(--ink-soft,#9b9a96)}
+.help-foot{height:12px}
+.stage{display:grid;grid-template-columns:minmax(280px,1.25fr) minmax(250px,.75fr);gap:12px;align-items:stretch}
+.diagram{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.28);padding:12px 12px 14px;position:relative;min-width:0;display:flex;flex-direction:column}
+.diagram .hint{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e);margin:0 0 8px}
+.diagram canvas{display:block;width:100%;height:auto;touch-action:manipulation;background:transparent}
+.diagram canvas:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;color:var(--muted,#63666e)}
+.swatch{width:18px;height:0;border-top:2px solid var(--accent,#c8b48a);flex:0 0 auto}
+.swatch.shade{width:18px;height:10px;border:0;background:rgba(200,180,138,.35)}
+.swatch.line{border-top-style:dashed;border-top-color:var(--ink-soft,#9b9a96)}
+.swatch.grain{width:10px;height:10px;border:0;border-radius:50%;background:var(--ink,#e8e6e1)}
+.scale-note{margin:10px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:1.5;color:var(--ink-soft,#9b9a96)}
+.controls{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.pick-label{margin:2px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e)}
+.slider-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slider-row label{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e);min-width:7.5ch}
+.slider-row input[type="range"]{flex:1 1 140px;min-width:120px;min-height:44px;accent-color:var(--accent,#c8b48a)}
+.slider-row input[type="range"]:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+.num{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:var(--ink,#e8e6e1);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:16px;min-height:44px;padding:0 10px;width:14ch;min-width:0}
+.num:focus-visible{outline:none;border-color:var(--accent,#c8b48a)}
+.num[aria-invalid="true"]{border-color:var(--accent,#c8b48a)}
+.field-error{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);line-height:1.45;color:var(--accent,#c8b48a)}
+.field-error[hidden]{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{
+  appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:var(--ink-soft,#9b9a96);
+  font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;
+  padding:10px 12px;min-height:44px;min-width:44px;cursor:pointer;line-height:1.25;text-align:center
+}
+.presets button:hover,.presets button:focus-visible{
+  border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1);outline:none
+}
+.presets button[aria-pressed="true"]{color:var(--base-2,#14161c);background:var(--ink,#e8e6e1);border-color:var(--ink,#e8e6e1)}
+.detail{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:20px 20px 18px;display:flex;flex-direction:column;min-width:0}
+.detail .tier{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.detail h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);letter-spacing:.04em;margin:0 0 8px;line-height:.95}
+.detail h2 .unit{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:.42em;letter-spacing:0;font-weight:400}
+.detail .range{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);letter-spacing:var(--sp-track,.04em);color:var(--accent,#c8b48a);margin:0 0 12px}
+.stats{margin:0 0 12px;padding:0;list-style:none;border-top:1px solid var(--line,#2c303a)}
+.stats li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45}
+.stats .k{color:var(--muted,#63666e);letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.stats .v{color:var(--ink,#e8e6e1);text-align:right}
+.why{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-13,13px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96)}
+.why + .why{margin-top:10px}
+.why a,.myth a,.refs a,.page-credit a,.glossary a,.note-schematic a,.scale-note a,.lede a,.means a{color:var(--ink,#e8e6e1)}
+.myth{margin-top:14px;border:1px solid color-mix(in srgb,var(--accent,#c8b48a) 35%,var(--line,#2c303a));background:rgba(0,0,0,.14);padding:16px 16px 14px}
+.myth .tag{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 8px}
+.myth h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(26px,4vw,34px);letter-spacing:.04em;margin:0 0 8px;line-height:1}
+.myth p{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96)}
+.myth p + p{margin-top:10px}
+.means{display:grid;grid-template-columns:1fr;gap:10px}
+.means p{margin:0;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:14px 16px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96)}
+.means strong{color:var(--ink,#e8e6e1);font-weight:500}
+.glossary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gloss{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:14px 16px}
+.gloss dt{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.gloss dd{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.6);color:var(--ink-soft,#9b9a96)}
+.gloss-wide{grid-column:1 / -1}
+.refs{margin-top:8px;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:18px 18px 16px}
+.refs h3{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 12px}
+.refs ul{margin:0;padding:0;list-style:none}
+.refs li{padding:8px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.55);color:var(--ink-soft,#9b9a96)}
+.refs li:first-child{border-top:0;padding-top:0}
+.page-credit{margin-top:14px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-105,10.5px);line-height:var(--lh-prose,1.55);color:var(--muted,#63666e);max-width:72ch}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.more a{display:block;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:16px;text-decoration:none;color:inherit}
+.more a:hover{border-color:color-mix(in srgb,var(--accent,#c8b48a) 40%,var(--line,#2c303a))}
+.more .n{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.more h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.04em;margin:0;line-height:1}
+.more p{margin:8px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.55);color:var(--ink-soft,#9b9a96)}
+.dial-link{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line,#2c303a);color:var(--accent,#c8b48a);letter-spacing:0;flex-shrink:0}
+.dial-link:hover,.dial-link:focus-visible{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1);outline:none}
+.dial-link svg{width:14px;height:14px;display:block}
+.top-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media (max-width:899px){
+  .subnav-desk{display:none}
+  .subnav-phone{display:block;margin:18px 0 0}
+  .subnav-phone summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line,#2c303a);padding:0 14px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.12em);text-transform:uppercase;color:var(--ink,#e8e6e1)}
+  .subnav-phone summary::-webkit-details-marker{display:none}
+  .subnav-phone summary:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+  .subnav-phone summary::after{content:"Open";color:var(--accent,#c8b48a);font-size:var(--fs-10,10px)}
+  .subnav-phone[open] summary::after{content:"Close"}
+  .subnav-phone .subnav{margin-top:8px}
+  .help-dialog{padding:12px 10px 24px}
+  .help-head{align-items:flex-start}
+  .help-head h2{font-size:28px}
+  .help-card th,.help-card td{display:block;width:auto}
+  .help-card td{border-top:0;padding-top:2px}
+}
+@media (max-width:860px){
+  .stage,.glossary,.more{grid-template-columns:1fr}
+}
+</style>
+<noscript>
+<style>
+@media (max-width:899px){
+  .subnav-desk{display:flex !important}
+  .subnav-phone{display:none !important}
+}
+</style>
+</noscript>
+</head>
+<body>
+{% include nav.html %}
+
+<div class="wrap">
+  <div class="sp-subnav">
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <a href="/science/">Science</a>
+      <a href="/science/astronomy/">Astronomy</a>
+      <a href="/science/atmosphere/">Atmosphere</a>
+      <div class="top-tools">
+      <a class="dial-link" href="/circular-calendar.html" aria-label="Annual Dial" title="Annual Dial">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 7.25v5.1l3.35 1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      </div>
+    </div>
+  </div>
+
+<nav class="subnav subnav-desk" aria-label="Astronomy sections">
+
+    <a href="/science/astronomy/">Solar map</a>
+    <a href="/science/astronomy/moon/">Moon</a>
+    <a href="/science/astronomy/libration/">Libration</a>
+    <a href="/science/astronomy/eclipses/">Eclipses</a>
+    <a href="/science/astronomy/tides/">Tides</a>
+    <a href="/science/astronomy/tidal-locking/">Tidal locking</a>
+    <a href="/science/astronomy/local-sky/">Local sky</a>
+    <a href="/science/astronomy/seasons/">Seasons</a>
+    <a href="/science/astronomy/obliquity/">Obliquity</a>
+    <a href="/science/astronomy/twilight/">Twilight</a>
+    <a href="/science/astronomy/airmass/">Airmass</a>
+    <a href="/science/astronomy/refraction/">Refraction</a>
+    <a href="/science/astronomy/precession/">Precession</a>
+    <a href="/science/astronomy/analemma/">Analemma</a>
+    <a href="/science/astronomy/sundial/">Sundial</a>
+    <a href="/science/astronomy/sidereal/">Sidereal</a>
+    <a href="/science/astronomy/star-trails/">Star trails</a>
+    <a href="/science/astronomy/foucault/">Foucault</a>
+    <a href="/science/astronomy/planet-days/">Planet days</a>
+    <a href="/science/astronomy/synodic/">Synodic</a>
+    <a href="/science/astronomy/retrograde/">Retrograde</a>
+    <a href="/science/astronomy/opposition/">Opposition</a>
+    <a href="/science/astronomy/kepler/">Kepler</a>
+    <a href="/science/astronomy/binary-stars/">Binary stars</a>
+    <a href="/science/astronomy/barycenter/">Barycenter</a>
+    <a href="/science/astronomy/resonances/">Resonances</a>
+    <a href="/science/astronomy/asteroids/">Asteroids</a>
+    <a href="/science/astronomy/escape/">Escape</a>
+    <a href="/science/astronomy/atmospheric-escape/">Gases</a>
+    <a href="/science/astronomy/entry/">Entry</a>
+    <a href="/science/astronomy/hohmann/">Hohmann</a>
+    <a href="/science/astronomy/vis-viva/">Vis-viva</a>
+    <a href="/science/astronomy/satellites/">Satellites</a>
+    <a href="/science/astronomy/sun-synchronous/">Sun-synchronous</a>
+    <a href="/science/astronomy/spin-gravity/">Spin gravity</a>
+    <a href="/science/astronomy/time-dilation/">Time dilation</a>
+    <a href="/science/astronomy/light-time/">Light time</a>
+    <a href="/science/astronomy/link-budget/">Link budget</a>
+    <a href="/science/astronomy/eccentricity/">Eccentricity</a>
+    <a href="/science/astronomy/comets/">Comets</a>
+    <a href="/science/astronomy/interstellar/">Interstellar</a>
+    <a href="/science/astronomy/solar-cycle/">Solar cycle</a>
+    <a href="/science/astronomy/aurora/">Aurora</a>
+    <a href="/science/astronomy/magnetospheres/">Magnetospheres</a>
+    <a href="/science/astronomy/van-allen/">Van Allen</a>
+    <a href="/science/astronomy/cme/">Solar wind</a>
+    <a href="/science/astronomy/parker-spiral/">Parker spiral</a>
+    <a href="/science/astronomy/oberth/">Oberth</a>
+    <a href="/science/astronomy/rocket/">Rocket</a>
+    <a href="/science/astronomy/solar-sail/">Solar sail</a>
+    <a href="/science/astronomy/dust/" aria-current="page">Dust</a>
+    <a href="/science/astronomy/gravity-assist/">Gravity assist</a>
+    <a href="/science/astronomy/c3/">C3</a>
+    <a href="/science/astronomy/lagrange/">Lagrange</a>
+    <a href="/science/astronomy/roche/">Roche</a>
+    <a href="/science/astronomy/rings/">Rings</a>
+    <a href="/science/astronomy/hill/">Hill</a>
+    <a href="/science/astronomy/angular-size/">Angular size</a>
+    <a href="/science/astronomy/telescope/">Telescope</a>
+    <a href="/science/astronomy/seeing/">Seeing</a>
+    <a href="/science/astronomy/venus/">Venus</a>
+    <a href="/science/astronomy/mercury/">Mercury</a>
+    <a href="/science/astronomy/mars/">Mars</a>
+    <a href="/science/astronomy/jupiter/">Jupiter</a>
+    <a href="/science/astronomy/saturn/">Saturn</a>
+    <a href="/science/astronomy/uranus/">Uranus</a>
+    <a href="/science/astronomy/neptune/">Neptune</a>
+    <a href="/science/astronomy/dwarf-planets/">Dwarf planets</a>
+    <a href="/science/astronomy/ocean-worlds/">Ocean worlds</a>
+    <a href="/science/astronomy/phases/">Phases</a>
+    <a href="/science/astronomy/stars/">Stars</a>
+    <a href="/science/astronomy/magnitude/">Magnitude</a>
+    <a href="/science/astronomy/meteors/">Meteors</a>
+    <a href="/science/astronomy/impacts/">Impacts</a>
+    <a href="/science/astronomy/blackbody/">Blackbody</a>
+    <a href="/science/astronomy/spectra/">Spectra</a>
+    <a href="/science/astronomy/21cm/">21 cm</a>
+    <a href="/science/astronomy/hr/">HR diagram</a>
+    <a href="/science/astronomy/stellar-lifetime/">Stellar lifetime</a>
+    <a href="/science/astronomy/star-formation/">Star formation</a>
+    <a href="/science/astronomy/fusion/">Fusion</a>
+    <a href="/science/astronomy/black-holes/">Black holes</a>
+    <a href="/science/astronomy/accretion/">Accretion</a>
+    <a href="/science/astronomy/compact-stars/">Compact stars</a>
+    <a href="/science/astronomy/supernovae/">Supernovae</a>
+    <a href="/science/astronomy/gravitational-waves/">Gravitational waves</a>
+    <a href="/science/astronomy/pulsars/">Pulsars</a>
+    <a href="/science/astronomy/lensing/">Lensing</a>
+    <a href="/science/astronomy/redshift/">Redshift</a>
+    <a href="/science/astronomy/parallax/">Parallax</a>
+    <a href="/science/astronomy/proper-motion/">Proper motion</a>
+    <a href="/science/astronomy/aberration/">Aberration</a>
+    <a href="/science/astronomy/distance-ladder/">Distance ladder</a>
+    <a href="/science/astronomy/cosmology/">Cosmology</a>
+    <a href="/science/astronomy/cmb/">CMB</a>
+    <a href="/science/astronomy/nearest-stars/">Nearest stars</a>
+    <a href="/science/astronomy/exoplanets/">Exoplanets</a>
+    <a href="/science/astronomy/transit/">Transit</a>
+    <a href="/science/astronomy/radial-velocity/">Radial velocity</a>
+    <a href="/science/astronomy/frost-line/">Frost line</a>
+    <a href="/science/astronomy/habitable-zone/">Habitable zone</a>
+    <a href="/science/astronomy/temperatures/">Temperatures</a>
+    <a href="/science/astronomy/scale-height/">Scale height</a>
+    <a href="/science/astronomy/density/">Density</a>
+    <a href="/science/astronomy/rotation-curve/">Rotation curves</a>
+    <a href="/science/astronomy/galaxy/">Galaxy</a>
+</nav>
+
+  <details class="subnav-phone">
+    <summary>Sections · Dust</summary>
+    <nav class="subnav" id="phone-sections" aria-label="Astronomy sections"></nav>
+  </details>
+
+  <p class="kicker">Vol. Science · Astronomy · The grain</p>
+  <h1>Dust<br>and the light</h1>
+  <p class="lede">A spherical grain feels the star’s light and the star’s gravity. For radius <strong>s</strong> and density <strong>ρ</strong>, the ratio is <strong>β = 3 L Q<sub>pr</sub> / (16 π G M c ρ s)</strong>. <strong>L</strong> is luminosity, <strong>M</strong> is mass, <strong>c</strong> is the speed of light, and <strong>Q<sub>pr</sub></strong> is the radiation-pressure efficiency. Both forces thin as <strong>1/r²</strong>, so <strong>β does not depend on distance</strong>. This page uses the <a href="https://arxiv.org/pdf/1510.07674" rel="noopener" target="_blank">IAU 2015 Resolution B3</a> nominal solar luminosity, <strong>3.828 × 10²⁶ W</strong>, and the same resolution’s nominal solar mass parameter, <strong>(GM)☉ = 1.3271244 × 10²⁰ m³ s⁻²</strong>. <strong>c = 299,792,458 m/s</strong> exactly. A grain released from a circular orbit is unbound once <strong>β = 0.5</strong>. That size is the blowout size. Larger grains stay bound, and Poynting–Robertson drag takes their angular momentum. From a circular orbit the time to spiral into the star is <strong>t<sub>PR</sub> = c r² / (4 G M β)</strong>, from <a href="https://doi.org/10.1016/0019-1035(79)90050-2" rel="noopener" target="_blank">Burns, Lamy, and Soter 1979</a> and, for a perfect absorber, <a href="https://doi.org/10.1086/145244" rel="noopener" target="_blank">Wyatt and Whipple 1950</a>.</p>
+  <p class="lede">The page opens on <strong>1 µm</strong>, <strong>2 g/cm³</strong>, <strong>Q<sub>pr</sub> = 1</strong>, the nominal Sun, and <strong>1 AU</strong>. <strong>β = 0.28712</strong>. Blowout is <strong>0.57424 µm</strong>. The inspiral time is <strong>1,394.9 Julian years</strong>. For the nominal Sun the factor is <strong>400.494</strong> Julian years times <strong>(r/AU)² / β</strong>. <a href="https://www.sciencedirect.com/science/article/pii/S0019103514000104" rel="noopener" target="_blank">Burns, Lamy, and Soter 2014</a> print the round figure <strong>400</strong>. 400 is not substituted. A Julian year is 365.25 × 86,400 seconds. It is not an orbital period. The same grain at the round <strong>2.5 AU</strong> belt mark takes <strong>8,718 yr</strong>. At <strong>40 AU</strong>, the inner figure of NASA’s “about 40 to 50 AU” classical Kuiper belt, it takes <strong>2.232×10⁶ yr</strong>. A flat sail’s push is the <a href="/science/astronomy/solar-sail/">solar-sail</a> desk. Shower rates are the <a href="/science/astronomy/meteors/">meteors</a> desk.</p>
+  <p class="note-schematic">Educational calculator. Simplified model for learning, not a trajectory and not for mission design. Q<sub>pr</sub> is an input, not a Mie calculation. The sphere is solid and smooth. Planets, collisions, and the solar wind are left out of the time. The spiral drawing packs many orbits into a few turns.</p>
+
+  <div class="band has-help">
+    <span class="band-label">Interactive · A spherical grain</span>
+    <button type="button" class="help-q" id="dust-help" aria-haspopup="dialog" aria-controls="dust-help-dialog" aria-expanded="false" aria-label="How this dust desk works">?</button>
+  </div>
+  <div class="stage">
+    <div class="diagram">
+      <p class="hint" id="plot-hint">β against grain radius · log scales · shade is β &gt; 0.5</p>
+      <canvas id="beta-plot" tabindex="0" role="img" aria-label="Log-log plot of β against grain radius. The marked grain is below the blowout line. β is 0.28712 at 1 µm. Blowout, β = 0.5, is 0.57424 µm."></canvas>
+      <ul class="legend" aria-label="Plot key">
+        <li><span class="swatch" aria-hidden="true"></span> β</li>
+        <li><span class="swatch shade" aria-hidden="true"></span> Blowout, β &gt; 0.5</li>
+        <li><span class="swatch line" aria-hidden="true"></span> β = 0.5</li>
+        <li><span class="swatch grain" aria-hidden="true"></span> This grain</li>
+      </ul>
+      <p class="hint" id="spiral-hint">Top-down · the star is the dot · the drawing is sped up</p>
+      <canvas id="spiral-canvas" tabindex="0" role="img" aria-label="Schematic top-down spiral. Many orbits are packed into a few turns so the inward drift is visible. From 1 AU the Poynting–Robertson time is 1,394.9 yr. Not an ephemeris."></canvas>
+      <p class="scale-note" id="spiral-note">Schematic top-down spiral. Many orbits are packed into a few turns so the inward drift is visible. From 1 AU the Poynting–Robertson time is 1,394.9 yr. Not an ephemeris.</p>
+      <div class="controls">
+        <p class="pick-label">Grain radius, logarithmic</p>
+        <div class="slider-row">
+          <label for="size-num">µm</label>
+          <input type="range" id="size-slider" min="0" max="1000" step="1" value="500" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="500" aria-valuetext="1 µm">
+          <input type="text" class="num" id="size-num" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" value="1" aria-label="Grain radius in micrometres" aria-describedby="size-err" aria-invalid="false">
+        </div>
+        <p class="field-error" id="size-err" hidden>Radius from 0.01 to 1,000 µm.</p>
+        <div class="slider-row">
+          <label for="rho-num">Density</label>
+          <input type="range" id="rho-slider" min="0" max="1000" step="1" value="192" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="192" aria-valuetext="2.00 g/cm³">
+          <input type="text" class="num" id="rho-num" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" value="2" aria-label="Bulk density in grams per cubic centimetre" aria-describedby="rho-err" aria-invalid="false">
+        </div>
+        <p class="field-error" id="rho-err" hidden>Density from 0.1 to 10 g/cm³.</p>
+        <div class="slider-row">
+          <label for="q-num">Q_pr</label>
+          <input type="range" id="q-slider" min="0" max="1000" step="1" value="500" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="500" aria-valuetext="Q_pr 1">
+          <input type="text" class="num" id="q-num" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" value="1" aria-label="Radiation pressure efficiency Q_pr, from 0 to 2" aria-describedby="q-err" aria-invalid="false">
+        </div>
+        <p class="field-error" id="q-err" hidden>Q_pr from 0 to 2.</p>
+        <p class="pick-label">Star · luminosity and mass in nominal solar units</p>
+        <div class="presets" id="star-presets" role="group" aria-label="Star presets">
+          <button type="button" data-star="sun" aria-pressed="true">Sun</button>
+          <button type="button" data-star="sirius-a" aria-pressed="false">Sirius A</button>
+          <button type="button" data-star="vega" aria-pressed="false">Vega</button>
+        </div>
+        <div class="slider-row">
+          <label for="lum-num">L/L☉</label>
+          <input type="range" id="lum-slider" min="0" max="1000" step="1" value="400" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="400" aria-valuetext="1 L☉">
+          <input type="text" class="num" id="lum-num" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" value="1" aria-label="Luminosity in nominal solar luminosities" aria-describedby="lum-err" aria-invalid="false">
+        </div>
+        <p class="field-error" id="lum-err" hidden>Luminosity from 0.0001 to 1,000,000 L☉.</p>
+        <div class="slider-row">
+          <label for="mass-num">M/M☉</label>
+          <input type="range" id="mass-slider" min="0" max="1000" step="1" value="480" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="480" aria-valuetext="1 M☉">
+          <input type="text" class="num" id="mass-num" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" value="1" aria-label="Mass in nominal solar masses" aria-describedby="mass-err" aria-invalid="false">
+        </div>
+        <p class="field-error" id="mass-err" hidden>Mass from 0.01 to 150 M☉.</p>
+        <p class="pick-label">Starting distance of a circular orbit</p>
+        <div class="presets" id="dist-presets" role="group" aria-label="Distance presets">
+          <button type="button" data-dist="earth" aria-pressed="true">Earth · 1 AU</button>
+          <button type="button" data-dist="belt" aria-pressed="false">Belt · 2.5 AU</button>
+          <button type="button" data-dist="kuiper" aria-pressed="false">Kuiper · 40 AU</button>
+        </div>
+        <div class="slider-row">
+          <label for="au-num">AU</label>
+          <input type="range" id="au-slider" min="0" max="1000" step="1" value="333" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="333" aria-valuetext="1 AU">
+          <input type="text" class="num" id="au-num" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" value="1" aria-label="Starting distance in astronomical units" aria-describedby="au-err" aria-invalid="false">
+        </div>
+        <p class="field-error" id="au-err" hidden>Distance from 0.1 to 100 AU.</p>
+      </div>
+    </div>
+    <aside class="detail" id="dust-detail" aria-live="polite">
+      <p class="tier" id="d-tier">1 µm · 2 g/cm³ · Q_pr 1</p>
+      <h2 id="d-name"><span id="d-beta">0.28712</span> <span class="unit">β</span></h2>
+      <p class="range" id="d-range">L/L☉ 1 · M/M☉ 1 · 1 AU</p>
+      <ul class="stats">
+        <li><span class="k">Blowout, β = 0.5</span><span class="v" id="stat-blow">0.57424 µm</span></li>
+        <li><span class="k">Inspiral time</span><span class="v" id="stat-time">1,394.9 yr</span></li>
+        <li><span class="k">Radius lost per orbit</span><span class="v" id="stat-loss">0.0425%</span></li>
+        <li><span class="k">Sun factor</span><span class="v" id="stat-factor">400.494 yr</span></li>
+      </ul>
+      <p class="why" id="d-why">β = 0.28712 for a 1 µm sphere at 2 g/cm³, Q_pr = 1, L/L☉ = 1, M/M☉ = 1. β does not change with distance. Both forces fall as 1/r². Blowout, β = 0.5, is 0.57424 µm. From a circular orbit at 1 AU the Poynting–Robertson time is 1,394.9 yr. For the nominal Sun the factor is 400.494 Julian years times (r/AU)² / β. The round 400 is not substituted.</p>
+    </aside>
+  </div>
+
+  <div class="myth">
+    <p class="tag">What the ratio is doing</p>
+    <h2>Small grains leave. Large grains drift.</h2>
+    <p id="why-small">With Q_pr held fixed, β is inversely proportional to the radius. A sub-micrometre grain has a lot of area for its mass, so radiation pressure is a large fraction of gravity. Released from a circular orbit, the grain is unbound once β reaches 0.5. The opening case, 1 µm at 2 g/cm³ and Q_pr = 1 around the nominal Sun, is under that line. The blowout size on that line is smaller than 1 µm.</p>
+    <p id="why-large">A millimetre grain is a thousand times larger than that 1 µm sphere, so β is a thousand times smaller and the Poynting–Robertson time is a thousand times longer. Millimetre and centimetre grains stay bound. They lose angular momentum slowly. Nesvorný, Janches, Vokrouhlický, Pokorný, Bottke, and Jenniskens, in the dynamical model filed as NASA NTRS 20110023041, say millimetre particles can be destroyed by collisions before that drag finishes the inspiral. This page does not compute a collision time.</p>
+    <p id="why-light">The same paper calls the zodiacal cloud a circumsolar disk of debris from asteroids and comets, and it separates meteoroid streams — grains still on similar orbits, released by a comet in the last few thousand years — from sporadic meteors, grains that have evolved away from the parent. Burns, Lamy, and Soter 1979 discuss Doppler shifts of the zodiacal light, sunlight scattered by the dust. The meteors desk is the shower rate. This page is the grain.</p>
+  </div>
+
+  <p class="band">The same formulas, other inputs</p>
+  <div class="means">
+    <p><strong>1 µm at 2 g/cm³ and Q_pr = 1 is a ruler.</strong> Around the nominal Sun, β is 0.28712 and the blowout size is 0.57424 µm. At 1,000 µm, one millimetre, β is 2.8712×10⁻⁴ and the time from 1 AU is 1.395×10⁶ yr. A centimetre is ten times that radius, so β is ten times smaller again. The slider stops at 1,000 µm.</p>
+    <p><strong>Doubling the mass halves β and leaves the time.</strong> At a fixed size, luminosity, and Q_pr, the product G M β does not depend on mass. Mass 2 M☉ at the opening grain gives β = 0.14356 and the same 1,394.9 yr from 1 AU. A different luminosity does change the time. The card’s Sun factor, 400.494, is only the nominal Sun. It is not recomputed for Sirius or Vega.</p>
+    <p><strong>Sirius A is brighter than it is heavier.</strong> <a href="https://iopscience.iop.org/article/10.3847/1538-4357/aa6af8" rel="noopener" target="_blank">Bond et al. 2017</a> give a dynamical mass 2.063 ± 0.023 M☉ and a luminosity 24.74 ± 0.70 L☉. The button uses 2.063 and 24.74. The uncertainties are not folded in. At the opening grain, β = 3.4432 and blowout is 6.886 µm, so the 1 µm grain is not bound and the inspiral time stays off the card.</p>
+    <p><strong>Vega is two papers.</strong> <a href="https://iopscience.iop.org/article/10.1088/0004-637X/712/1/250" rel="noopener" target="_blank">Hill, Gulliver, and Adelman 2010</a> give 44 ± 2 L☉. <a href="https://iopscience.iop.org/article/10.1088/2041-8205/761/1/L3" rel="noopener" target="_blank">Monnier et al. 2012</a> give a mass 2.15 M☉, uncertainties +0.10 and −0.15, from rotating Geneva tracks. The mass is not a dynamical mass. The button uses 44 and 2.15. The uncertainties are not folded in. At 1 µm, β = 5.8759 and blowout is 11.75 µm. The same split is on the <a href="/science/astronomy/stellar-lifetime/">stellar-lifetime</a> desk.</p>
+    <p><strong>2.5 AU and 40 AU are marks, not edges.</strong> 2.5 AU is a round point in the main belt, between Mars and Jupiter. The <a href="/science/astronomy/resonances/">resonances</a> desk’s 3:1, from Jupiter’s 5.20336301 AU, is 2.501516 AU. That figure is not the button. 40 AU is the inner figure of <a href="https://science.nasa.gov/solar-system/kuiper-belt/facts/" rel="noopener" target="_blank">NASA Science</a>’s “between about 40 and 50 AU” for classical Kuiper-belt objects, the same sentence as the <a href="/science/astronomy/dwarf-planets/">dwarf-planets</a> desk. NASA’s wider inner edge, about 30 AU, is not the button. Earth on this page is 1 AU, the unit. The <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" rel="noopener" target="_blank">Earth Fact Sheet</a> semimajor axis is 1.00000011 AU. It is not substituted.</p>
+  </div>
+
+  <p class="band">Literacy · the words on the readout</p>
+  <dl class="glossary">
+    <div class="gloss"><dt>β</dt><dd>Radiation force divided by gravitational force. For a sphere, 3 L Q_pr / (16 π G M c ρ s). It does not contain r. Move the distance and β stays. Change the size, the density, Q_pr, or the star, and it moves.</dd></div>
+    <div class="gloss"><dt>Blowout</dt><dd>β = 0.5. A grain released from a parent on a circular orbit already has the parent’s speed. With gravity reduced by (1 − β), that speed is the escape speed when β is one half, and it is more than escape when β is larger. The shade on the plot is β &gt; 0.5. The line is the half.</dd></div>
+    <div class="gloss"><dt>Q_pr</dt><dd>How much of the geometric cross-section the light uses for momentum. The opening value is 1. Nesvorný et al. 2006 call 1 the geometrical-optics limit for a grain much larger than the wavelength. The slider runs from 0 to 2 so a different efficiency can be typed. This page does not compute 2 from a scattering law, and it does not compute a Mie curve. Burns, Lamy, and Soter define Q_pr as Q_abs + Q_sca (1 − 〈cos α〉).</dd></div>
+    <div class="gloss"><dt>Poynting–Robertson time</dt><dd>t_PR = c r² / (4 G M β), in Julian years of 31,557,600 seconds. It is the time for a circular orbit to spiral into the star if β stays constant and nothing else acts. It is shown only when 0 &lt; β &lt; 0.5. At β ≥ 0.5 the card says “Not bound.”</dd></div>
+    <div class="gloss gloss-wide"><dt>What is left out</dt><dd>Q_pr = 1 is a geometric-optics approximation. Burns, Lamy, and Soter 1979 evaluate Mie theory for real materials and find Q_pr small for the tiniest grains. In that study only iron, magnetite, and graphite had radiation pressure exceeding gravity, and then only near 0.1 µm. A fixed Q_pr makes this plot a straight line on log-log paper. Real grains are porous and not spheres. The same paper describes the aircraft collections as aggregates. The opening density, 2 g/cm³, is the bulk density Nesvorný et al. 2006 used for every particle. They attribute about 2 g/cm³ for stratospheric interplanetary dust to Love et al. 1994. Solar-wind drag is not in the time. Nesvorný et al. 2006 assumed it has the same form as Poynting–Robertson drag and contributes about 30% for the Sun, citing Gustafson 1994. About 30% is their assumption. It is not folded in. Collisions, planets, and the Yarkovsky effect are not in the time either. Burns, Lamy, and Soter discuss Yarkovsky for metre-to-kilometre bodies.</dd></div>
+  </dl>
+
+  <p class="band">Sources · the constants and the grains</p>
+  <div class="refs">
+    <h3>Cited, not invented</h3>
+    <ul>
+      <li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?c" rel="noopener" target="_blank">NIST — speed of light in vacuum</a> — c = 299,792,458 m/s exactly. The same defining constant as the solar-sail desk.</li>
+      <li><a href="https://www.iau.org/static/resolutions/IAU2012_English.pdf" rel="noopener" target="_blank">IAU 2012 Resolution B2</a> — the astronomical unit is 149,597,870,700 m exactly. Distance in metres is the AU value times that length.</li>
+      <li><a href="https://arxiv.org/pdf/1510.07674" rel="noopener" target="_blank">IAU 2015 Resolution B3</a> (Prša et al. 2016, AJ 152, 41) — nominal solar luminosity 3.828 × 10²⁶ W, and nominal solar mass parameter 1.3271244 × 10²⁰ m³ s⁻². Conversion constants, not new measurements. The resolution text is also at the <a href="https://iauarchive.eso.org/static/resolutions/IAU2015_English.pdf" rel="noopener" target="_blank">IAU archive</a>. If an SI mass is required, the paper names the CODATA 2014 value G = 6.67408 × 10⁻¹¹ m³ kg⁻¹ s⁻². This page multiplies by (GM) and does not divide by G. G × ((GM)/G) is the same product.</li>
+      <li><a href="https://doi.org/10.1016/0019-1035(79)90050-2" rel="noopener" target="_blank">Burns, Lamy, and Soter 1979, Icarus 40, 1–48</a> — radiation pressure and Poynting–Robertson drag, with Q_pr. β is the force ratio. A grain released from a circular orbit is unbound at β = 0.5. The NASA record is <a href="https://ntrs.nasa.gov/citations/19790070469" rel="noopener" target="_blank">NTRS 19790070469</a>. Mie results in that paper are cited here and not redrawn.</li>
+      <li><a href="https://doi.org/10.1086/145244" rel="noopener" target="_blank">Wyatt and Whipple 1950, Astrophysical Journal 111, 134</a> — the inspiral time for a perfectly absorbing grain. Burns, Lamy, and Soter keep that time, with Q_pr inside β. Also <a href="https://ui.adsabs.harvard.edu/abs/1950ApJ...111..134W/abstract" rel="noopener" target="_blank">ADS</a>.</li>
+      <li><a href="https://www.sciencedirect.com/science/article/pii/S0019103514000104" rel="noopener" target="_blank">Burns, Lamy, and Soter 2014, Icarus 232, 263–265</a> — they print t_PR = 400 R²/β years for the Sun, with R in AU. This page’s factor from the nominal constants is 400.494 Julian years. 400 is not substituted.</li>
+      <li><a href="https://doi.org/10.1016/j.icarus.2005.10.022" rel="noopener" target="_blank">Nesvorný, Vokrouhlický, Bottke, Nesvorný, and Morbidelli 2006, Icarus 181, 107</a> — Q_pr = 1 for the geometrical-optics limit, bulk density 2.0 g cm⁻³, and an assumption that solar-wind drag contributes about 30% of the Poynting–Robertson drag, cited to Gustafson 1994. The 2.0 g/cm³ is the opening density. The 30% is not applied.</li>
+      <li><a href="https://doi.org/10.1146/annurev.ea.22.050194.003005" rel="noopener" target="_blank">Gustafson 1994, Annual Review of Earth and Planetary Sciences 22, 553</a> — the review Nesvorný et al. 2006 cite for that about 30%. This page does not quote a sentence from behind the paywall. The 30% on the card is their citation, not a new measurement.</li>
+      <li><a href="https://ntrs.nasa.gov/citations/20110023041" rel="noopener" target="_blank">Nesvorný, Janches, Vokrouhlický, Pokorný, Bottke, and Jenniskens — NASA NTRS 20110023041</a> — “Dynamical Model for the Zodiacal Cloud and Sporadic Meteors.” The zodiacal cloud is a circumsolar disk of debris. Meteoroid streams are grains still on similar orbits. Sporadics have evolved away from the parent. Millimetre particles can be destroyed by collisions before Poynting–Robertson drag finishes the inspiral. This page does not compute that collision time. The same paper’s integrations assume solar-wind drag contributes 30% and do not substitute that 30% here.</li>
+      <li><a href="https://iopscience.iop.org/article/10.3847/1538-4357/aa6af8" rel="noopener" target="_blank">Bond et al. 2017, ApJ 840, 70</a> — Sirius A: dynamical mass 2.063 ± 0.023 M☉; luminosity 24.74 ± 0.70 L☉. Central values only. Also <a href="https://arxiv.org/abs/1703.10625" rel="noopener" target="_blank">arXiv:1703.10625</a>.</li>
+      <li><a href="https://iopscience.iop.org/article/10.1088/0004-637X/712/1/250" rel="noopener" target="_blank">Hill, Gulliver, and Adelman 2010, ApJ 712, 250</a> — Vega: luminosity 44 ± 2 L☉. The mass on the button is not from this paper.</li>
+      <li><a href="https://iopscience.iop.org/article/10.1088/2041-8205/761/1/L3" rel="noopener" target="_blank">Monnier et al. 2012, ApJL 761, L3</a> — Vega: mass 2.15 M☉, uncertainties +0.10 and −0.15, from rotating Geneva tracks. Not a dynamical mass. The luminosity on the button is not from this paper.</li>
+      <li><a href="https://science.nasa.gov/solar-system/kuiper-belt/facts/" rel="noopener" target="_blank">NASA Science — Kuiper Belt facts</a> — classical KBOs have a similar average distance between about 40 and 50 AU. The inner edge of the wider description begins at Neptune’s orbit, about 30 AU. The button is 40. About 30 is not substituted. The same sentence is on the dwarf-planets desk.</li>
+      <li><a href="https://science.nasa.gov/solar-system/10-things-whats-that-space-rock/" rel="noopener" target="_blank">NASA Science — What’s that space rock?</a> — most asteroids reside in the main belt, a ring between the orbits of Mars and Jupiter. The page does not print 2.5 AU. The button’s 2.5 is a round mark inside that ring.</li>
+      <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" rel="noopener" target="_blank">NASA NSSDCA — Earth Fact Sheet</a> — Semimajor axis (AU) 1.00000011. Not the 1 AU button.</li>
+    </ul>
+  </div>
+  <p class="page-credit">Classroom picture of radiation pressure and Poynting–Robertson drag on a sphere. L☉ and (GM)☉ are the IAU 2015 nominal constants. c and the astronomical unit are exact. A Julian year is 365.25 days of 86,400 seconds. The opening grain is β = 0.28712, blowout 0.57424 µm, and 1,394.9 Julian years from 1 AU. The round 400 and the about 30% solar-wind addition are cited and not substituted. Not a trajectory and not for mission design. Earthrise preview: NASA / Bill Anders (public domain).</p>
+
+  <p class="band">Keep going</p>
+  <div class="more">
+    <a href="/science/astronomy/solar-sail/"><p class="n">The push</p><h3>Solar sail</h3><p>The same light on a flat sail. At 1 AU a perfect reflector, face-on, feels 9.080 μN/m². A grain is not a sail.</p></a>
+    <a href="/science/astronomy/meteors/"><p class="n">The shower</p><h3>Meteors</h3><p>Grains that hit the air. The hourly rate is ZHR, altitude, and the sky. This page is the orbit before that.</p></a>
+    <a href="/science/astronomy/comets/"><p class="n">The tail</p><h3>Comets</h3><p>The dust tail lags along the orbit. Streams are the grains a comet has just left.</p></a>
+    <a href="/science/astronomy/asteroids/"><p class="n">The belt</p><h3>Asteroids</h3><p>The 3:1 from Jupiter’s fact sheet is 2.501516 AU. The 2.5 button is the round mark, not that gap.</p></a>
+    <a href="/science/astronomy/dwarf-planets/"><p class="n">The belt</p><h3>Dwarf planets</h3><p>NASA’s classical Kuiper belt, about 40 to 50 AU. The 40 button is the inner figure of that sentence.</p></a>
+    <a href="/science/astronomy/stellar-lifetime/"><p class="n">The clock</p><h3>Stellar lifetime</h3><p>Sirius A and Vega, the same central masses and luminosities. Lifetime there is M/L. β here is L/M.</p></a>
+    <a href="/science/astronomy/"><p class="n">Map</p><h3>Solar map</h3><p>The neighborhood the grain is drifting through. Still a schematic.</p></a>
+  </div>
+
+  {% include footer.html %}
+</div>
+
+<div id="dust-help-dialog" class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="dust-help-title" hidden>
+  <div class="help-card">
+    <div class="help-head">
+      <h2 id="dust-help-title">Dust desk</h2>
+      <button type="button" data-help-close>Close</button>
+    </div>
+    <p class="help-lead">A classroom sphere. Not a trajectory and not a Mie model.</p>
+    <h3>Controls</h3>
+    <table>
+      <caption>Controls</caption>
+      <tbody>
+        <tr><th scope="row">Radius</th><td>0.01 to 1,000 µm, on a logarithmic slider. The Left and Right keys on the plot step it.</td></tr>
+        <tr><th scope="row">Density</th><td>0.1 to 10 g/cm³. The opening value is 2, the bulk density Nesvorný et al. 2006 used.</td></tr>
+        <tr><th scope="row">Q_pr</th><td>0 to 2. The opening value is 1. Zero turns the force off.</td></tr>
+        <tr><th scope="row">Star</th><td>Sun, Sirius A, and Vega set luminosity and mass. The Sun is the nominal unit. Sirius A is Bond et al. 2017. Vega is Hill et al. 2010 for luminosity and Monnier et al. 2012 for mass. Uncertainties are not folded in.</td></tr>
+        <tr><th scope="row">Distance</th><td>0.1 to 100 AU, logarithmic. Earth is 1 AU, the unit. Belt is the round 2.5 AU. Kuiper is 40 AU. β does not use the distance. The time does.</td></tr>
+      </tbody>
+    </table>
+    <h3>Readouts</h3>
+    <table>
+      <caption>Readouts</caption>
+      <tbody>
+        <tr><th scope="row">β</th><td>3 L Q_pr / (16 π G M c ρ s). Independent of distance.</td></tr>
+        <tr><th scope="row">Blowout</th><td>The radius where β = 0.5. Smaller grains, at this fixed Q_pr, are unbound if released from a circular orbit.</td></tr>
+        <tr><th scope="row">Inspiral</th><td>c r² / (4 G M β), in Julian years, only while β is between 0 and 0.5.</td></tr>
+        <tr><th scope="row">Per orbit</th><td>The fractional radius lost in one circular orbit at this distance. It is small. The drawing exaggerates it.</td></tr>
+        <tr><th scope="row">Sun factor</th><td>400.494 Julian years, so the Sun’s time is that number times (r/AU)² / β. The printed 400 is not used.</td></tr>
+      </tbody>
+    </table>
+    <h3>Keyboard and touch</h3>
+    <table>
+      <caption>Keyboard and touch</caption>
+      <tbody>
+        <tr><th scope="row">Buttons</th><td>Enter or Space selects. The pressed button is aria-pressed. Targets are at least 44 pixels on a side.</td></tr>
+        <tr><th scope="row">Phone</th><td>Below 900 pixels the long section row becomes a single Sections control. Open it for the same links. The site menu is the Menu button in the top bar.</td></tr>
+        <tr><th scope="row">This dialog</th><td>The question mark, or ?, opens it. Escape closes it. Tab stays inside until you close it. Click the dim page behind the card to close it.</td></tr>
+      </tbody>
+    </table>
+    <div class="help-foot"></div>
+  </div>
+</div>
+
+<script src="/science/astronomy/dust/dust.js"></script>
+<script src="/science/astronomy/dust/dust-page.js"></script>
+</body>
+</html>
