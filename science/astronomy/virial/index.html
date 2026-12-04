@@ -1,0 +1,503 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+{% include head-layout.html %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virial mass — clusters and dark matter — Steven Philley</title>
+<meta name="description" content="Interactive virial-mass desk. M = k σ² R / G. k = 5 is a uniform sphere. k = 3 is an isotropic estimate. Zwicky 1937’s Coma mean square gives σ = 707.106781 km/s. A radius of order 2×10^6 light-years converts to 0.613202788 Mpc. k = 5 gives 3.564372 × 10^14 solar masses. Educational approximation, not a mass model.">
+<link rel="canonical" href="https://stevenphilley.com/science/astronomy/virial/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steven Philley">
+<meta property="og:title" content="Virial mass — clusters and dark matter">
+<meta property="og:description" content="M = k σ² R / G. Zwicky 1937’s Coma figure at k = 5 is 3.564372 × 10^14 solar masses. k = 3 is 2.138623 × 10^14. Educational approximation, not a mass model.">
+<meta property="og:url" content="https://stevenphilley.com/science/astronomy/virial/">
+<meta property="og:image" content="https://stevenphilley.com/publicphotos/img/earthrise.jpg">
+<meta property="og:image:alt" content="Earthrise over the lunar horizon — NASA / Bill Anders">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Virial mass — clusters and dark matter">
+<meta name="twitter:description" content="707.106781 km/s and 0.613202788 Mpc at k = 5 give 3.564372 × 10^14 solar masses. Not a mass model.">
+<meta name="twitter:image" content="https://stevenphilley.com/publicphotos/img/earthrise.jpg">
+<script src="/js/sp-theme-boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+body{background:var(--base-2,#14161c);color:var(--ink,#e8e6e1)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 88px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.12em);text-transform:uppercase}
+.subnav a{border:1px solid var(--line,#2c303a);padding:7px 12px;color:var(--ink-soft,#9b9a96);text-decoration:none}
+.subnav a:hover,.subnav a[aria-current="page"]{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1)}
+.subnav a[aria-current="page"]{background:color-mix(in srgb,var(--accent,#c8b48a) 12%,transparent)}
+.subnav-phone{display:none}
+.kicker{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.16em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:28px 0 10px}
+h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(44px,9vw,88px);line-height:.88;margin:0}
+.lede{max-width:68ch;margin:16px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-135,13.5px);line-height:var(--lh-prose,1.7);color:var(--ink-soft,#9b9a96)}
+.lede a{color:var(--ink,#e8e6e1);text-decoration:underline;text-underline-offset:3px}
+.lede a:hover{color:var(--accent,#c8b48a)}
+.note-schematic{margin:14px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:var(--lh-prose,1.6);color:var(--muted,#63666e);max-width:72ch}
+.note-schematic a{color:var(--ink,#e8e6e1)}
+.band{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.16em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:36px 0 14px;display:flex;align-items:center;gap:14px}
+.band::after{content:"";flex:1;height:1px;background:var(--line,#2c303a)}
+.band.has-help .band-label{min-width:0}
+.help-q{appearance:none;flex:0 0 auto;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));background:transparent;color:var(--accent,#c8b48a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:18px;line-height:1;letter-spacing:0;text-transform:none;cursor:pointer}
+.help-q:hover,.help-q:focus-visible,.help-q[aria-expanded="true"]{border-color:var(--accent,#c8b48a);color:var(--ink,#e8e6e1);outline:none}
+.help-dialog{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;overflow:auto;background:rgba(0,0,0,.62)}
+.help-dialog[hidden]{display:none}
+.help-card{width:min(640px,100%);margin:0 auto;background:var(--base-2,#14161c);border:1px solid var(--line,#2c303a);color:var(--ink,#e8e6e1)}
+.help-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2c303a)}
+.help-head h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:32px;letter-spacing:.06em;margin:0;text-transform:none}
+.help-head button{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:inherit;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;padding:8px 12px;min-height:44px;min-width:44px;cursor:pointer}
+.help-head button:hover,.help-head button:focus-visible{border-color:var(--accent,#c8b48a);color:inherit;outline:none}
+.help-lead{margin:0;padding:10px 14px 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.5;color:var(--muted,#63666e);text-transform:none;letter-spacing:0}
+.help-card h3{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:14px 14px 0}
+.help-card table{width:calc(100% - 28px);margin:4px 14px 0;border-collapse:collapse}
+.help-card caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.help-card th,.help-card td{text-align:left;vertical-align:top;padding:7px 8px 7px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45;font-weight:400;text-transform:none;letter-spacing:0}
+.help-card th{width:34%;color:var(--ink,#e8e6e1)}
+.help-card td{color:var(--ink-soft,#9b9a96)}
+.help-foot{height:12px}
+.stage{display:grid;grid-template-columns:minmax(280px,1.25fr) minmax(250px,.75fr);gap:12px;align-items:stretch}
+.diagram{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.28);padding:12px 12px 14px;position:relative;min-width:0;display:flex;flex-direction:column}
+.diagram .hint{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e);margin:0 0 8px}
+.diagram canvas{display:block;width:100%;height:auto;touch-action:manipulation;background:transparent}
+.diagram canvas:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;color:var(--muted,#63666e)}
+.swatch{width:18px;height:0;border-top:2px solid var(--accent,#c8b48a);flex:0 0 auto}
+.swatch.line{border-top-style:dashed;border-top-color:var(--ink-soft,#9b9a96)}
+.swatch.dot{width:10px;height:10px;border:0;border-radius:50%;background:var(--ink,#e8e6e1)}
+.scale-note{margin:10px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:1.5;color:var(--ink-soft,#9b9a96)}
+.controls{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.pick-label{margin:2px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e)}
+.slider-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slider-row label{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e);min-width:7.5ch}
+.slider-row input[type="range"]{flex:1 1 140px;min-width:120px;min-height:44px;accent-color:var(--accent,#c8b48a)}
+.slider-row input[type="range"]:focus-visible,.slider-row select:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+.num{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:var(--ink,#e8e6e1);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:16px;min-height:44px;padding:0 10px;width:18ch;min-width:0}
+.num:focus-visible{outline:none;border-color:var(--accent,#c8b48a)}
+.num[aria-invalid="true"]{border-color:var(--accent,#c8b48a)}
+.field-error{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);line-height:1.45;color:var(--accent,#c8b48a)}
+.field-error[hidden]{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:var(--ink-soft,#9b9a96);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;padding:10px 12px;min-height:44px;min-width:44px;cursor:pointer;line-height:1.25;text-align:center}
+.presets button:hover,.presets button:focus-visible{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1);outline:none}
+.presets button[aria-pressed="true"]{color:var(--base-2,#14161c);background:var(--ink,#e8e6e1);border-color:var(--ink,#e8e6e1)}
+.detail{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:20px 20px 18px;display:flex;flex-direction:column;min-width:0}
+.detail .tier{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.detail h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);letter-spacing:.04em;margin:0 0 8px;line-height:.95}
+.detail h2 .unit{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:.38em;letter-spacing:0;font-weight:400}
+.detail .range{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);letter-spacing:var(--sp-track,.04em);color:var(--accent,#c8b48a);margin:0 0 12px}
+.stats{margin:0 0 12px;padding:0;list-style:none;border-top:1px solid var(--line,#2c303a)}
+.stats li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45}
+.stats .k{color:var(--muted,#63666e);letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.stats .v{color:var(--ink,#e8e6e1);text-align:right}
+.why{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-13,13px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96)}
+.why + .why{margin-top:10px}
+.why a,.myth a,.refs a,.page-credit a,.glossary a,.note-schematic a,.scale-note a,.lede a,.means a{color:var(--ink,#e8e6e1)}
+.myth{margin-top:14px;border:1px solid color-mix(in srgb,var(--accent,#c8b48a) 35%,var(--line,#2c303a));background:rgba(0,0,0,.14);padding:16px 16px 14px}
+.myth .tag{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 8px}
+.myth h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(26px,4vw,34px);letter-spacing:.04em;margin:0 0 8px;line-height:1}
+.myth p{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96)}
+.myth p + p{margin-top:10px}
+.means{display:grid;grid-template-columns:1fr;gap:10px}
+.means p{margin:0;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:14px 16px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96)}
+.means strong{color:var(--ink,#e8e6e1);font-weight:500}
+.glossary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gloss{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:14px 16px}
+.gloss dt{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.gloss dd{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.6);color:var(--ink-soft,#9b9a96)}
+.gloss-wide{grid-column:1 / -1}
+.refs{margin-top:8px;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:18px 18px 16px}
+.refs h3{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 12px}
+.refs ul{margin:0;padding:0;list-style:none}
+.refs li{padding:8px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.55);color:var(--ink-soft,#9b9a96)}
+.refs li:first-child{border-top:0;padding-top:0}
+.page-credit{margin-top:14px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-105,10.5px);line-height:var(--lh-prose,1.55);color:var(--muted,#63666e);max-width:72ch}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.more a{display:block;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:16px;text-decoration:none;color:inherit}
+.more a:hover{border-color:color-mix(in srgb,var(--accent,#c8b48a) 40%,var(--line,#2c303a))}
+.more .n{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.more h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.04em;margin:0;line-height:1}
+.more p{margin:8px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.55);color:var(--ink-soft,#9b9a96)}
+.flux-table{width:100%;border-collapse:collapse;margin:0}
+.flux-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.flux-table th,.flux-table td{text-align:left;padding:8px 8px 8px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);font-weight:400;color:var(--ink-soft,#9b9a96)}
+.flux-table th{color:var(--ink,#e8e6e1)}
+.dial-link{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line,#2c303a);color:var(--accent,#c8b48a);letter-spacing:0;flex-shrink:0}
+.dial-link:hover,.dial-link:focus-visible{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1);outline:none}
+.dial-link svg{width:14px;height:14px;display:block}
+.top-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media (max-width:899px){
+  .subnav-desk{display:none}
+  .subnav-phone{display:block;margin:18px 0 0}
+  .subnav-phone summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line,#2c303a);padding:0 14px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.12em);text-transform:uppercase;color:var(--ink,#e8e6e1)}
+  .subnav-phone summary::-webkit-details-marker{display:none}
+  .subnav-phone summary:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+  .subnav-phone summary::after{content:"Open";color:var(--accent,#c8b48a);font-size:var(--fs-10,10px)}
+  .subnav-phone[open] summary::after{content:"Close"}
+  .subnav-phone .subnav{margin-top:8px}
+  .help-dialog{padding:12px 10px 24px}
+  .help-head{align-items:flex-start}
+  .help-head h2{font-size:28px}
+  .help-card th,.help-card td{display:block;width:auto}
+  .help-card td{border-top:0;padding-top:2px}
+}
+@media (max-width:860px){
+  .stage,.glossary,.more{grid-template-columns:1fr}
+  .stats li{flex-direction:column;gap:2px}
+  .stats .v{text-align:left}
+}
+
+.swatch.preset{width:10px;height:10px;border:0;border-radius:50%;background:#6ea4b8}
+.swatch.now{width:10px;height:10px;border:0;border-radius:50%;background:var(--ink,#e8e6e1)}
+.sheet{margin-top:8px;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:12px 12px 8px;overflow-x:auto}
+.sheet table{width:100%;border-collapse:collapse;min-width:780px}
+.sheet caption{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);text-align:left;margin:0 0 8px}
+.sheet th,.sheet td{text-align:left;padding:8px 8px 8px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.4;font-weight:400;color:var(--ink-soft,#9b9a96);vertical-align:top}
+.sheet th{color:var(--muted,#63666e);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.sheet tr.is-on th,.sheet tr.is-on td{color:var(--ink,#e8e6e1)}
+select.num{width:auto;max-width:100%}
+</style>
+<noscript>
+<style>
+@media (max-width:899px){
+  .subnav-desk{display:flex !important}
+  .subnav-phone{display:none !important}
+}
+</style>
+</noscript></head>
+<body>
+{% include nav.html %}
+
+<div class="wrap">
+  <div class="sp-subnav">
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <a href="/science/">Science</a>
+      <a href="/science/astronomy/">Astronomy</a>
+      <a href="/science/atmosphere/">Atmosphere</a>
+      <div class="top-tools">
+      <a class="dial-link" href="/circular-calendar.html" aria-label="Annual Dial" title="Annual Dial">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 7.25v5.1l3.35 1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      </div>
+    </div>
+  </div>
+
+<nav class="subnav subnav-desk" aria-label="Astronomy sections">
+    <a href="/science/astronomy/">Solar map</a>
+    <a href="/science/astronomy/moon/">Moon</a>
+    <a href="/science/astronomy/libration/">Libration</a>
+    <a href="/science/astronomy/eclipses/">Eclipses</a>
+    <a href="/science/astronomy/occultations/">Occultations</a>
+    <a href="/science/astronomy/tides/">Tides</a>
+    <a href="/science/astronomy/tidal-locking/">Tidal locking</a>
+    <a href="/science/astronomy/local-sky/">Local sky</a>
+    <a href="/science/astronomy/seasons/">Seasons</a>
+    <a href="/science/astronomy/obliquity/">Obliquity</a>
+    <a href="/science/astronomy/twilight/">Twilight</a>
+    <a href="/science/astronomy/airmass/">Airmass</a>
+    <a href="/science/astronomy/refraction/">Refraction</a>
+    <a href="/science/astronomy/precession/">Precession</a>
+    <a href="/science/astronomy/analemma/">Analemma</a>
+    <a href="/science/astronomy/sundial/">Sundial</a>
+    <a href="/science/astronomy/sidereal/">Sidereal</a>
+    <a href="/science/astronomy/star-trails/">Star trails</a>
+    <a href="/science/astronomy/foucault/">Foucault</a>
+    <a href="/science/astronomy/planet-days/">Planet days</a>
+    <a href="/science/astronomy/synodic/">Synodic</a>
+    <a href="/science/astronomy/retrograde/">Retrograde</a>
+    <a href="/science/astronomy/opposition/">Opposition</a>
+    <a href="/science/astronomy/kepler/">Kepler</a>
+    <a href="/science/astronomy/binary-stars/">Binary stars</a>
+    <a href="/science/astronomy/barycenter/">Barycenter</a>
+    <a href="/science/astronomy/resonances/">Resonances</a>
+    <a href="/science/astronomy/asteroids/">Asteroids</a>
+    <a href="/science/astronomy/escape/">Escape</a>
+    <a href="/science/astronomy/atmospheric-escape/">Gases</a>
+    <a href="/science/astronomy/entry/">Entry</a>
+    <a href="/science/astronomy/hohmann/">Hohmann</a>
+    <a href="/science/astronomy/vis-viva/">Vis-viva</a>
+    <a href="/science/astronomy/satellites/">Satellites</a>
+    <a href="/science/astronomy/sun-synchronous/">Sun-synchronous</a>
+    <a href="/science/astronomy/spin-gravity/">Spin gravity</a>
+    <a href="/science/astronomy/time-dilation/">Time dilation</a>
+    <a href="/science/astronomy/light-time/">Light time</a>
+    <a href="/science/astronomy/link-budget/">Link budget</a>
+    <a href="/science/astronomy/eccentricity/">Eccentricity</a>
+    <a href="/science/astronomy/comets/">Comets</a>
+    <a href="/science/astronomy/interstellar/">Interstellar</a>
+    <a href="/science/astronomy/solar-cycle/">Solar cycle</a>
+    <a href="/science/astronomy/aurora/">Aurora</a>
+    <a href="/science/astronomy/magnetospheres/">Magnetospheres</a>
+    <a href="/science/astronomy/van-allen/">Van Allen</a>
+    <a href="/science/astronomy/cme/">Solar wind</a>
+    <a href="/science/astronomy/parker-spiral/">Parker spiral</a>
+    <a href="/science/astronomy/oberth/">Oberth</a>
+    <a href="/science/astronomy/rocket/">Rocket</a>
+    <a href="/science/astronomy/solar-sail/">Solar sail</a>
+    <a href="/science/astronomy/dust/">Dust</a>
+    <a href="/science/astronomy/gravity-assist/">Gravity assist</a>
+    <a href="/science/astronomy/c3/">C3</a>
+    <a href="/science/astronomy/lagrange/">Lagrange</a>
+    <a href="/science/astronomy/roche/">Roche</a>
+    <a href="/science/astronomy/rings/">Rings</a>
+    <a href="/science/astronomy/hill/">Hill</a>
+    <a href="/science/astronomy/angular-size/">Angular size</a>
+    <a href="/science/astronomy/telescope/">Telescope</a>
+    <a href="/science/astronomy/seeing/">Seeing</a>
+    <a href="/science/astronomy/venus/">Venus</a>
+    <a href="/science/astronomy/mercury/">Mercury</a>
+    <a href="/science/astronomy/mars/">Mars</a>
+    <a href="/science/astronomy/jupiter/">Jupiter</a>
+    <a href="/science/astronomy/saturn/">Saturn</a>
+    <a href="/science/astronomy/uranus/">Uranus</a>
+    <a href="/science/astronomy/neptune/">Neptune</a>
+    <a href="/science/astronomy/dwarf-planets/">Dwarf planets</a>
+    <a href="/science/astronomy/ocean-worlds/">Ocean worlds</a>
+    <a href="/science/astronomy/phases/">Phases</a>
+    <a href="/science/astronomy/stars/">Stars</a>
+    <a href="/science/astronomy/magnitude/">Magnitude</a>
+    <a href="/science/astronomy/meteors/">Meteors</a>
+    <a href="/science/astronomy/impacts/">Impacts</a>
+    <a href="/science/astronomy/blackbody/">Blackbody</a>
+    <a href="/science/astronomy/spectra/">Spectra</a>
+    <a href="/science/astronomy/21cm/">21 cm</a>
+    <a href="/science/astronomy/hr/">HR diagram</a>
+    <a href="/science/astronomy/stellar-lifetime/">Stellar lifetime</a>
+    <a href="/science/astronomy/star-formation/">Star formation</a>
+    <a href="/science/astronomy/fusion/">Fusion</a>
+    <a href="/science/astronomy/neutrinos/" >Neutrinos</a>
+    <a href="/science/astronomy/black-holes/">Black holes</a>
+    <a href="/science/astronomy/accretion/">Accretion</a>
+    <a href="/science/astronomy/compact-stars/">Compact stars</a>
+    <a href="/science/astronomy/supernovae/">Supernovae</a>
+    <a href="/science/astronomy/gravitational-waves/">Gravitational waves</a>
+    <a href="/science/astronomy/pulsars/">Pulsars</a>
+    <a href="/science/astronomy/lensing/">Lensing</a>
+    <a href="/science/astronomy/redshift/">Redshift</a>
+    <a href="/science/astronomy/parallax/">Parallax</a>
+    <a href="/science/astronomy/proper-motion/">Proper motion</a>
+    <a href="/science/astronomy/aberration/">Aberration</a>
+    <a href="/science/astronomy/distance-ladder/">Distance ladder</a>
+    <a href="/science/astronomy/cosmology/">Cosmology</a>
+    <a href="/science/astronomy/cmb/">CMB</a>
+    <a href="/science/astronomy/nearest-stars/">Nearest stars</a>
+    <a href="/science/astronomy/exoplanets/">Exoplanets</a>
+    <a href="/science/astronomy/direct-imaging/">Direct imaging</a>
+    <a href="/science/astronomy/transit/">Transit</a>
+    <a href="/science/astronomy/radial-velocity/">Radial velocity</a>
+    <a href="/science/astronomy/frost-line/">Frost line</a>
+    <a href="/science/astronomy/habitable-zone/">Habitable zone</a>
+    <a href="/science/astronomy/temperatures/">Temperatures</a>
+    <a href="/science/astronomy/scale-height/">Scale height</a>
+    <a href="/science/astronomy/density/">Density</a>
+    <a href="/science/astronomy/rotation-curve/">Rotation curves</a>
+    <a href="/science/astronomy/virial/" aria-current="page">Virial mass</a>
+    <a href="/science/astronomy/galaxy/">Galaxy</a>
+</nav>
+
+  <details class="subnav-phone">
+    <summary>Sections · Virial mass</summary>
+    <nav class="subnav" id="phone-sections" aria-label="Astronomy sections"></nav>
+  </details>
+
+  <p class="kicker">Vol. Science · Astronomy · The cluster scale</p>
+  <h1>Virial mass</h1>
+  <p class="lede">A steady, self-gravitating system balances kinetic energy against gravity. The scalar virial theorem for that balance, with no surface term, is <strong>2K + W = 0</strong>. If the line-of-sight dispersion <strong>σ</strong> is isotropic, the mean-square speed is <strong>3σ²</strong> and <strong>K = (3/2) M σ²</strong>. The potential depends on how the mass is arranged. This page writes the result as <strong>M = k σ² R / G</strong>. <strong>k = 5</strong> is a uniform sphere, <strong>W = −(3/5) G M² / R</strong>, with <strong>R</strong> the outer radius. <strong>k = 3</strong> takes <strong>|W| = G M² / R</strong>, a structural factor of order unity, not a solved density law. The prefactor is model dependent. A half-light radius is not that outer radius, and a central dispersion is not a global one. Zwicky 1937 prints a Coma mean square of about <strong>5 × 10<sup>15</sup> cm² s<sup>−2</sup></strong>. Its square root is <strong>707.106781 km/s</strong>. His radius, of the order of <strong>2 × 10<sup>6</sup></strong> light-years, converts with the modern light-year to <strong>0.613202788 Mpc</strong>. At <strong>k = 5</strong> that is <strong>7.087433 × 10<sup>44</sup> kg</strong>, <strong>3.564372 × 10<sup>14</sup></strong> solar masses. Kilograms use the 2022 CODATA <strong>G</strong>. Solar masses use the IAU 2015 nominal <strong>GM☉</strong>, so <strong>G</strong> cancels. A spiral’s flat outer speed is the <a href="/science/astronomy/rotation-curve/">rotation-curve</a> desk. A point mass bending light is the <a href="/science/astronomy/lensing/">lensing</a> desk. This page does not compute either.</p>
+  <p class="note-schematic">Educational approximation. Not a mass model. The ± figures on the cited dispersions are not folded in. Zwicky’s own minimum, about <strong>4.5 × 10<sup>13</sup></strong> solar masses for the cluster, is his inequality. It is not this formula. They are not averaged. Colless and Dunn 1996 print <strong>σ<sub>cz</sub> = 1082 km/s</strong> and a virial mass of <strong>0.9 × 10<sup>15</sup> h<sup>−1</sup></strong> solar masses. Their harmonic radius is not loaded, so 1082 is not a button. Hot X-ray gas is named below and is not given a temperature on this page.</p>
+
+  <div class="band has-help">
+    <span class="band-label">Interactive · Mass from dispersion and radius</span>
+    <button type="button" class="help-q" id="virial-help" aria-haspopup="dialog" aria-controls="virial-help-dialog" aria-expanded="false" aria-label="How this virial desk works">?</button>
+  </div>
+
+  <div class="stage">
+    <div class="diagram">
+      <p class="hint" id="orbit-hint">log M versus log σ · this R · k = 5</p>
+      <div class="controls">
+        <p class="pick-label">Preset · cited σ and R. Υ stays whatever is typed.</p>
+        <div class="presets" id="preset-kind" role="group" aria-label="Preset">
+          <button type="button" data-preset="zwicky-coma" aria-pressed="true">Zwicky Coma</button>
+          <button type="button" data-preset="local-group" aria-pressed="false">Local Group</button>
+          <button type="button" data-preset="omega-cen" aria-pressed="false">Omega Centauri</button>
+        </div>
+        <p class="pick-label">Prefactor. 5 is the uniform sphere. 3 is the isotropic estimate.</p>
+        <div class="slider-row">
+          <label for="factor">k</label>
+          <select class="num" id="factor" aria-label="Virial prefactor">
+            <option value="5" selected>5 · uniform sphere</option>
+            <option value="3">3 · isotropic estimate</option>
+          </select>
+        </div>
+        <p class="pick-label">Line-of-sight dispersion, km/s</p>
+        <div class="slider-row">
+          <label for="sigma-range">σ</label>
+          <input type="range" id="sigma-range" min="0" max="1000" step="1" value="0" aria-valuetext="707.106781 km/s">
+          <label for="sigma">Number</label>
+          <input class="num" type="text" id="sigma" inputmode="decimal" autocomplete="off" spellcheck="false" value="707.106781" aria-label="Velocity dispersion in kilometers per second">
+        </div>
+        <p class="pick-label">Radius. The unit changes the number, not the length.</p>
+        <div class="slider-row">
+          <label for="radius-range">R</label>
+          <input type="range" id="radius-range" min="0" max="1000" step="1" value="0" aria-valuetext="0.613202788 Mpc">
+          <label for="radius">Number</label>
+          <input class="num" type="text" id="radius" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.613202788" aria-label="Radius">
+          <label for="unit">Unit</label>
+          <select class="num" id="unit" aria-label="Radius unit">
+            <option value="Mpc" selected>Mpc</option>
+            <option value="kpc">kpc</option>
+          </select>
+        </div>
+        <p class="pick-label">Luminous comparison. L is solar luminosities. Υ is assumed, not measured.</p>
+        <div class="slider-row">
+          <label for="luminosity">L</label>
+          <input class="num" type="text" id="luminosity" inputmode="decimal" autocomplete="off" spellcheck="false" value="85000000000" aria-label="Luminosity in solar luminosities. Leave blank if none is cited.">
+          <label for="upsilon">Υ</label>
+          <input class="num" type="text" id="upsilon" inputmode="decimal" autocomplete="off" spellcheck="false" value="1" aria-label="Assumed stellar mass-to-light ratio in solar units">
+        </div>
+        <p class="field-error" id="field-error" hidden></p>
+      </div>
+      <canvas id="virial-canvas" width="880" height="520" tabindex="0" role="img" aria-label="Zwicky 1937 Coma. k = 5. σ 707.106781 km/s at 0.613202788 Mpc. Virial mass 3.564372 × 10^14 solar masses. Log-log mass against dispersion for this radius. Educational approximation, not a mass model."></canvas>
+      <ul class="legend" aria-label="Diagram key">
+        <li><span class="swatch" aria-hidden="true"></span> This radius</li>
+        <li><span class="swatch preset" aria-hidden="true"></span> Preset, its own R</li>
+        <li><span class="swatch now" aria-hidden="true"></span> The field</li>
+      </ul>
+      <p class="scale-note" id="scale-note">Both axes are logarithmic. The line is M = k σ² R / G at the radius in the field, so it has slope 2. Preset dots use each preset’s own cited radius, so they do not have to sit on the line. Tap the plot or use Left and Right to change σ. Shift steps by a tenth of a decade.</p>
+    </div>
+    <div class="detail" id="readout" aria-live="polite">
+      <p class="tier" id="d-tier">Preset · cited inputs</p>
+      <h2 id="d-title">Zwicky 1937 Coma</h2>
+      <p class="range" id="d-range">3.564372 × 10^14 solar masses · k = 5</p>
+      <ul class="stats" id="stats">
+        <li><span class="k">Prefactor k</span><span class="v">5</span></li>
+        <li><span class="k">Dispersion</span><span class="v">707.106781 km/s</span></li>
+        <li><span class="k">Radius</span><span class="v">0.613202788 Mpc</span></li>
+        <li><span class="k">Mass</span><span class="v">7.087433 × 10^44 kg</span></li>
+        <li><span class="k">Mass</span><span class="v">3.564372 × 10^14 solar masses</span></li>
+        <li><span class="k">Other k</span><span class="v">2.138623 × 10^14 solar masses</span></li>
+        <li><span class="k">Luminosity</span><span class="v">8.500000 × 10^10 solar luminosities</span></li>
+        <li><span class="k">Assumed stellar Υ</span><span class="v">1</span></li>
+        <li><span class="k">Stellar mass Υ L</span><span class="v">8.500000 × 10^10 solar masses</span></li>
+        <li><span class="k">Mass-to-light</span><span class="v">4.193379 × 10^3 solar units</span></li>
+        <li><span class="k">Missing fraction</span><span class="v">0.999762</span></li>
+      </ul>
+      <p class="why" id="d-why">M = k σ² R / G. k = 5 is the uniform sphere. Isotropic line-of-sight motions give K = (3/2) M σ². A uniform sphere has W = −(3/5) G M² / R, and R is the outer radius. 2K + W = 0 then gives M = 5 σ² R / G. σ is 707.106781 km/s. R is 0.613202788 Mpc. The mass is 7.087433 × 10^44 kg, which is 3.564372 × 10^14 solar masses. Solar masses use M/M☉ = k σ² R / GM☉, so G cancels. Kilograms divide by the 2022 CODATA G. The other listed prefactor, k = 3, gives 2.138623 × 10^14 solar masses at the same σ and R. Zwicky 1937 prints a mean square line-of-sight velocity of about 5 × 10^15 cm² s^−2. The square root of that figure, divided by 10^5, is the σ in the field. He prints a radius of the order of 2 × 10^6 light-years. This page converts that figure with the modern light-year, c times the Julian year. The radius field rounds that conversion to the digits it shows. The unrounded quotient is 0.613202787571 Mpc. At the mass digits printed here, the rounded field gives the same mass. He says the cluster contains about one thousand nebulae, and that an average nebula has the luminosity of about 8.5 × 10^7 suns. The product is the luminosity in the field. His minimum average mass is 4.5 × 10^10 solar masses per nebula, so about one thousand of them is 4.5 × 10^13 solar masses. That product is his inequality. It is not this formula. They are not averaged. The assumed stellar mass-to-light ratio is 1 in solar units. That assumption is not a measurement. Stellar mass is Υ L = 8.500000 × 10^10 solar masses. The virial mass-to-light ratio is 4.193379 × 10^3 solar units. The implied missing fraction (M − Υ L) / M is 0.999762, which is 99.9762%. Hot gas is baryonic and is not inside Υ L. A negative fraction means the assumed stellar mass exceeds this estimator. Colless and Dunn 1996 print σ_cz = 1082 km/s for the main Coma cluster and a virial mass of 0.9 × 10^15 h^−1 solar masses. Their harmonic radius is not loaded, so 1082 is not a button. Educational approximation. Not a mass model.</p>
+    </div>
+  </div>
+
+  <p class="band">What the number is</p>
+  <div class="means">
+    <p><strong>Two energies.</strong> K is the kinetic energy. W is the gravitational potential energy, negative. For a system that is steady, and that has no mass flowing through a surface, 2K + W = 0. σ on this page is the one-dimensional line-of-sight root-mean-square. Isotropy turns that into a 3D mean square of 3σ², so K = (3/2) M σ². A uniform sphere of outer radius R has W = −(3/5) G M² / R. Those two statements are k = 5. Replacing (3/5) with 1 is k = 3. A King model, a projected half-light radius, or a harmonic radius takes a different k. This page does not solve the Jeans equation.</p>
+    <p><strong>The Zwicky button, written out.</strong> Zwicky 1937, ApJ 86, 217, prints a mean square line-of-sight velocity of about 5 × 10<sup>15</sup> cm² s<sup>−2</sup>. √(5 × 10<sup>15</sup>) / 10<sup>5</sup> is 707.106781 km/s. He prints a radius of the order of 2 × 10<sup>6</sup> light-years. The light-year here is c × 31,557,600 s, which is 9.4607304725808 × 10<sup>15</sup> m. That conversion is 0.613202787571 Mpc unrounded, and the field shows 0.613202788 Mpc. At k = 5 the mass is 7.087433 × 10<sup>44</sup> kg and 3.564372 × 10<sup>14</sup> solar masses. At k = 3 it is 2.138623 × 10<sup>14</sup> solar masses. He says about one thousand nebulae, each about 8.5 × 10<sup>7</sup> suns. The product is 8.500000 × 10<sup>10</sup> solar luminosities. With an assumed Υ of 1, the mass-to-light ratio is 4.193379 × 10<sup>3</sup> and the missing fraction is 0.999762. His printed minimum average is 4.5 × 10<sup>10</sup> solar masses per nebula, and about one thousand of them is 4.5 × 10<sup>13</sup> solar masses. That is his inequality. It is not substituted. He also prints a mass-to-light factor of order 500, beside about 3 for the local Kapteyn system. 500 is his factor. It is not the ratio this page computes. Zwicky 1933, in the NED translation of Helvetica Physica Acta 6, 110, uses a radius of about one million light-years, which he sets at 10<sup>24</sup> cm, 800 nebulae of 10<sup>9</sup> solar masses, and a Doppler effect of 1000 km/s or more, and he concludes the density would have to be at least 400 times the luminous density. Those 1933 figures are not a button. van den Bergh 1999 reduces eight of those velocities to 1019 ± 360 km/s, or 706 ± 267 km/s if the most deviant galaxy is dropped. Neither is loaded.</p>
+    <p><strong>The other two buttons.</strong> Courteau and van den Bergh 1999 print a Local Group radial dispersion of 61 ± 8 km/s and use r<sub>h</sub> ≈ 350 kpc if M31 holds about 60% of the mass. Their 450 kpc figure is a number-weighted upper limit and is not substituted. At k = 5, 61 km/s and 350 kpc give 1.514037 × 10<sup>12</sup> solar masses and 3.010527 × 10<sup>42</sup> kg. At k = 3 the mass is 9.084225 × 10<sup>11</sup> solar masses. Their published mass, (2.3 ± 0.6) × 10<sup>12</sup> solar masses, uses a different estimator and is not substituted. They do not print a luminosity on that line, so the luminosity field clears. Harris 1996 (2010 edition) prints ω Centauri, NGC 5139, with a central dispersion of 16.8 km/s, a half-light radius of 5.00 arcmin, a distance of 5.2 kpc, and M<sub>V,t</sub> = −10.26. The linear radius is 5.2 × 5.00 arcmin in radians, which is 0.007563093 kpc, 7.563 pc. At k = 5 the mass is 2.481572 × 10<sup>6</sup> solar masses and 4.934383 × 10<sup>36</sup> kg. The Sun Fact Sheet absolute magnitude is +4.83, so the luminosity is 1.086426 × 10<sup>6</sup> solar luminosities. With Υ = 1 the mass-to-light ratio is 2.284162 and the missing fraction is 0.562203. A central dispersion plugged into the uniform-sphere formula is not a catalog dynamical mass. The ±0.3 km/s is not folded in.</p>
+    <p><strong>A round check, not a cluster.</strong> σ = 1000 km/s, R = 1 Mpc, k = 5 gives 1.162543 × 10<sup>15</sup> solar masses and 2.311611 × 10<sup>45</sup> kg. k = 3 is three fifths of that. One parsec is (648000/π) au, 3.085677581491 × 10<sup>16</sup> m. A solar mass is GM☉ / G = 1.9884098707 × 10<sup>30</sup> kg. G’s standard uncertainty, 0.00015 × 10<sup>−11</sup>, is not folded in.</p>
+    <p><strong>Why clusters are the historical case for dark matter.</strong> The stellar mass Υ L on the Zwicky button is a small fraction of the virial mass. The gap is what Zwicky called dark matter. It is not, by itself, a particle. Hot gas fills clusters and shines in X-rays. If that gas is in hydrostatic equilibrium, its pressure gradient is another mass. Łokas and Mamon 2003, comparing kinematic masses, report that Briel, Henry, and Böhringer 1992 derived (1.3 ± 0.4) × 10<sup>15</sup> h<sub>70</sub><sup>−1</sup> solar masses within 3.6 h<sub>70</sub><sup>−1</sup> Mpc from ROSAT, assuming hydrostatic equilibrium. This page does not recompute that mass and does not print a gas temperature. The gas is baryonic, so it is not inside an assumed stellar Υ. The missing fraction (M − Υ L) / M is therefore not a dark-matter fraction.</p>
+    <p><strong>Caveats.</strong> The system may not be in equilibrium. Colless and Dunn 1996 find a non-Gaussian velocity distribution in Coma, a group around NGC 4839, and late-type galaxies whose dispersion is about √2 times the early-type dispersion, which they read as free-fall onto a virialized core. Only the line-of-sight component is observed. Isotropy is an assumption, and projection mixes radii. Substructure matters: Łokas and Mamon 2003, citing Colless and Dunn, note two central galaxies, NGC 4874 and NGC 4889, and the NGC 4839 group. A mass from k = 3 or k = 5 is an educational plug-in of the cited σ and R. It is not those papers’ estimator.</p>
+  </div>
+
+  <p class="band">Presets at both prefactors</p>
+  <div class="sheet">
+    <table>
+      <caption>Cited inputs. Masses are this page’s formula at k = 5 and k = 3. Published masses from other estimators are not in the columns.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Preset</th>
+          <th scope="col">σ</th>
+          <th scope="col">R</th>
+          <th scope="col">L</th>
+          <th scope="col">k = 5</th>
+          <th scope="col">k = 3</th>
+        </tr>
+      </thead>
+      <tbody id="preset-rows">
+        <tr id="row-zwicky-coma" data-preset="zwicky-coma" class="is-on"><th scope="row">Zwicky 1937 Coma</th><td>707.106781 km/s</td><td>0.613202788 Mpc</td><td>8.500000 × 10^10</td><td>3.564372 × 10^14</td><td>2.138623 × 10^14</td></tr>
+        <tr id="row-local-group" data-preset="local-group"><th scope="row">Local Group</th><td>61 km/s</td><td>350 kpc</td><td>—</td><td>1.514037 × 10^12</td><td>9.084225 × 10^11</td></tr>
+        <tr id="row-omega-cen" data-preset="omega-cen"><th scope="row">Omega Centauri</th><td>16.8 km/s</td><td>0.007563093 kpc</td><td>1.086426 × 10^6</td><td>2.481572 × 10^6</td><td>1.488943 × 10^6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="scale-note">Luminosities are solar luminosities. Masses are solar masses. The Local Group luminosity cell is a dash because that paper’s mass line does not print one. Υ = 1 is the opening assumption and is not a column.</p>
+
+  <p class="band">What the words mean</p>
+  <dl class="glossary">
+    <div class="gloss"><dt>Virial theorem</dt><dd>2K + W = 0 for a steady self-gravitating system with no surface term. K is kinetic energy. W is potential energy. This page does not add a surface-pressure term.</dd></div>
+    <div class="gloss"><dt>Line-of-sight σ</dt><dd>The one-dimensional root-mean-square speed along the line of sight, in km/s. Isotropy is what turns it into 3σ². A 3D dispersion plugged into the same box would be the wrong σ.</dd></div>
+    <div class="gloss"><dt>Prefactor k</dt><dd>M = k σ² R / G. k = 5 is the uniform sphere, with R the outer radius. k = 3 uses |W| = G M² / R. Other radii and other density laws take other values. The choice is model dependent.</dd></div>
+    <div class="gloss"><dt>Mass-to-light</dt><dd>Virial mass divided by the typed luminosity, in solar units. It is not a stellar-population fit.</dd></div>
+    <div class="gloss"><dt>Missing fraction</dt><dd>(M − Υ L) / M. Υ is the assumed stellar mass-to-light ratio. Hot gas is not in Υ L. A negative value means the assumed stellar mass exceeds this estimator.</dd></div>
+    <div class="gloss"><dt>Hot gas</dt><dd>Intracluster plasma seen in X-rays. Hydrostatic equilibrium gives another mass. Łokas and Mamon 2003 quote a ROSAT mass from Briel, Henry, and Böhringer 1992. This page does not recompute it.</dd></div>
+    <div class="gloss gloss-wide"><dt>Not equilibrium</dt><dd>Substructure, infall, and a non-Gaussian velocity histogram all break 2K + W = 0. Colless and Dunn 1996 describe that in Coma. Projection hides the other two velocity components. This calculator does not correct for either.</dd></div>
+  </dl>
+
+  <p class="band">Sources</p>
+  <div class="refs">
+    <h3>Where the numbers come from</h3>
+    <ul>
+      <li><a href="https://ui.adsabs.harvard.edu/abs/1937ApJ....86..217Z/abstract" rel="noopener" target="_blank">Zwicky 1937, ApJ 86, 217</a> — “On the Masses of Nebulae and of Clusters of Nebulae.” Mean square line-of-sight velocity about 5 × 10<sup>15</sup> cm² s<sup>−2</sup>. Radius of the order of 2 × 10<sup>6</sup> light-years. About one thousand nebulae. Average luminosity about 8.5 × 10<sup>7</sup> suns. Minimum average mass 4.5 × 10<sup>10</sup> solar masses, which is 9 × 10<sup>43</sup> g. The scan is at <a href="https://articles.adsabs.harvard.edu/pdf/1937ApJ....86..217Z" rel="noopener" target="_blank">ADS</a>.</li>
+      <li><a href="https://ned.ipac.caltech.edu/level5/March17/Zwicky/Zwicky5.html" rel="noopener" target="_blank">Zwicky 1933, Helvetica Physica Acta 6, 110</a> — NED’s translation of “Die Rotverschiebung von extragalaktischen Nebeln.” Radius about one million light-years, set at 10<sup>24</sup> cm. 800 nebulae of 10<sup>9</sup> solar masses. A Doppler effect of 1000 km/s or more, and velocity differences of at least 1500 to 2000 km/s. Density at least 400 times the luminous estimate. Not a button.</li>
+      <li><a href="https://iopscience.iop.org/article/10.1086/316369" rel="noopener" target="_blank">van den Bergh 1999, PASP</a> — a later reduction of eight Coma velocities from Zwicky 1933: σ = 1019 ± 360 km/s, or 706 ± 267 km/s if the most deviant galaxy is dropped. Not loaded.</li>
+      <li><a href="https://ui.adsabs.harvard.edu/abs/1996ApJ...458..435C/abstract" rel="noopener" target="_blank">Colless and Dunn 1996, ApJ 458, 435</a> — main Coma cluster, cz = 6853 km/s, σ<sub>cz</sub> = 1082 km/s. Virial mass 0.9 × 10<sup>15</sup> h<sup>−1</sup> solar masses. NGC 4839 group, σ<sub>cz</sub> = 329 km/s. The harmonic radius is not loaded. Preprint: <a href="https://arxiv.org/abs/astro-ph/9508070" rel="noopener" target="_blank">astro-ph/9508070</a>.</li>
+      <li><a href="https://doi.org/10.1086/300942" rel="noopener" target="_blank">Courteau and van den Bergh 1999, AJ 118, 337</a> — Local Group radial velocity dispersion 61 ± 8 km/s. r<sub>h</sub> ≈ 350 kpc if M31 accounts for about 60% of the mass. The number-weighted r<sub>h</sub> ≈ 450 kpc is called an upper limit. Published mass (2.3 ± 0.6) × 10<sup>12</sup> solar masses, from a different estimator. Not substituted.</li>
+      <li><a href="https://ui.adsabs.harvard.edu/abs/1996AJ....112.1487H/abstract" rel="noopener" target="_blank">Harris 1996, AJ 112, 1487</a> — the 2010 edition of the Milky Way globular-cluster catalog. NGC 5139: distance 5.2 kpc, central dispersion 16.8 ± 0.3 km/s, half-light radius 5.00 arcmin, M<sub>V,t</sub> = −10.26. The December 2010 machine table is <a href="https://physics.mcmaster.ca/Fac_Harris/mwgc.dat" rel="noopener" target="_blank">mwgc.dat</a>. The uncertainty is not folded in.</li>
+      <li><a href="https://arxiv.org/abs/astro-ph/0302461" rel="noopener" target="_blank">Łokas and Mamon 2003, MNRAS 343, 401</a> — Jeans models of Coma. They report that Briel, Henry, and Böhringer 1992, A&amp;A 259, L31, derived (1.3 ± 0.4) × 10<sup>15</sup> h<sub>70</sub><sup>−1</sup> solar masses within 3.6 h<sub>70</sub><sup>−1</sup> Mpc from ROSAT, assuming hydrostatic equilibrium. This page quotes that comparison and does not recompute it. Their own fitted virial radius is not loaded as a σ-and-R pair, because the dispersion in that paper is a profile.</li>
+      <li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?bg" rel="noopener" target="_blank">NIST — Newtonian constant of gravitation</a> — 2022 CODATA, G = 6.67430 × 10<sup>−11</sup> m³ kg<sup>−1</sup> s<sup>−2</sup>, standard uncertainty 0.00015 × 10<sup>−11</sup>. Used for the kilogram mass. The uncertainty is not folded in.</li>
+      <li><a href="https://arxiv.org/pdf/1510.07674" rel="noopener" target="_blank">IAU 2015 Resolution B3</a> (Prša et al. 2016, AJ 152, 41) — nominal solar mass parameter GM☉ = 1.3271244 × 10<sup>20</sup> m³ s<sup>−2</sup>. Divided by the CODATA G it is 1.9884098707 × 10<sup>30</sup> kg. The same GM as the <a href="/science/astronomy/rotation-curve/">rotation-curve</a> and <a href="/science/astronomy/lensing/">lensing</a> desks.</li>
+      <li><a href="https://iauarchive.eso.org/static/resolutions/IAU2012_English.pdf" rel="noopener" target="_blank">IAU 2012 Resolution B2</a> — the astronomical unit is exactly 149,597,870,700 m.</li>
+      <li><a href="https://iauarchive.eso.org/static/resolutions/IAU2015_English.pdf" rel="noopener" target="_blank">IAU 2015 Resolution B2</a> — footnote 4: the parsec is exactly (648000/π) au. This page’s product is 3.085677581491 × 10<sup>16</sup> m.</li>
+      <li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?c" rel="noopener" target="_blank">NIST CODATA — speed of light</a> — c = 299,792,458 m/s exactly. The light-year is c times the Julian year, 365.25 × 86,400 s, which is 9.4607304725808 × 10<sup>15</sup> m. That is the conversion of Zwicky’s light-years, not a 1937 metre.</li>
+      <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" rel="noopener" target="_blank">NASA NSSDCA — Sun Fact Sheet</a> — absolute magnitude +4.83. Used only to turn Harris’s M<sub>V,t</sub> = −10.26 into a luminosity. The same +4.83 as the <a href="/science/astronomy/magnitude/">magnitude</a> desk.</li>
+    </ul>
+  </div>
+  <p class="page-credit">Educational approximation. Not a mass model. M = k σ² R / G with a one-dimensional line-of-sight σ. k = 5 is a uniform sphere. k = 3 is an order-unity potential. The prefactor is model dependent. Preset masses are this formula, not the papers’ own estimators. Υ is an assumption. Hot gas is not inside Υ L. Non-equilibrium, projection, and substructure are not corrected. The CODATA uncertainty on G is not folded in. Earthrise preview: NASA / Bill Anders (public domain).</p>
+
+  <p class="band">Keep going</p>
+  <div class="more">
+    <a href="/science/astronomy/rotation-curve/"><p class="n">The disk</p><h3>Rotation curves</h3><p>v = √(G M(&lt;r)/r). A point mass falls as r<sup>−1/2</sup>. 8178 pc and 229.0 km/s compute 219.401 Myr. A galaxy’s flat curve, not a cluster’s dispersion.</p></a>
+    <a href="/science/astronomy/lensing/"><p class="n">The bend</p><h3>Lensing</h3><p>A point mass bends light by 4GM/(c² b). The nominal Sun at its limb is 1.751″. Cluster image separations are cited there and are not this mass.</p></a>
+    <a href="/science/astronomy/galaxy/"><p class="n">The map</p><h3>Galaxy</h3><p>Where the Sun sits in the Milky Way. A different scale from a cluster.</p></a>
+    <a href="/science/astronomy/binary-stars/"><p class="n">The pair</p><h3>Binary stars</h3><p>M₁ + M₂ = a³/P² for two stars. The same gravity, a different clock.</p></a>
+    <a href="/science/astronomy/"><p class="n">Neighborhood</p><h3>Solar map</h3><p>The solar system, inside one galaxy, inside a group.</p></a>
+  </div>
+
+  {% include footer.html %}
+</div>
+
+<div class="help-dialog" id="virial-help-dialog" role="dialog" aria-modal="true" aria-labelledby="virial-help-title" hidden>
+  <div class="help-card">
+    <div class="help-head">
+      <h2 id="virial-help-title">How the mass is computed</h2>
+      <button type="button" data-help-close>Close</button>
+    </div>
+    <p class="help-lead">Educational approximation. Not a mass model. The buttons load cited numbers. The prefactor is a choice.</p>
+    <h3>Controls</h3>
+    <table>
+      <caption>What each control does</caption>
+      <tbody>
+        <tr><th scope="row">Preset</th><td>Zwicky 1937 Coma, the Local Group, or Omega Centauri. Each sets a cited dispersion and radius. Zwicky and Omega Centauri also set a cited luminosity. The Local Group clears the luminosity. Υ is not changed.</td></tr>
+        <tr><th scope="row">k</th><td>5 is the uniform sphere. 3 is the isotropic estimate with |W| = G M² / R. The mass scales with k. The other value is printed beside it.</td></tr>
+        <tr><th scope="row">σ</th><td>Line-of-sight dispersion in km/s, from 1 to 3000 on the slider. The number field is the precise value. Left and Right on the plot step it. Shift steps farther.</td></tr>
+        <tr><th scope="row">R and unit</th><td>Radius in Mpc or kpc. Changing the unit rewrites the number and keeps the length. The slider runs from 0.001 to 5000 kpc, or the same length in Mpc.</td></tr>
+        <tr><th scope="row">L and Υ</th><td>Luminosity in solar luminosities. Blank means no luminosity, and the ratio and the fraction become dashes. Υ is an assumed stellar mass-to-light ratio. 1 is the opening assumption, not a measurement.</td></tr>
+        <tr><th scope="row">The drawing</th><td>Log-log mass against dispersion at the radius in the field. Slope 2. Preset dots use each preset’s own radius. The ink dot is the field.</td></tr>
+        <tr><th scope="row">Phone</th><td>Below 900 pixels the long section row becomes a single Sections control. Open it for the same links. The site menu is the Menu button in the top bar.</td></tr>
+        <tr><th scope="row">This dialog</th><td>The question mark, or ?, opens it. Escape closes it. Tab stays inside until you close it. Click the dim page behind the card to close it.</td></tr>
+      </tbody>
+    </table>
+    <div class="help-foot"></div>
+  </div>
+</div>
+
+<noscript><p class="note-schematic">The calculator needs a script. The anchors are still these. Zwicky 1937: σ = 707.106781 km/s from a mean square of 5 × 10^15 cm² s^−2, and a radius of order 2 × 10^6 light-years, which converts to 0.613202788 Mpc. k = 5 gives 7.087433 × 10^44 kg and 3.564372 × 10^14 solar masses. k = 3 gives 2.138623 × 10^14 solar masses. With L = 8.5 × 10^10 solar luminosities and an assumed Υ of 1, the mass-to-light ratio is 4.193379 × 10^3 and the missing fraction is 0.999762. Local Group: 61 km/s and 350 kpc at k = 5 give 1.514037 × 10^12 solar masses. Omega Centauri: 16.8 km/s and 0.007563093 kpc at k = 5 give 2.481572 × 10^6 solar masses. A round check, not a cluster: 1000 km/s and 1 Mpc at k = 5 give 1.162543 × 10^15 solar masses and 2.311611 × 10^45 kg. Educational approximation. Not a mass model.</p></noscript>
+
+<script src="/science/astronomy/virial/virial.js"></script>
+<script src="/science/astronomy/virial/virial-page.js"></script>
+</body>
+</html>
