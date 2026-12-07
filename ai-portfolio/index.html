@@ -100,7 +100,10 @@ document.querySelectorAll('.ap-chips button').forEach(bt=>bt.onclick=()=>{
   document.querySelectorAll('.ap-chips button').forEach(x=>x.setAttribute('aria-pressed',x===bt));
   const f=bt.dataset.f;g.dataset.f=f;g.querySelectorAll('.ap-card').forEach(c=>c.hidden=!(f==='all'||c.dataset.type===f));
 });
-fetch('/ai-portfolio/manifest.json').then(r=>r.json()).then(m=>{items=m.items;items.forEach((it,i)=>g.appendChild(card(it,i)))});
+fetch('/ai-portfolio/manifest.json').then(r=>r.json()).then(m=>{
+  items=m.items.slice().sort((a,b)=>b.n-a.n);
+  items.forEach((it,i)=>g.appendChild(card(it,i)));
+});
 })();
 </script>
 {% include footer.html %}
