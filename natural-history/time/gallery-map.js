@@ -64,5 +64,6 @@ window.NH_TIME_GALLERY = {
   59: { unit: "ypresian", note: "Gastornis in a subtropical forest in what is now Wyoming, about 52 Ma." },
   60: { unit: "hauterivian", note: "Amargasaurus on a Patagonian floodplain. At about 129 Ma on this chart, that date falls in the Hauterivian." },
   61: { unit: "selandian", note: "Titanoboa in a Paleocene swamp in what is now northern Colombia, about 60 Ma. On this chart that date falls in the Selandian, within the Paleocene epoch of the Paleogene." },
-  62: { unit: "chattian", note: "Pelagornis sandersi off a South Carolina coast, about 25 Ma. The type comes from the Chandler Bridge Formation, which is late Oligocene (Chattian)." }
+  62: { unit: "chattian", note: "Pelagornis sandersi off a South Carolina coast, about 25 Ma. The type comes from the Chandler Bridge Formation, which is late Oligocene (Chattian)." },
+  63: { unit: "late-pleistocene", note: "A giant short-faced bear (Arctodus simus) in a snowy North American parkland. The species ranged through much of the Pleistocene; the scene is placed in the Late Pleistocene." }
 };
