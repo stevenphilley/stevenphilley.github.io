@@ -109,7 +109,7 @@ def section_for(url: str) -> str:
     names = {
         "wallpapers": "Photography",
         "publicphotos": "Photography",
-        "ai-portfolio": "AI/SI/HI",
+        "ai-portfolio": "Ai/Hi/Si Image Gen. Portfolio",
         "local": "Local",
         "science": "Science",
         "maths": "Science",
