@@ -386,7 +386,7 @@ body:has(> .sp-primary) {
   outline: 2px solid var(--sp-ink);
   outline-offset: 3px;
 }
-/* Compact on the desktop bar so the six links stay one row.
+/* Compact on the desktop bar so the seven links stay one row.
    The phone menu (max-width 899px) shows the full words at 44px. */
 .sp-fonts {
   display: inline-flex;
@@ -535,12 +535,27 @@ html[data-font="system"] .sp-primary .sp-share-btn,
 html[data-font="system"] .sp-primary .sp-suggest-btn {
   letter-spacing: 0.04em;
 }
-/* Arial is wider than Plex Mono at 11px. Keep the six links on one row. */
+/* Arial is wider than Plex Mono at 11px. Seven top-level links need a
+   slightly tighter desktop gap so Sans still shares one row with the
+   swatches, Std | Fill, and search at the Std bar (1200px of content
+   in a 1440 window). Phone menu (max-width 899px) is unchanged. */
 html[data-font="sans"] .sp-top-link,
 html[data-font="sans"] .sp-sub a,
 html[data-font="system"] .sp-top-link,
 html[data-font="system"] .sp-sub a {
   letter-spacing: 0.01em;
+}
+@media (min-width: 900px) {
+  html[data-font="sans"] .sp-links,
+  html[data-font="system"] .sp-links,
+  html:not([data-font]) .sp-links {
+    column-gap: 8px;
+  }
+  html[data-font="sans"] .sp-menu,
+  html[data-font="system"] .sp-menu,
+  html:not([data-font]) .sp-menu {
+    column-gap: 12px;
+  }
 }
 /* Mono keeps the pre-#87 tracking on the page, but the Aa/M/S group
    added about 60px to the desktop bar. At 1400 the homepage bar's
@@ -877,13 +892,16 @@ html:not(.layout-fill) .sp-width-btn[data-sp-layout="std"]:focus-visible {
    Fill mode both change how much of the window the bar actually gets.
    When the links, swatches, typeface, Share, Std | Fill, and the search
    field no longer fit, the search cluster drops to the next line.
-   Narrower still, the swatches drop under the six links. The links
+   Narrower still, the swatches drop under the seven links. The links
    themselves stay one line. Desktop only: display:contents would
    pull the tools out of the phone menu and lay them beside it. */
 @media (min-width: 900px) {
-@container spbar (max-width: 1080px) {
-  /* Flatten the menu so the six links can take a full line and the
-     swatches, Share, Suggest, width switch, and search share the next. */
+@container spbar (max-width: 1199px) {
+  /* Flatten the menu so the seven links can take a full line and the
+     swatches, Share, Suggest, width switch, and search share the next.
+     The one-row bar needs about 1200px of content in Sans. Below that,
+     this split keeps the links on one line instead of dropping only
+     Std | Fill and search. */
   .sp-menu {
     display: contents;
   }

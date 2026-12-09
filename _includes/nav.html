@@ -18,9 +18,9 @@
   This include loads css/sp-nav.css, js/sp-nav.js, js/sp-theme-ui.js,
   js/sp-font-ui.js, js/sp-share.js, and the Google tag (G-2QSEBDSWKL).
   Do not add those again.
-  A page under /science/, /tools/, /wallpapers/, and the other section
-  paths is marked current automatically. No edit here unless the six
-  top-level items change.
+  A page under /film/ or /filmstudies/, /science/, /tools/, /wallpapers/,
+  and the other section paths is marked current automatically. No edit
+  here unless the seven top-level items change.
   The search form is a real GET to /search/?q= and works without JavaScript.
 {%- endcomment -%}
 {%- assign here = page.url | default: '/' | replace: 'index.html', '' -%}
@@ -33,6 +33,8 @@
 {%- if here == '/' or here == '/wallpapers/' or here contains '/publicphotos/' or here contains '/ai-portfolio/' -%}{%- assign sec_photo = true -%}{%- endif -%}
 {%- assign sec_local = false -%}
 {%- if here == '/local/' or here contains '/local/' -%}{%- assign sec_local = true -%}{%- endif -%}
+{%- assign sec_film = false -%}
+{%- if here == '/film/' or here contains '/film/' or here == '/filmstudies/' or here contains '/filmstudies/' -%}{%- assign sec_film = true -%}{%- endif -%}
 {%- assign sec_sci = false -%}
 {%- if here == '/science/' or here contains '/science/' or here == '/maths/' or here contains '/maths/' or here == '/electronics/' or here contains '/electronics/' -%}{%- assign sec_sci = true -%}{%- endif -%}
 {%- assign sec_tools = false -%}
@@ -68,6 +70,15 @@
         </li>
         <li class="sp-item{% if sec_local %} is-section{% endif %}">
           <a class="sp-top-link" href="/local/"{% if here == '/local/' %} aria-current="page"{% elsif sec_local %} aria-current="true"{% endif %}>Local</a>
+        </li>
+        <li class="sp-item{% if sec_film %} is-section{% endif %}">
+          <a class="sp-top-link" href="/film/"{% if here == '/film/' %} aria-current="page"{% elsif sec_film %} aria-current="true"{% endif %}>Film</a>
+          <button type="button" class="sp-sub-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="sp-sub-film" aria-label="Film sections"></button>
+          <ul id="sp-sub-film" class="sp-sub">
+            <li><a href="/film/"{% if here == '/film/' %} aria-current="page"{% endif %}>Film</a></li>
+            <li><a href="/film/campbellwood/"{% if here == '/film/campbellwood/' %} aria-current="page"{% endif %}>Campbellwood</a></li>
+            <li><a href="/filmstudies/"{% if here == '/filmstudies/' %} aria-current="page"{% endif %}>Film Studies</a></li>
+          </ul>
         </li>
         <li class="sp-item{% if sec_sci %} is-section{% endif %}">
           <a class="sp-top-link" href="/science/"{% if here == '/science/' %} aria-current="page"{% elsif sec_sci %} aria-current="true"{% endif %}>Science &amp; Tech</a>
