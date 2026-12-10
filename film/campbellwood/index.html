@@ -32,24 +32,53 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <style>
-/* Campbellwood only. Parchment and ochre, with #FF2D95 as the only accent. */
-html { background: #e6d3b4; }
+/* Campbellwood only. Washed tomb-painting palette, #FF2D95 is the only saturated accent.
+   Follows the site theme: light themes (sage, sand) get parchment, dark themes get a dim tomb. */
+:root {
+  --cw-bg: #1f1912;
+  --cw-bg2: #2b2218;
+  --cw-ink: #f0e3c8;
+  --cw-text: #dccdb0;
+  --cw-soft: #b9a985;
+  --cw-line: rgba(240, 227, 200, 0.3);
+  --cw-card: #2b2218;
+  --cw-pink: #FF2D95;
+  --cw-ochre: #b8935a;
+  --cw-lapis: #6d7f8f;
+  --cw-malachite: #8a9a82;
+  --cw-beige: #d8c7a3;
+}
+html[data-theme="sage"],
+html[data-theme="sand"] {
+  --cw-bg: #e6d3b4;
+  --cw-bg2: #d9c7a4;
+  --cw-ink: #3a2c1c;
+  --cw-text: #4a3826;
+  --cw-soft: #6b5640;
+  --cw-line: rgba(74, 56, 38, 0.32);
+  --cw-card: #efe1c6;
+}
+html { background: var(--cw-bg); }
 body {
-  background: #e6d3b4;
-  color: #4a3826;
+  background: var(--cw-bg);
+  color: var(--cw-text);
   padding-left: 0;
   padding-right: 0;
 }
 .cw {
-  --ink: #4a3826;
-  --accent: #FF2D95;
-  --line: rgba(74, 56, 38, 0.28);
-  color: #4a3826;
+  color: var(--cw-text);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 40px);
 }
+.cw .sp-subnav { color: var(--cw-text); border-bottom-color: var(--cw-line); }
+.cw .sp-subnav a { color: var(--cw-text); }
+.cw .sp-subnav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--cw-pink); }
+
 .cw-banner {
   margin: 22px 0 0;
   padding: 16px 18px;
-  background: #FF2D95;
+  background: var(--cw-pink);
   color: #1a120c;
   font-family: var(--font-ui, "IBM Plex Mono", ui-monospace, monospace);
   font-size: clamp(1.5rem, 4.4vw, 2.4rem);
@@ -57,213 +86,220 @@ body {
   letter-spacing: 0.14em;
   line-height: 1.15;
 }
-.cw-status,
-.cw-kicker,
-.cw-lede,
-.cw-prose,
-.cw-frame figcaption,
-.cw-clip figcaption,
-.cw-board figcaption,
-.cw-back,
-.cw-toc,
-.cw table,
-.cw caption {
+.cw-status, .cw-kicker, .cw-lede, .cw-prose, .cw-frame figcaption, .cw-clip figcaption,
+.cw-back, .cw-toc, .cw table, .cw caption, .cw-tab, .cw summary, .cw-slate, .cw-card, .cw-pb {
   font-family: var(--font-ui, "IBM Plex Mono", ui-monospace, monospace);
 }
-.cw-status {
-  margin: 12px 0 0;
-  max-width: 66ch;
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-.cw-kicker {
-  margin: 26px 0 8px;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
+.cw-status { margin: 12px 0 0; max-width: 66ch; font-size: 0.95rem; line-height: 1.55; }
+.cw-kicker { margin: 26px 0 8px; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cw-soft); }
 .cw h1 {
-  font-family: "Bebas Neue", Impact, sans-serif;
-  font-weight: 400;
-  font-size: clamp(52px, 11vw, 108px);
-  line-height: 0.88;
-  letter-spacing: 0.02em;
-  margin: 0;
-  color: #3a2c1c;
+  font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400;
+  font-size: clamp(52px, 11vw, 108px); line-height: 0.88; letter-spacing: 0.02em; margin: 0; color: var(--cw-ink);
 }
-.cw-lede,
-.cw-prose {
-  max-width: 66ch;
-  margin: 14px 0 0;
-  font-size: 1rem;
-  line-height: 1.65;
-}
-.cw-toc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 14px;
-  margin: 22px 0 0;
-  padding-top: 14px;
-  border-top: 1px solid rgba(74, 56, 38, 0.28);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+.cw-lede, .cw-prose { max-width: 66ch; margin: 14px 0 0; font-size: 1rem; line-height: 1.65; }
 .cw main a:any-link {
-  color: #FF2D95;
-  background: #1a120c;
+  color: var(--cw-ink);
   text-decoration: underline;
-  text-decoration-color: #FF2D95;
-  text-underline-offset: 0.14em;
-  padding: 0.08em 0.28em;
+  text-decoration-color: var(--cw-pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
 }
-.cw main a:any-link:hover,
-.cw main a:focus-visible,
-.cw .sp-subnav a:focus-visible {
-  outline: 2px solid #FF2D95;
-  outline-offset: 3px;
+.cw main a:any-link:hover { background: var(--cw-pink); color: #1a120c; text-decoration-color: transparent; }
+.cw main a:focus-visible, .cw summary:focus-visible, .cw-tab:focus-visible, .cw video:focus-visible {
+  outline: 3px solid var(--cw-ink); outline-offset: 3px; box-shadow: 0 0 0 7px var(--cw-pink);
 }
-.cw .sp-subnav {
-  color: #4a3826;
-  border-bottom-color: rgba(74, 56, 38, 0.28);
+
+/* ---- Tabs ---- */
+.cw-tabs { margin: 28px 0 0; border-bottom: 3px solid var(--cw-ink); }
+.cw-tablist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: end; }
+.cw-tab {
+  appearance: none; -webkit-appearance: none; cursor: pointer; margin: 0;
+  background: transparent; color: var(--cw-ink);
+  border: 1px solid var(--cw-line); border-bottom: 0;
+  padding: 14px 8px 12px; min-height: 52px;
+  font-family: "Bebas Neue", Impact, sans-serif; font-size: clamp(1.15rem, 3.3vw, 1.7rem);
+  letter-spacing: 0.06em; line-height: 1.05; text-align: center; text-transform: uppercase;
+  border-top: 5px solid transparent;
 }
-.cw .sp-subnav a {
-  color: #4a3826;
-}
-.cw .sp-subnav a[aria-current="page"] {
-  color: #4a3826;
-  box-shadow: inset 0 -2px 0 #FF2D95;
-}
-.cw-sec {
-  margin-top: 36px;
-  scroll-margin-top: 18px;
-}
-.cw-sec h2 {
-  font-family: "Bebas Neue", Impact, sans-serif;
-  font-weight: 400;
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
-  letter-spacing: 0.04em;
-  margin: 0 0 8px;
-  color: #3a2c1c;
-}
-.cw-sec .cw-prose:first-of-type { margin-top: 0; }
-.cw ul,
-.cw ol {
-  max-width: 66ch;
-  margin: 12px 0 0;
-  padding-left: 1.25rem;
-}
+.cw-tab:hover { background: var(--cw-bg2); }
+.cw-tab[aria-selected="true"] { background: var(--cw-ink); color: var(--cw-bg); border-top-color: var(--cw-pink); border-color: var(--cw-ink); border-top-color: var(--cw-pink); }
+.cw-tab small { display: block; margin-top: 3px; font-family: var(--font-ui, "IBM Plex Mono", monospace); font-size: 0.6rem; letter-spacing: 0.1em; opacity: 0.85; }
+@media (max-width: 560px) { .cw-tab small { display: none; } .cw-tablist { gap: 3px; } .cw-tab { padding: 12px 4px 10px; letter-spacing: 0.03em; } }
+
+/* Panels: with JS, only the active one shows. Without JS, all three show in order. */
+.cw-js .cw-panel { display: none; }
+html[data-cw-tab="post"] #post-production,
+html[data-cw-tab="film"] #film,
+html[data-cw-tab="bloopers"] #bloopers-extras { display: block; }
+.cw-panel { padding-top: 8px; }
+.cw-panel > .cw-panel-intro { margin-top: 22px; }
+
+.cw-toc { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 18px 0 0; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.cw-toc a:any-link { border: 1px solid var(--cw-line); padding: 6px 10px; text-decoration: none !important; display: inline-block; }
+.cw-toc a:any-link:hover { background: var(--cw-ink); color: var(--cw-bg); }
+
+.cw-sec { margin-top: 44px; scroll-margin-top: 18px; }
+.cw-sec h2 { font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: 0.04em; margin: 0 0 8px; color: var(--cw-ink); }
+.cw-sec h3, .cw-sec-sub h3 { font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; font-size: clamp(1.4rem, 3.2vw, 1.8rem); letter-spacing: 0.04em; margin: 0 0 6px; color: var(--cw-ink); }
+.cw-sec-sub { margin-top: 34px; scroll-margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--cw-line); }
+.cw ul, .cw ol { max-width: 66ch; margin: 12px 0 0; padding-left: 1.25rem; }
 .cw li { margin: 0.45rem 0; line-height: 1.65; }
 .cw li + li { margin-top: 0.7rem; }
 .cw strong { font-weight: 500; color: inherit; }
-.cw-table-wrap {
-  overflow-x: auto;
-  margin-top: 12px;
-  -webkit-overflow-scrolling: touch;
+.cw-table-wrap { overflow-x: auto; margin-top: 12px; -webkit-overflow-scrolling: touch; }
+.cw table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; }
+.cw caption { text-align: left; caption-side: top; margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; }
+.cw th, .cw td { text-align: left; vertical-align: top; padding: 0.7rem 1.25rem 0.7rem 0; border-bottom: 1px solid var(--cw-line); color: var(--cw-text); }
+.cw th { font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; border-bottom: 3px solid var(--cw-pink); color: var(--cw-ink); }
+.cw .cw-pacing td:last-child, .cw .cw-ledger td:first-child { white-space: nowrap; }
+
+.cw figure { opacity: 1; transform: none; }
+.cw figcaption { display: block; padding: 0; border: 0; gap: 0; }
+.cw-frames { display: grid; gap: 28px; margin-top: 16px; }
+.cw-frame { margin: 0; max-width: 1280px; }
+.cw-frame img { display: block; width: 100%; max-width: 1280px; height: auto; background: var(--cw-bg2); }
+.cw-sheet img { max-width: min(100%, 1000px); }
+#act2-storyboard .cw-sheet img, #act3-storyboard .cw-sheet img { max-width: min(100%, 560px); }
+.cw-frame figcaption, .cw-clip figcaption { margin-top: 8px; max-width: 66ch; font-size: 0.9rem; line-height: 1.5; }
+.cw-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 22px 16px; margin-top: 18px; max-width: 1280px; }
+.cw-board .cw-frame, .cw-board .cw-frame img { max-width: none; }
+.cw-clips { display: grid; gap: 28px; margin-top: 16px; }
+.cw-clip { margin: 0; max-width: 736px; }
+.cw-clip video { display: block; width: 100%; max-width: 736px; height: auto; background: #14100c; accent-color: var(--cw-pink); }
+.cw details.cw-more { margin-top: 18px; }
+.cw summary {
+  cursor: pointer; display: inline-block; padding: 10px 14px; border: 1px solid var(--cw-ink); color: var(--cw-ink);
+  font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; list-style: none;
 }
-.cw table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-  line-height: 1.45;
+.cw summary::-webkit-details-marker { display: none; }
+.cw summary::before { content: "+ "; color: var(--cw-pink); font-weight: 500; }
+.cw details[open] > summary::before { content: "\2212  "; }
+.cw summary:hover { background: var(--cw-ink); color: var(--cw-bg); }
+.cw-back { margin: 40px 0 0; font-size: 0.95rem; }
+
+/* ---- Cards (post material and extras) ---- */
+.cw-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin-top: 16px; }
+.cw-card { background: var(--cw-card); border: 1px solid var(--cw-line); border-top: 4px solid var(--cw-ochre); padding: 16px 18px 18px; }
+.cw-card h3 { margin: 0 0 6px; }
+.cw-card p, .cw-card li { font-size: 0.92rem; line-height: 1.6; margin: 8px 0 0; }
+.cw-card ul { padding-left: 1.1rem; max-width: none; }
+.cw-tag { display: inline-block; margin: 0 0 8px; padding: 3px 8px; border: 1px solid var(--cw-ink); color: var(--cw-ink); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.cw-written-note { margin: 14px 0 0; padding: 12px 14px; border-left: 5px solid var(--cw-pink); background: var(--cw-card); max-width: 70ch; font-size: 0.92rem; line-height: 1.55; }
+
+/* ---- Bloopers: slates ---- */
+.cw-slates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px; margin-top: 18px; }
+.cw-slate { background: var(--cw-card); border: 2px solid var(--cw-ink); position: relative; padding: 0 0 14px; }
+.cw-slate::before { content: ""; display: block; height: 16px; background: repeating-linear-gradient(-45deg, var(--cw-ink) 0 14px, var(--cw-card) 14px 28px); border-bottom: 2px solid var(--cw-ink); }
+.cw-slate-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 16px 0; flex-wrap: wrap; }
+.cw-slate-head h3 { margin: 0; }
+.cw-slate-no { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cw-soft); }
+.cw-slate-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 0; padding: 8px 16px; border-bottom: 1px dashed var(--cw-line); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.cw-slate-meta div { display: flex; gap: 6px; }
+.cw-slate-meta dt { color: var(--cw-soft); }
+.cw-slate-meta dd { margin: 0; color: var(--cw-ink); }
+.cw-lines { padding: 8px 16px 0; }
+.cw-lines p { margin: 10px 0 0; font-size: 0.92rem; line-height: 1.55; max-width: none; }
+.cw-who { display: inline-block; min-width: 6.4em; margin-right: 6px; font-size: 0.74rem; letter-spacing: 0.08em; color: var(--cw-ink); font-weight: 500; vertical-align: baseline; }
+.cw-dir { color: var(--cw-soft); font-style: italic; }
+.cw-pinkstar { display: inline-block; width: 0.9em; height: 0.9em; vertical-align: -0.1em; margin-right: 0.3em; }
+
+/* ---- THE FILM: theatre ---- */
+.cw-film .cw-sec h2 { display: flex; align-items: center; gap: 0.4em; }
+.cw-theatre { --drape: clamp(22px, 7vw, 84px); --curtain: #8f7650; margin-top: 22px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'><path d='M60 0 L72 60 L50 110 L84 170 L66 230 L96 300 L80 400 M340 0 L330 70 L352 120 L322 190 L346 260 L318 330 L336 400' fill='none' stroke='%23f0e3c8' stroke-opacity='.13' stroke-width='1.2'/></svg>") center / 100% 100% no-repeat, #14100c; color: #eadfc5; border: 3px solid #c8ad78; position: relative; overflow: hidden; isolation: isolate; }
+.cw-frieze { height: 12px; background: repeating-linear-gradient(90deg, var(--cw-ochre) 0 18px, var(--cw-lapis) 18px 36px, var(--cw-malachite) 36px 54px, var(--cw-beige) 54px 72px); opacity: 0.92; }
+.cw-valance { position: relative; height: 34px; background: linear-gradient(#a58a5e, var(--curtain)); margin-bottom: 18px; z-index: 3; box-shadow: 0 4px 10px rgba(0,0,0,.5); }
+.cw-valance::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: radial-gradient(circle at 50% 0, var(--curtain) 0 13px, transparent 14px) 0 0 / 36px 18px repeat-x; }
+.cw-marquee { position: relative; margin: 6px clamp(18px, 6vw, 70px) 22px; padding: 26px 18px 22px; text-align: center; background: #1d160f; border: 2px solid #c8ad78; outline: 1px solid rgba(200,173,120,.45); outline-offset: 5px; }
+.cw-marquee::before, .cw-marquee::after { content: ""; position: absolute; left: 8px; right: 8px; height: 12px; background: radial-gradient(circle, #f3e6c4 0 3px, transparent 4px) 0 50% / 22px 12px repeat-x; }
+.cw-marquee::before { top: 7px; }
+.cw-marquee::after { bottom: 7px; background-position: 11px 50%; }
+.cw-now { display: inline-flex; align-items: center; gap: 0.7em; margin: 0; font-size: 0.78rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--cw-pink); font-family: var(--font-ui, "IBM Plex Mono", monospace); }
+.cw-now svg { width: 1.1em; height: 1.1em; flex: none; }
+.cw-marquee h2 { margin: 8px 0 6px; font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; font-size: clamp(2.3rem, 7.5vw, 4.6rem); line-height: 0.95; letter-spacing: 0.06em; color: #f1e6cc; text-shadow: 0 0 18px rgba(240,220,170,.28); }
+.cw-marquee p { margin: 0; font-family: var(--font-ui, "IBM Plex Mono", monospace); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: #cdbd9a; line-height: 1.5; }
+.cw-stage { position: relative; display: grid; grid-template-columns: var(--drape) minmax(0, 1fr) var(--drape); padding-bottom: 0; background: radial-gradient(ellipse at 50% 0, rgba(200,173,120,.16), transparent 62%); }
+.cw-curtain { position: absolute; top: 0; bottom: 0; width: var(--drape); z-index: 2; pointer-events: none; background:
+  repeating-linear-gradient(90deg, rgba(0,0,0,.34) 0 5px, rgba(255,255,255,.07) 5px 13px, rgba(0,0,0,.08) 13px 20px),
+  linear-gradient(180deg, #9d8258, #7c6743); transition: width 1.7s cubic-bezier(.6,.05,.25,1); box-shadow: 0 0 22px rgba(0,0,0,.55); }
+.cw-curtain.l { left: 0; border-right: 2px solid rgba(20,16,12,.55); }
+.cw-curtain.r { right: 0; border-left: 2px solid rgba(20,16,12,.55); }
+.cw-theatre.is-closed .cw-curtain { width: 50.5%; transition: none; }
+.cw-screen { grid-column: 2; padding: 4px 0 22px; }
+.cw-screen .cw-clip { max-width: none; }
+.cw-screen .cw-clip video { max-width: none; border: 2px solid #c8ad78; box-shadow: 0 0 0 5px #14100c, 0 0 0 6px rgba(200,173,120,.5), 0 14px 40px rgba(0,0,0,.65); }
+.cw-screen .cw-clip figcaption { margin-top: 16px; max-width: 74ch; color: #d9ccae; }
+.cw-footlights { height: 22px; background: linear-gradient(#2a2016, #0e0b08); border-top: 3px solid #c8ad78; position: relative; }
+.cw-footlights::after { content: ""; position: absolute; left: 12px; right: 12px; top: 6px; height: 10px; background: radial-gradient(circle, #f3e6c4 0 2.5px, transparent 3.5px) 0 50% / 26px 10px repeat-x; opacity: .8; }
+@media (max-width: 560px) {
+  .cw-marquee h2 { letter-spacing: 0.03em; }
+  .cw-marquee { margin-left: 14px; margin-right: 14px; padding: 24px 10px 20px; }
+  .cw-now { letter-spacing: 0.2em; }
 }
-.cw caption {
-  text-align: left;
-  caption-side: top;
-  margin: 0 0 8px;
-  font-size: 0.95rem;
-  line-height: 1.5;
+@media (prefers-reduced-motion: no-preference) {
+  .cw-marquee::after { animation: cw-bulbs 1.6s steps(1) infinite; }
+  @keyframes cw-bulbs { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 }
-.cw th,
-.cw td {
-  text-align: left;
-  vertical-align: top;
-  padding: 0.7rem 1.25rem 0.7rem 0;
-  border-bottom: 1px solid rgba(74, 56, 38, 0.28);
-  color: #4a3826;
-}
-.cw th {
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  border-bottom: 3px solid #FF2D95;
-}
-.cw td:last-child { white-space: nowrap; }
-.cw-frames {
-  display: grid;
-  gap: 28px;
-  margin-top: 16px;
-}
-.cw figure {
-  opacity: 1;
-  transform: none;
-}
-.cw figcaption {
-  display: block;
-  padding: 0;
-  border: 0;
-  gap: 0;
-}
-.cw-frame {
-  margin: 0;
-  max-width: 1280px;
-}
-.cw-frame img {
-  display: block;
-  width: 100%;
-  max-width: 1280px;
-  height: auto;
-  background: #d9c7a4;
-}
-.cw-frame figcaption,
-.cw-clip figcaption,
-.cw-board figcaption {
-  margin-top: 8px;
-  max-width: 66ch;
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-.cw-board {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 22px 16px;
-  margin-top: 22px;
-  max-width: 1280px;
-}
-.cw-board .cw-frame {
-  max-width: none;
-}
-.cw-board .cw-frame img {
-  max-width: none;
-}
-.cw-clips {
-  display: grid;
-  gap: 28px;
-  margin-top: 16px;
-}
-.cw-clip {
-  margin: 0;
-  max-width: 736px;
-}
-.cw-clip video {
-  display: block;
-  width: 100%;
-  max-width: 736px;
-  height: auto;
-  background: #d9c7a4;
-  accent-color: #FF2D95;
-}
-.cw-clip video:focus-visible {
-  outline: 2px solid #FF2D95;
-  outline-offset: 3px;
-}
-.cw-back { margin: 36px 0 0; font-size: 0.95rem; }
-@media (max-width: 640px) {
-  .cw-banner { letter-spacing: 0.08em; padding: 14px 12px; }
+@media (prefers-reduced-motion: reduce) { .cw-curtain { transition: none; } }
+
+/* Earlier performances: ticket stubs */
+.cw-tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: 18px; }
+.cw-ticket { background: var(--cw-card); border: 1px solid var(--cw-line); border-left: 6px solid var(--cw-ochre); padding: 14px 14px 16px; position: relative; }
+.cw-ticket-top { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px dashed var(--cw-line); font-family: var(--font-ui, monospace); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cw-soft); }
+.cw-ticket .cw-clip, .cw-ticket .cw-clip video { max-width: none; }
+
+/* Playbill */
+.cw-playbill { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; scroll-margin-top: 18px; }
+.cw-playbill .cw-pb:nth-child(3) { grid-column: 1 / -1; }
+.cw-playbill .cw-pb:nth-child(3) dl { columns: 2 300px; column-gap: 32px; }
+.cw-playbill .cw-pb:nth-child(3) dl > * { break-inside: avoid; }
+@media (max-width: 760px) { .cw-playbill { grid-template-columns: minmax(0, 1fr); } }
+.cw-pb { background: #eadcbc; color: #2f2316; border: 4px double #4a3826; padding: 24px 22px 26px; position: relative; }
+.cw-pb::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(74,56,38,.5); pointer-events: none; }
+.cw-pb h2, .cw-pb h3 { font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; color: #2f2316; letter-spacing: 0.06em; text-align: center; margin: 0 0 4px; font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1; display: block; }
+.cw-pb .cw-pb-rule { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 6px 0 14px; color: #4a3826; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; }
+.cw-pb .cw-pb-rule::before, .cw-pb .cw-pb-rule::after { content: ""; flex: 1; height: 1px; background: #4a3826; opacity: .6; }
+.cw-pb .cw-prose, .cw-pb p, .cw-pb li, .cw-pb dd, .cw-pb dt { color: #2f2316; font-size: 0.95rem; line-height: 1.65; max-width: none; }
+.cw-pb ol { list-style: none; padding: 0; margin: 0; counter-reset: act; }
+.cw-pb ol li { counter-increment: act; padding-left: 5.4em; position: relative; margin: 0 0 0.9rem; }
+.cw-pb ol li::before { content: "ACT " counter(act, upper-roman); position: absolute; left: 0; top: 0.12em; font-size: 0.68rem; letter-spacing: 0.16em; font-weight: 500; color: #2f2316; width: 4.6em; border-top: 2px solid #FF2D95; padding-top: 3px; }
+.cw-pb dl { margin: 0; }
+.cw-pb dt { font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8rem; margin-top: 12px; }
+.cw-pb dd { margin: 2px 0 0; }
+.cw-pb .cw-prose strong { color: #2f2316; }
+.cw-pb-star { width: 1.2em; height: 1.2em; display: block; margin: 0 auto 6px; }
+
+@media (max-width: 560px) {
+  .cw-who { display: block; min-width: 0; margin: 0 0 2px; }
   .cw th, .cw td { padding-right: 0.75rem; }
+  .cw-banner { letter-spacing: 0.08em; padding: 14px 12px; }
 }
+
+/* Post-production: denser grids */
+.cw-post #frames .cw-frames,
+.cw-post #clips .cw-clips { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 22px 18px; }
+.cw-post #animatics .cw-clips { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 20px; }
+.cw-post #clips .cw-clip, .cw-post #animatics .cw-clip, .cw-post #clips .cw-clip video, .cw-post #animatics .cw-clip video { max-width: none; }
+.cw-post #frames .cw-frame, .cw-post #frames .cw-frame img { max-width: none; }
+
+.cw-lines p:not(.cw-dir) { display: grid; grid-template-columns: 8.6em minmax(0, 1fr); gap: 0 8px; }
+.cw-lines .cw-who { min-width: 0; margin: 0; padding-top: 0.2em; }
+@media (max-width: 560px) { .cw-lines p:not(.cw-dir) { display: block; } }
+.cw-card .cw-lines p:not(.cw-dir) { grid-template-columns: 6.6em minmax(0, 1fr); }
+@media (max-width: 560px) { .cw-card .cw-lines p:not(.cw-dir) { display: block; } }
 </style>
+<script>
+/* Campbellwood tabs: pick the tab before first paint so there is no flash. Without JS all three parts show in order. */
+(function () {
+  var map = {film:'film','the-film':'film','now-showing':'film','rough-cut':'film',logline:'film',acts:'film',cast:'film',
+    'post-production':'post',post:'post',frames:'post',clips:'post',animatics:'post',storyboards:'post',storyboard:'post','joseph-storyboard':'post','act2-storyboard':'post','act3-storyboard':'post',pacing:'post',look:'post',script:'post','sound-notes':'post',
+    bloopers:'bloopers',extras:'bloopers','bloopers-extras':'bloopers','name-ledger':'bloopers','cutting-room':'bloopers','voice-sheet':'bloopers',bonus:'bloopers'};
+  var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  var t = map[h] || (/^blooper-\d+$/.test(h) ? 'bloopers' : 'film');
+  var r = document.documentElement;
+  r.className += ' cw-js';
+  r.setAttribute('data-cw-tab', t);
+})();
+</script>
 </head>
 <body>
 {% include nav.html %}
@@ -285,95 +321,29 @@ body {
     <h1>Campbellwood</h1>
     <p class="cw-lede">A 20-minute period-piece parody set in ancient Egypt, made entirely with AI.</p>
 
-    <nav class="cw-toc" aria-label="On this page">
-      <a href="#logline">Logline</a>
-      <a href="#look">Look</a>
-      <a href="#acts">Three acts</a>
-      <a href="#pacing">Pacing</a>
-      <a href="#frames">Style frames</a>
-      <a href="#clips">Test clips</a>
-      <a href="#rough-cut">Rough cuts</a>
-      <a href="#storyboard">Opening storyboard</a>
-      <a href="#joseph-storyboard">Joseph storyboard</a>
-      <a href="#act2-storyboard">Act II storyboard</a>
-      <a href="#act3-storyboard">Act III storyboard</a>
-    </nav>
-
-    <section class="cw-sec" id="logline" aria-labelledby="logline-h">
-      <h2 id="logline-h">Logline</h2>
-      <p class="cw-prose">A dim-witted pharaoh who can't remember his own name rules by vibes, while the priests feed him rituals instead of truth. Then Joseph, an outsider who reads data, predicts seven years of plenty followed by seven years of famine. The pharaoh never realizes he isn't the smartest one in the room. He just likes the answers.</p>
-    </section>
-
-    <section class="cw-sec" id="look" aria-labelledby="look-h">
-      <h2 id="look-h">Look</h2>
-      <ul class="cw-prose">
-        <li>Scenery is washed-out tomb painting with pigment decay: ochre, lapis, and malachite fading to beige, with cracks running through the walls like drying plaster.</li>
-        <li>Characters are photo-stylized with sharp edges, in hyper-realistic period outfits.</li>
-        <li>Joseph, the AI figure, is razor-crisp while everyone else softens into history.</li>
-        <li>The pink star (#FF2D95) is the only saturated color on screen. It marks the AI's predictions.</li>
-      </ul>
-    </section>
-
-    <section class="cw-sec" id="acts" aria-labelledby="acts-h">
-      <h2 id="acts-h">Story in three acts</h2>
-      <ol class="cw-prose">
-        <li>The pharaoh wakes in a panic over a dream of a falling pink star, and he elevates Joseph when Joseph interprets it.</li>
-        <li>Joseph builds the grain storage system. The priests plant a false dream to discredit him. The pink star appears in the sky exactly as foretold, and the pharaoh spares him.</li>
-        <li>Famine hits. The priests try to seize the grain, and Joseph exposes them. The pharaoh accidentally does right by siding with Joseph.</li>
-      </ol>
-      <p class="cw-prose"><strong>Final shot:</strong> the priests carve hieroglyphs crediting the pharaoh for everything, while Joseph walks into the desert with nothing and the pink star rises over the pyramid.</p>
-    </section>
-
-    <section class="cw-sec" id="pacing" aria-labelledby="pacing-h">
-      <h2 id="pacing-h">Pacing plan</h2>
-      <div class="cw-table-wrap">
-        <table>
-          <caption>20:00, about 187 shots.</caption>
-          <thead>
-            <tr>
-              <th scope="col">Segment</th>
-              <th scope="col">Time</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Cold open</td>
-              <td>0:00 to 0:45</td>
-            </tr>
-            <tr>
-              <td>Title card</td>
-              <td>0:45 to 1:00</td>
-            </tr>
-            <tr>
-              <td>Act I</td>
-              <td>1:00 to 6:00</td>
-            </tr>
-            <tr>
-              <td>Act II</td>
-              <td>6:00 to 13:15</td>
-            </tr>
-            <tr>
-              <td>Act III</td>
-              <td>13:15 to 15:45</td>
-            </tr>
-            <tr>
-              <td>Climax</td>
-              <td>15:45 to 18:10</td>
-            </tr>
-            <tr>
-              <td>Tag</td>
-              <td>18:10 to 19:10</td>
-            </tr>
-            <tr>
-              <td>Credits over the star rising</td>
-              <td>19:10 to 20:00</td>
-            </tr>
-          </tbody>
-        </table>
+    <div class="cw-tabs">
+      <div class="cw-tablist" role="tablist" aria-label="Campbellwood sections">
+        <button type="button" class="cw-tab" role="tab" id="tab-post" aria-controls="post-production" aria-selected="false" tabindex="-1">Post-production<small>How it is made</small></button>
+        <button type="button" class="cw-tab" role="tab" id="tab-film" aria-controls="film" aria-selected="true" tabindex="0">The Film<small>Now showing</small></button>
+        <button type="button" class="cw-tab" role="tab" id="tab-bloopers" aria-controls="bloopers-extras" aria-selected="false" tabindex="-1">Bloopers &amp; Extras<small>Written, early work</small></button>
       </div>
-    </section>
+    </div>
 
-    <section class="cw-sec" id="frames" aria-labelledby="frames-h">
+
+<section class="cw-panel cw-post" id="post-production" role="tabpanel" aria-labelledby="tab-post" tabindex="-1">
+  <p class="cw-prose cw-panel-intro">How the film is being built. Style frames, look tests, storyboards, the pacing plan, the script, and the sound approach. Early work, AI-generated, not final footage.</p>
+  <nav class="cw-toc" aria-label="In Post-production">
+    <a href="#frames">Style frames</a>
+    <a href="#clips">Test clips</a>
+    <a href="#animatics">Storyboard animatics</a>
+    <a href="#storyboards">Storyboards</a>
+    <a href="#pacing">Pacing</a>
+    <a href="#look">Look notes</a>
+    <a href="#script">Script</a>
+    <a href="#sound-notes">Sound notes</a>
+  </nav>
+
+  <section class="cw-sec" id="frames" aria-labelledby="frames-h">
       <h2 id="frames-h">Style frames</h2>
       <p class="cw-prose">First pass. Each picture is a concept frame, AI-generated, not final footage.</p>
       <div class="cw-frames">
@@ -391,8 +361,7 @@ body {
         </figure>
       </div>
     </section>
-
-    <section class="cw-sec" id="clips" aria-labelledby="clips-h">
+  <section class="cw-sec" id="clips" aria-labelledby="clips-h">
       <h2 id="clips-h">Test clips</h2>
       <p class="cw-prose">AI look-tests. AI-generated, silent, not final footage.</p>
       <div class="cw-clips">
@@ -411,51 +380,34 @@ body {
       </div>
     </section>
 
-    <section class="cw-sec" id="rough-cut" aria-labelledby="rough-cut-h">
-      <h2 id="rough-cut-h">Rough cuts</h2>
-      <p class="cw-prose">AI rough cuts, not final footage. The latest full cut is a 20-minute draft: the sounded Act I cut through the Joseph sequence, then the Act II and Act III storyboard animatics. Acts II and III are still storyboard animatics. Early work. Draft voices. Below it is the sounded 6:00 cut, then the sounded 2:15 opening, then the silent version of that opening. Below those earlier cuts is an Act II footage preview. Below that preview are two storyboard animatics: Act II, 7:15 (6:00 to 13:15), and Act III, 6:45 (13:15 to 20:00, through the credits). Storyboards, not footage. Draft voices.</p>
-      <div class="cw-clips">
-        <figure class="cw-clip">
-          <video src="/film/campbellwood/campbellwood_full_draft_v1_review.mp4" poster="/film/campbellwood/campbellwood_full_draft_v1_poster.jpg" width="736" height="384" playsinline controls preload="metadata" aria-label="Full 20-minute draft (early work). The sounded Act I cut through the Joseph sequence, then the Act II and Act III storyboard animatics with draft dialogue, effects, and music. From 6:00 the picture is storyboard drawings, because Act II and Act III footage is not rendered yet."></video>
-          <figcaption>Full 20-minute draft (early work). The sounded Act I cut through the Joseph sequence, then the Act II and Act III storyboard animatics with draft dialogue, effects, and music. From 6:00 the picture is storyboard drawings, because Act II and Act III footage is not rendered yet.</figcaption>
-        </figure>
-        <figure class="cw-clip">
-          <video src="/film/campbellwood/act1_through_joseph_v2_sound_review.mp4" poster="/film/campbellwood/act1_through_joseph_v2_sound_poster.jpg" width="736" height="384" playsinline controls preload="metadata" aria-label="Latest cut, 6:00. The opening plus the Joseph sequence, with dialogue, effects, and music. Early work. Draft voices. AI-generated, not final."></video>
-          <figcaption>Latest cut, 6:00. The opening plus the Joseph sequence, with dialogue, effects, and music. Early work. Draft voices. AI-generated, not final.</figcaption>
-        </figure>
-        <figure class="cw-clip">
-          <video src="/film/campbellwood/act1_open_roughcut_v3_sound.mp4" poster="/film/campbellwood/roughcut_v3_sound_poster.jpg" width="736" height="384" playsinline controls preload="metadata" aria-label="Opening rough cut, 2:15. With dialogue, effects, and music. Early work. Draft voices. AI-generated, not final."></video>
-          <figcaption>Opening rough cut, 2:15. With dialogue, effects, and music. Early work. Draft voices. AI-generated, not final.</figcaption>
-        </figure>
-        <figure class="cw-clip">
-          <video src="/film/campbellwood/act1_open_roughcut_v2.mp4" poster="/film/campbellwood/roughcut_v2_poster.jpg" width="736" height="384" muted playsinline controls preload="metadata" aria-label="Silent AI rough cut, 2:15, not final footage. Cold open, placeholder title card, and the pharaoh's falling-star dream and panicked wake-up."></video>
-          <figcaption>Opening rough cut, 2:15. Silent version. AI-generated, not final.</figcaption>
-        </figure>
-        <figure class="cw-clip">
-          <video src="/film/campbellwood/act2_shots_01_03_sound.mp4" poster="/film/campbellwood/act2_shots_01_03_poster.jpg" width="736" height="384" playsinline controls preload="metadata" aria-label="Act II footage preview, 20 seconds. The first three shots of Act II, from 6:00, with draft dialogue, effects, and music. Early work. Draft voices. AI-generated, not final."></video>
-          <figcaption>Act II footage preview, 20 seconds. The first three shots of Act II, from 6:00, with draft dialogue, effects, and music. Early work. Draft voices. AI-generated, not final.</figcaption>
-        </figure>
-        <figure class="cw-clip">
+  <section class="cw-sec" id="animatics" aria-labelledby="animatics-h">
+    <h2 id="animatics-h">Storyboard animatics</h2>
+    <p class="cw-prose">Act II and Act III as timed storyboard animatics: the storyboard stills held for their planned shot lengths, with draft dialogue, effects, and music. They are what the 20-minute draft plays after 6:00. Storyboards, not footage. Draft voices.</p>
+    <div class="cw-clips">
+      <figure class="cw-clip">
           <video src="/film/campbellwood/act2_animatic_v2.mp4" poster="/film/campbellwood/act2_animatic_v2_poster.jpg" width="736" height="384" playsinline controls preload="metadata" aria-label="Act II storyboard animatic, 7:15 (6:00 to 13:15). The Act II storyboard stills timed to the shot list, with draft dialogue, effects, and music. Early work. Storyboards, not footage. Draft voices."></video>
           <figcaption>Act II storyboard animatic, 7:15 (6:00 to 13:15). The Act II storyboard stills timed to the shot list, with draft dialogue, effects, and music. Early work. Storyboards, not footage. Draft voices.</figcaption>
         </figure>
-        <figure class="cw-clip">
+      <figure class="cw-clip">
           <video src="/film/campbellwood/act3_animatic_v2.mp4" poster="/film/campbellwood/act3_animatic_v2_poster.jpg" width="736" height="384" playsinline controls preload="metadata" aria-label="Act III storyboard animatic, 6:45 (13:15 to 20:00, through the credits). The Act III storyboard stills timed to the shot list, with draft dialogue, effects, and music. Early work. Storyboards, not footage. Draft voices."></video>
           <figcaption>Act III storyboard animatic, 6:45 (13:15 to 20:00, through the credits). The Act III storyboard stills timed to the shot list, with draft dialogue, effects, and music. Early work. Storyboards, not footage. Draft voices.</figcaption>
         </figure>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="cw-sec" id="storyboard" aria-labelledby="storyboard-h">
-      <h2 id="storyboard-h">Opening storyboard</h2>
+  <section class="cw-sec" id="storyboards" aria-labelledby="storyboards-h">
+    <h2 id="storyboards-h">Storyboards</h2>
+    <p class="cw-prose">Every storyboard frame, in film order: the opening, the Joseph sequence, Act II, and Act III. Each part opens with its contact sheet. Open the full set of stills with the button under it. Storyboards, not footage.</p>
+    <section class="cw-sec-sub" id="storyboard" aria-labelledby="storyboard-h">
+      <h3 id="storyboard-h">Opening storyboard</h3>
       <p class="cw-prose">Storyboard frames for the opening 2:15. AI-generated, not final footage.</p>
-      <div class="cw-frames">
+      <div class="cw-frames cw-sheet">
         <figure class="cw-frame">
           <img src="/film/campbellwood/act1_contact_sheet.jpg" width="1920" height="1080" alt="Contact sheet of thirteen numbered storyboard frames for the opening, from the throne room through the pink star to the pharaoh waking in bed." loading="lazy" decoding="async">
           <figcaption>Contact sheet. Storyboard frames for the opening 2:15.</figcaption>
         </figure>
       </div>
-      <div class="cw-board">
+      <details class="cw-more"><summary>Show all 13 stills</summary><div class="cw-board">
         <figure class="cw-frame">
           <img src="/film/campbellwood/shot_01.jpg" width="1280" height="720" alt="The pharaoh sits upright on a throne between two bald attendants in leopard-spotted sashes, in a hall of cracked, faded tomb paintings." loading="lazy" decoding="async">
           <figcaption>01. The pharaoh sits on the throne between two attendants.</figcaption>
@@ -508,19 +460,17 @@ body {
           <img src="/film/campbellwood/shot_13.jpg" width="1280" height="720" alt="The pharaoh kneels on the bed with both arms thrown wide and mouth open, facing an attendant seen from behind, in a room of cracked tomb paintings." loading="lazy" decoding="async">
           <figcaption>13. The pharaoh kneels on the bed, arms thrown wide.</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section class="cw-sec" id="joseph-storyboard" aria-labelledby="joseph-storyboard-h">
-      <h2 id="joseph-storyboard-h">Joseph sequence storyboard</h2>
+      </div></details>
+    </section><section class="cw-sec-sub" id="joseph-storyboard" aria-labelledby="joseph-storyboard-h">
+      <h3 id="joseph-storyboard-h">Joseph sequence storyboard</h3>
       <p class="cw-prose">Storyboard frames for the Joseph sequence, 2:15 to 6:00. Storyboards, not footage.</p>
-      <div class="cw-frames">
+      <div class="cw-frames cw-sheet">
         <figure class="cw-frame">
           <img src="/film/campbellwood/joseph_contact_sheet.jpg" width="1536" height="1512" alt="Contact sheet of twenty-eight numbered storyboard frames for the Joseph sequence, from the pharaoh in bed and the priests&#x27; ritual through Joseph walking into the court, the pink star, and his elevation." loading="lazy" decoding="async">
           <figcaption>Contact sheet. Storyboard frames for the Joseph sequence, 2:15 to 6:00. Storyboards, not footage.</figcaption>
         </figure>
       </div>
-      <div class="cw-board">
+      <details class="cw-more"><summary>Show all 28 stills</summary><div class="cw-board">
         <figure class="cw-frame">
           <img src="/film/campbellwood/stills/joseph_shot_01.jpg" width="1280" height="720" alt="The pharaoh sits up in bed and points as priests burst in swinging censers." loading="lazy" decoding="async">
           <figcaption>01. The pharaoh sits up in bed and points as priests burst in swinging censers.</figcaption>
@@ -633,19 +583,17 @@ body {
           <img src="/film/campbellwood/stills/joseph_shot_28.jpg" width="1280" height="720" alt="The pharaoh applauds his own decision. Joseph stands steady. The priests glare." loading="lazy" decoding="async">
           <figcaption>28. The pharaoh applauds his own decision. Joseph stands steady. The priests glare.</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section class="cw-sec" id="act2-storyboard" aria-labelledby="act2-storyboard-h">
-      <h2 id="act2-storyboard-h">Act II storyboard</h2>
+      </div></details>
+    </section><section class="cw-sec-sub" id="act2-storyboard" aria-labelledby="act2-storyboard-h">
+      <h3 id="act2-storyboard-h">Act II storyboard</h3>
       <p class="cw-prose">Storyboard frames for Act II, 6:00 to 13:15. Storyboards, not footage.</p>
-      <div class="cw-frames">
+      <div class="cw-frames cw-sheet">
         <figure class="cw-frame">
           <img src="/film/campbellwood/act2_contact_sheet.jpg" width="1536" height="3672" alt="Contact sheet of sixty-seven numbered storyboard frames for Act II, from the granary walls and the clay model through the forged tablet, the pink star in the sky, and the years of plenty." loading="lazy" decoding="async">
           <figcaption>Contact sheet. Storyboard frames for Act II, 6:00 to 13:15. Storyboards, not footage.</figcaption>
         </figure>
       </div>
-      <div class="cw-board">
+      <details class="cw-more"><summary>Show all 67 stills</summary><div class="cw-board">
         <figure class="cw-frame">
           <img src="/film/campbellwood/stills/act2_shot_01.jpg" width="1280" height="720" alt="Workers raise mud-brick walls. Joseph walks the line with two scribes." loading="lazy" decoding="async">
           <figcaption>01. Workers raise mud-brick walls. Joseph walks the line with two scribes.</figcaption>
@@ -914,19 +862,17 @@ body {
           <img src="/film/campbellwood/stills/act2_shot_67.jpg" width="1280" height="720" alt="End of Act II." loading="lazy" decoding="async">
           <figcaption>67. End of Act II.</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section class="cw-sec" id="act3-storyboard" aria-labelledby="act3-storyboard-h">
-      <h2 id="act3-storyboard-h">Act III storyboard</h2>
+      </div></details>
+    </section><section class="cw-sec-sub" id="act3-storyboard" aria-labelledby="act3-storyboard-h">
+      <h3 id="act3-storyboard-h">Act III storyboard</h3>
       <p class="cw-prose">Storyboard frames for Act III, the climax, the tag and the credits, 13:15 to 20:00. Storyboards, not footage.</p>
-      <div class="cw-frames">
+      <div class="cw-frames cw-sheet">
         <figure class="cw-frame">
           <img src="/film/campbellwood/act3_contact_sheet.jpg" width="1536" height="3456" alt="Contact sheet of sixty-four numbered storyboard frames for Act III, from the famine and the granary keys through the opened doors, the pyramid tag, and the pink star over the credits." loading="lazy" decoding="async">
           <figcaption>Contact sheet. Storyboard frames for Act III, the climax, the tag and the credits, 13:15 to 20:00. Storyboards, not footage.</figcaption>
         </figure>
       </div>
-      <div class="cw-board">
+      <details class="cw-more"><summary>Show all 64 stills</summary><div class="cw-board">
         <figure class="cw-frame">
           <img src="/film/campbellwood/stills/act3_shot_01.jpg" width="1280" height="720" alt="Famine. The river is low and brown, the fields are dust, and the cracks in the plaster sky have widened." loading="lazy" decoding="async">
           <figcaption>01. Famine. The river is low and brown, the fields are dust, and the cracks in the plaster sky have widened.</figcaption>
@@ -1183,13 +1129,481 @@ body {
           <img src="/film/campbellwood/stills/act3_shot_64.jpg" width="1280" height="720" alt="The pink star remains, small and exact, until the final frame." loading="lazy" decoding="async">
           <figcaption>64. The pink star remains, small and exact, until the final frame.</figcaption>
         </figure>
+      </div></details>
+    </section>
+  </section>
+
+  <section class="cw-sec" id="pacing" aria-labelledby="pacing-h">
+      <h2 id="pacing-h">Pacing plan</h2>
+      <div class="cw-table-wrap">
+        <table class="cw-pacing">
+          <caption>20:00, about 187 shots.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Segment</th>
+              <th scope="col">Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cold open</td>
+              <td>0:00 to 0:45</td>
+            </tr>
+            <tr>
+              <td>Title card</td>
+              <td>0:45 to 1:00</td>
+            </tr>
+            <tr>
+              <td>Act I</td>
+              <td>1:00 to 6:00</td>
+            </tr>
+            <tr>
+              <td>Act II</td>
+              <td>6:00 to 13:15</td>
+            </tr>
+            <tr>
+              <td>Act III</td>
+              <td>13:15 to 15:45</td>
+            </tr>
+            <tr>
+              <td>Climax</td>
+              <td>15:45 to 18:10</td>
+            </tr>
+            <tr>
+              <td>Tag</td>
+              <td>18:10 to 19:10</td>
+            </tr>
+            <tr>
+              <td>Credits over the star rising</td>
+              <td>19:10 to 20:00</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
+
+  <section class="cw-sec" id="look" aria-labelledby="look-h">
+      <h2 id="look-h">Look notes</h2>
+      <ul class="cw-prose">
+        <li>Scenery is washed-out tomb painting with pigment decay: ochre, lapis, and malachite fading to beige, with cracks running through the walls like drying plaster.</li>
+        <li>Characters are photo-stylized with sharp edges, in hyper-realistic period outfits.</li>
+        <li>Joseph, the AI figure, is razor-crisp while everyone else softens into history.</li>
+        <li>The pink star (#FF2D95) is the only saturated color on screen. It marks the AI's predictions.</li>
+      </ul>
+    </section>
+
+  <section class="cw-sec" id="script" aria-labelledby="script-h">
+    <h2 id="script-h">Script</h2>
+    <div class="cw-cards">
+      <article class="cw-card">
+        <span class="cw-tag">Early draft</span>
+        <h3>Campbellwood, the screenplay</h3>
+        <p>The full 20-minute screenplay, 11 pages. Early draft, AI-assisted. The scene timecodes in it are approximate: in the cut, the three granary scenes open Act II at 6:00, and a few lines are trimmed to fit the running time.</p>
+        <p>The script PDF is held back for now, because the opening scene writes out the pharaoh's name, and the cuts keep that name unspoken.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cw-sec" id="sound-notes" aria-labelledby="sound-notes-h">
+    <h2 id="sound-notes-h">Sound notes</h2>
+    <p class="cw-prose">The sound in every cut so far is a draft: synthetic voices, temporary effects, and temporary music beds. The approach is already set.</p>
+    <div class="cw-cards">
+      <article class="cw-card">
+        <h3>The rule for music</h3>
+        <p>Sparse and dry. Music supports the comedy, then gets out of the way for the laugh. It drops out completely on the punchlines in the cold open, and again on the pharaoh's last fumbling lines in the wake-up. The pink star is the only moment that feels slightly magical.</p>
+      </article>
+      <article class="cw-card">
+        <h3>Cold open and title</h3>
+        <p>A slow frame drum and one low reed or string drone that drifts slightly out of tune. Mood: dusty bureaucracy. The title card gets a brief, formal motif that undercuts itself and fades. No fanfare.</p>
+      </article>
+      <article class="cw-card">
+        <h3>The palace</h3>
+        <p>Dry stone, very low room tone, distant soft wind, quiet fabric, muffled sandals. Incense is a barely-there resin crackle in the court scenes only. No birdsong and no modern air, so the comedy sits in the silence.</p>
+      </article>
+      <article class="cw-card">
+        <h3>The dream and the star</h3>
+        <p>A thin, slightly detuned, underwater room tone that thins further. The falling pink star is the one non-literal sound: a pure high whoosh that descends with a crystalline, wind-chime tail and ends in a low, soft, slightly comic thud. The wake-up is a sharp breath and a hard cut of the dream tone.</p>
+      </article>
+    </div>
+  </section>
+</section>
+
+<section class="cw-panel cw-film" id="film" role="tabpanel" aria-labelledby="tab-film" tabindex="-1">
+  <div class="cw-theatre is-closed" id="theatre">
+    <div class="cw-frieze" aria-hidden="true"></div>
+    <div class="cw-valance" aria-hidden="true"></div>
+    <div class="cw-marquee">
+      <p class="cw-now"><svg class="cw-pinkstar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF2D95" d="M12 1.8l3.1 6.9 7.5.8-5.6 5.1 1.6 7.4L12 18.2 5.4 22l1.6-7.4L1.4 9.5l7.5-.8z"/></svg> Now showing <svg class="cw-pinkstar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF2D95" d="M12 1.8l3.1 6.9 7.5.8-5.6 5.1 1.6 7.4L12 18.2 5.4 22l1.6-7.4L1.4 9.5l7.5-.8z"/></svg></p>
+      <h2 id="now-showing">The Full 20-Minute Draft</h2>
+      <p>Early work. Draft voices. Acts II and III are storyboard animatics.</p>
+    </div>
+    <div class="cw-stage">
+      <span class="cw-curtain l" aria-hidden="true"></span>
+      <span class="cw-curtain r" aria-hidden="true"></span>
+      <div class="cw-screen">
+        <figure class="cw-clip">
+          <video src="/film/campbellwood/campbellwood_full_draft_v1_review.mp4" poster="/film/campbellwood/campbellwood_full_draft_v1_poster.jpg" width="736" height="384" playsinline controls preload="metadata" aria-label="Full 20-minute draft (early work). The sounded Act I cut through the Joseph sequence, then the Act II and Act III storyboard animatics with draft dialogue, effects, and music. From 6:00 the picture is storyboard drawings, because Act II and Act III footage is not rendered yet."></video>
+          <figcaption>Full 20-minute draft (early work). The sounded Act I cut through the Joseph sequence, then the Act II and Act III storyboard animatics with draft dialogue, effects, and music. From 6:00 the picture is storyboard drawings, because Act II and Act III footage is not rendered yet.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="cw-footlights" aria-hidden="true"></div>
+  </div>
+
+  <nav class="cw-toc" aria-label="In The Film">
+    <a href="#rough-cut">Earlier cuts</a>
+    <a href="#logline">Logline</a>
+    <a href="#acts">Three acts</a>
+    <a href="#cast">Characters</a>
+    <a href="#animatics">Storyboard animatics</a>
+  </nav>
+
+  <section class="cw-sec" id="rough-cut" aria-labelledby="rough-cut-h">
+    <h2 id="rough-cut-h">Earlier Performances</h2>
+    <p class="cw-prose">AI rough cuts, not final footage. The newest full cut is the 20-minute draft above: the sounded Act I cut through the Joseph sequence, then the Act II and Act III storyboard animatics. Acts II and III are still storyboard animatics. Early work. Draft voices. Below it is the sounded 6:00 cut, then the sounded 2:15 opening, then the silent version of that opening, then an Act II footage preview. The two storyboard animatics, Act II, 7:15 (6:00 to 13:15), and Act III, 6:45 (13:15 to 20:00, through the credits), are in <a href="#animatics">Post-production</a>. Storyboards, not footage. Draft voices.</p>
+    <div class="cw-tickets">
+      <div class="cw-ticket"><p class="cw-ticket-top"><span>Admit one</span><span>Cut 6:00</span></p>
+<figure class="cw-clip">
+          <video src="/film/campbellwood/act1_through_joseph_v2_sound_review.mp4" poster="/film/campbellwood/act1_through_joseph_v2_sound_poster.jpg" width="736" height="384" playsinline controls preload="metadata" aria-label="Latest cut, 6:00. The opening plus the Joseph sequence, with dialogue, effects, and music. Early work. Draft voices. AI-generated, not final."></video>
+          <figcaption>Latest cut, 6:00. The opening plus the Joseph sequence, with dialogue, effects, and music. Early work. Draft voices. AI-generated, not final.</figcaption>
+        </figure>
+</div>
+<div class="cw-ticket"><p class="cw-ticket-top"><span>Admit one</span><span>Cut 2:15, sounded</span></p>
+<figure class="cw-clip">
+          <video src="/film/campbellwood/act1_open_roughcut_v3_sound.mp4" poster="/film/campbellwood/roughcut_v3_sound_poster.jpg" width="736" height="384" playsinline controls preload="metadata" aria-label="Opening rough cut, 2:15. With dialogue, effects, and music. Early work. Draft voices. AI-generated, not final."></video>
+          <figcaption>Opening rough cut, 2:15. With dialogue, effects, and music. Early work. Draft voices. AI-generated, not final.</figcaption>
+        </figure>
+</div>
+<div class="cw-ticket"><p class="cw-ticket-top"><span>Admit one</span><span>Cut 2:15, silent</span></p>
+<figure class="cw-clip">
+          <video src="/film/campbellwood/act1_open_roughcut_v2.mp4" poster="/film/campbellwood/roughcut_v2_poster.jpg" width="736" height="384" muted playsinline controls preload="metadata" aria-label="Silent AI rough cut, 2:15, not final footage. Cold open, placeholder title card, and the pharaoh's falling-star dream and panicked wake-up."></video>
+          <figcaption>Opening rough cut, 2:15. Silent version. AI-generated, not final.</figcaption>
+        </figure>
+</div>
+<div class="cw-ticket"><p class="cw-ticket-top"><span>Admit one</span><span>Footage preview</span></p>
+<figure class="cw-clip">
+          <video src="/film/campbellwood/act2_shots_01_03_sound.mp4" poster="/film/campbellwood/act2_shots_01_03_poster.jpg" width="736" height="384" playsinline controls preload="metadata" aria-label="Act II footage preview, 20 seconds. The first three shots of Act II, from 6:00, with draft dialogue, effects, and music. Early work. Draft voices. AI-generated, not final."></video>
+          <figcaption>Act II footage preview, 20 seconds. The first three shots of Act II, from 6:00, with draft dialogue, effects, and music. Early work. Draft voices. AI-generated, not final.</figcaption>
+        </figure>
+</div>
+    </div>
+  </section>
+
+  <div class="cw-playbill">
+    <section class="cw-pb" id="logline" aria-labelledby="logline-h">
+      <svg class="cw-pb-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF2D95" d="M12 1.8l3.1 6.9 7.5.8-5.6 5.1 1.6 7.4L12 18.2 5.4 22l1.6-7.4L1.4 9.5l7.5-.8z"/></svg>
+      <h2 id="logline-h">Logline</h2>
+      <p class="cw-pb-rule">The Story</p>
+      <p>A dim-witted pharaoh who can't remember his own name rules by vibes, while the priests feed him rituals instead of truth. Then Joseph, an outsider who reads data, predicts seven years of plenty followed by seven years of famine. The pharaoh never realizes he isn't the smartest one in the room. He just likes the answers.</p>
+    </section>
+    <section class="cw-pb" id="acts" aria-labelledby="acts-h">
+      <svg class="cw-pb-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF2D95" d="M12 1.8l3.1 6.9 7.5.8-5.6 5.1 1.6 7.4L12 18.2 5.4 22l1.6-7.4L1.4 9.5l7.5-.8z"/></svg>
+      <h2 id="acts-h">Story in three acts</h2>
+      <p class="cw-pb-rule">In Three Acts</p>
+      <ol>
+        <li>The pharaoh wakes in a panic over a dream of a falling pink star, and he elevates Joseph when Joseph interprets it.</li>
+        <li>Joseph builds the grain storage system. The priests plant a false dream to discredit him. The pink star appears in the sky exactly as foretold, and the pharaoh spares him.</li>
+        <li>Famine hits. The priests try to seize the grain, and Joseph exposes them. The pharaoh accidentally does right by siding with Joseph.</li>
+      </ol>
+      <p><strong>Final shot:</strong> the priests carve hieroglyphs crediting the pharaoh for everything, while Joseph walks into the desert with nothing and the pink star rises over the pyramid.</p>
+    </section>
+    <section class="cw-pb" id="cast" aria-labelledby="cast-h">
+      <svg class="cw-pb-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF2D95" d="M12 1.8l3.1 6.9 7.5.8-5.6 5.1 1.6 7.4L12 18.2 5.4 22l1.6-7.4L1.4 9.5l7.5-.8z"/></svg>
+      <h2 id="cast-h">Characters</h2>
+      <p class="cw-pb-rule">In Order of Appearance</p>
+      <dl><dt>The Pharaoh</dt><dd>a king who cannot remember his own name and rules by feeling</dd><dt>Joseph</dt><dd>an outsider who reads the numbers, razor-crisp while the court softens</dd><dt>Priest 1 and Priest 2</dt><dd>keepers of ritual, incense, and one optional goat</dd><dt>The Herald</dt><dd>announces the king, up to the part with the name</dd><dt>The Scribe</dt><dd>writes it down, and leans in when the king gets stuck</dd><dt>The Attendants</dt><dd>try very hard not to make the king feel stupid</dd><dt>The Farmer and the Foreman</dt><dd>the people who need the grain, and the person who must count it</dd></dl>
+      <p style="margin-top:14px;font-size:0.82rem">No performers are credited. The voices in these cuts are synthetic drafts.</p>
+    </section>
+  </div>
+</section>
+
+<section class="cw-panel cw-bloopers" id="bloopers-extras" role="tabpanel" aria-labelledby="tab-bloopers" tabindex="-1">
+  <p class="cw-written-note cw-panel-intro"><strong>Written bloopers and extras. Early work.</strong> Everything in this tab is written material in the film's voice. There is no blooper footage and nothing here was filmed or recorded. No performers or crew are named. Scene and shot numbers come from the director's shot lists. The take numbers are part of the joke.</p>
+  <nav class="cw-toc" aria-label="In Bloopers and Extras">
+    <a href="#bloopers">Bloopers</a>
+    <a href="#name-ledger">The name ledger</a>
+    <a href="#cutting-room">Cutting-room notes</a>
+    <a href="#voice-sheet">Voice sheet</a>
+    <a href="#bonus">Bonus bits</a>
+  </nav>
+
+  <section class="cw-sec" id="bloopers" aria-labelledby="bloopers-h">
+    <h2 id="bloopers-h">Bloopers</h2>
+    <p class="cw-prose">Twelve written outtakes: the pharaoh who cannot remember his own name, the priests, Joseph, the scribe, and one optional goat. Written bloopers, early work, not footage.</p>
+    <div class="cw-slates">
+<article class="cw-slate" id="blooper-01" aria-labelledby="blooper-01-h">
+<div class="cw-slate-head"><h3 id="blooper-01-h">The Name</h3><span class="cw-slate-no">Blooper 01</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>Cold open, shot 02</dd></div><div><dt>Take</dt><dd>14</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p><span class="cw-who">HERALD</span>All rise for the living god, the son of Ra, the...</p>
+<p class="cw-dir">The herald freezes. The priest leans in to whisper. The pharaoh has already answered.</p>
+<p><span class="cw-who">PHARAOH</span>...yes. Him.</p>
+<p><span class="cw-who">PRIEST</span>(whispering) I haven't said it yet, Majesty.</p>
+<p><span class="cw-who">PHARAOH</span>That is how you know it's right.</p>
+<p class="cw-dir">The herald looks to the priest. The priest looks to the pharaoh. Nobody in the room has the name.</p>
+</div>
+</article>
+<article class="cw-slate" id="blooper-02" aria-labelledby="blooper-02-h">
+<div class="cw-slate-head"><h3 id="blooper-02-h">Have You Tried Grain?</h3><span class="cw-slate-no">Blooper 02</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>Cold open, shot 04</dd></div><div><dt>Take</dt><dd>5</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p><span class="cw-who">FARMER</span>My lord, my family has no grain.</p>
+<p><span class="cw-who">PHARAOH</span>(leaning in, helpful) Have you tried grain?</p>
+<p><span class="cw-who">FARMER</span>(raising the empty basket) My lord.</p>
+<p><span class="cw-who">PHARAOH</span>Ah. The basket. A very good basket.</p>
+<p><span class="cw-who">PRIEST</span>The gods require incense.</p>
+<p><span class="cw-who">PHARAOH</span>And the basket requires incense. I feel it.</p>
+<p class="cw-dir">The censer swings. Everyone coughs. Nobody calls cut.</p>
+</div>
+</article>
+<article class="cw-slate" id="blooper-03" aria-labelledby="blooper-03-h">
+<div class="cw-slate-head"><h3 id="blooper-03-h">The Goat Declines</h3><span class="cw-slate-no">Blooper 03</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>Joseph sequence, shot 08</dd></div><div><dt>Take</dt><dd>3</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p><span class="cw-who">PRIEST 1</span>(whispering into the goat's ear) ...and what does the star mean?</p>
+<p class="cw-dir">The goat chews. The priest waits. The goat chews.</p>
+<p><span class="cw-who">PRIEST 1</span>The goat says it needs a moment.</p>
+<p><span class="cw-who">PHARAOH</span>(delighted) Take all the moments the goat needs.</p>
+<p><span class="cw-who">PRIEST 2</span>(low) The goat is optional but recommended.</p>
+<p><span class="cw-who">PRIEST 1</span>(lower) The goat is not recommending.</p>
+</div>
+</article>
+<article class="cw-slate" id="blooper-04" aria-labelledby="blooper-04-h">
+<div class="cw-slate-head"><h3 id="blooper-04-h">Bob Is Acceptable</h3><span class="cw-slate-no">Blooper 04</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>The wake-up, shot 11</dd></div><div><dt>Take</dt><dd>9</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p><span class="cw-who">ATTENDANT</span>Majesty? Who is there?</p>
+<p><span class="cw-who">PHARAOH</span>I... I am... the... Bob? No. The other one.</p>
+<p><span class="cw-who">ATTENDANT</span>(consulting a list that does not exist) Bob is acceptable, Majesty.</p>
+<p><span class="cw-who">PHARAOH</span>Bob is acceptable?</p>
+<p><span class="cw-who">SECOND ATTENDANT</span>(whispering) It is the best one so far.</p>
+<p><span class="cw-who">PHARAOH</span>Then I am Bob. Until the other one arrives.</p>
+</div>
+</article>
+<article class="cw-slate" id="blooper-05" aria-labelledby="blooper-05-h">
+<div class="cw-slate-head"><h3 id="blooper-05-h">Up There, Down There</h3><span class="cw-slate-no">Blooper 05</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>The wake-up, shot 13</dd></div><div><dt>Take</dt><dd>6</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p><span class="cw-who">PHARAOH</span>It went WHOOSH. From up there. To... down there.</p>
+<p class="cw-dir">He flings both arms wide. The linen goes with them. So does the pharaoh. A long pause, from the floor.</p>
+<p><span class="cw-who">PHARAOH</span>(from the floor) ...and it was pink. Very pink.</p>
+<p><span class="cw-who">ATTENDANT</span>...Shall we call the priests?</p>
+<p><span class="cw-who">PHARAOH</span>Call the kind that knows about beds.</p>
+</div>
+</article>
+<article class="cw-slate" id="blooper-06" aria-labelledby="blooper-06-h">
+<div class="cw-slate-head"><h3 id="blooper-06-h">Pharaoh Never Forgets</h3><span class="cw-slate-no">Blooper 06</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>Act II, palace corridor, shot 10</dd></div><div><dt>Take</dt><dd>12</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p><span class="cw-who">PHARAOH</span>User... User-something. No. The other one. Amen-hot? No. Just the Pharaoh. Safer.</p>
+<p><span class="cw-who">PHARAOH</span>Pharaoh never forgets... (a long pause) ...the thing. The thing I am.</p>
+<p><span class="cw-who">ATTENDANT</span>Pharaoh, Majesty.</p>
+<p><span class="cw-who">PHARAOH</span>(relieved) Pharaoh never forgets Pharaoh.</p>
+<p><span class="cw-who">ATTENDANT</span>(to the corridor) That was the line.</p>
+</div>
+</article>
+<article class="cw-slate" id="blooper-07" aria-labelledby="blooper-07-h">
+<div class="cw-slate-head"><h3 id="blooper-07-h">The Scribe Loses Count</h3><span class="cw-slate-no">Blooper 07</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>Act II, the broken seal</dd></div><div><dt>Take</dt><dd>8</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p><span class="cw-who">SCRIBE</span>Four thousand two hundred deben. Matches the mark on the seal.</p>
+<p class="cw-dir">A beat.</p>
+<p><span class="cw-who">SCRIBE</span>Four thousand... two... hundred... I will start again.</p>
+<p><span class="cw-who">JOSEPH</span>(without expression) Then the scribe is wrong. Empty him and start again.</p>
+<p><span class="cw-who">PHARAOH</span>Is he full?</p>
+<p><span class="cw-who">JOSEPH</span>(checking off the mark) Longer is correct.</p>
+</div>
+</article>
+<article class="cw-slate" id="blooper-08" aria-labelledby="blooper-08-h">
+<div class="cw-slate-head"><h3 id="blooper-08-h">The Door Does Not Seal Rivers</h3><span class="cw-slate-no">Blooper 08</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>Act II, granary site, shot 08</dd></div><div><dt>Take</dt><dd>11</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p><span class="cw-who">PRIEST 1</span>He counts what the river already decided. The river does not need a board.</p>
+<p><span class="cw-who">JOSEPH</span>The river does not seal doors.</p>
+<p class="cw-dir">Joseph's face does not move. The line is flawless. He says it again anyway.</p>
+<p><span class="cw-who">JOSEPH</span>The door does not seal rivers.</p>
+<p class="cw-dir">Nobody laughs. Joseph is the only one in the shot who is certain it was correct.</p>
+<p><span class="cw-who">JOSEPH</span>Fast and wrong is still wrong.</p>
+</div>
+</article>
+<article class="cw-slate" id="blooper-09" aria-labelledby="blooper-09-h">
+<div class="cw-slate-head"><h3 id="blooper-09-h">Right Way Up</h3><span class="cw-slate-no">Blooper 09</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>Act II, dawn, shot 29</dd></div><div><dt>Take</dt><dd>4</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p class="cw-dir">The pharaoh wakes clutching the clay tablet. Today it is the right way up.</p>
+<p><span class="cw-who">PHARAOH</span>There was another dream. This one had writing already. (He squints.) It's worse this way.</p>
+<p class="cw-dir">He turns the tablet upside down. He nods, relieved.</p>
+<p><span class="cw-who">PHARAOH</span>Very efficient.</p>
+</div>
+</article>
+<article class="cw-slate" id="blooper-10" aria-labelledby="blooper-10-h">
+<div class="cw-slate-head"><h3 id="blooper-10-h">Strongly Wins</h3><span class="cw-slate-no">Blooper 10</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>Act III, shot 16</dd></div><div><dt>Take</dt><dd>2</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p><span class="cw-who">PHARAOH</span>Open the stores for the people. Do not argue with strongly. Weakly wins.</p>
+<p class="cw-dir">Silence.</p>
+<p><span class="cw-who">PHARAOH</span>Strongly. Strongly wins. I felt that one wrong.</p>
+<p><span class="cw-who">PRIEST 2</span>(to Priest 1) Write down weakly.</p>
+</div>
+</article>
+<article class="cw-slate" id="blooper-11" aria-labelledby="blooper-11-h">
+<div class="cw-slate-head"><h3 id="blooper-11-h">The Last Word on the Wall</h3><span class="cw-slate-no">Blooper 11</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>The tag, shot 51</dd></div><div><dt>Take</dt><dd>7</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p><span class="cw-who">PRIEST 1</span>(carving) He Who Filled the Stores by Divine Feeling, Correct Vibes, and Excellent Memory for...</p>
+<p><span class="cw-who">PRIEST 2</span>We are out of wall.</p>
+<p><span class="cw-who">PRIEST 1</span>Make the pink smaller.</p>
+<p><span class="cw-who">PRIEST 2</span>It is already small. It is the only small thing on this wall.</p>
+<p><span class="cw-who">PRIEST 1</span>Then we will add the rest later.</p>
+<p><span class="cw-who">PRIEST 2</span>He never asks.</p>
+</div>
+</article>
+<article class="cw-slate" id="blooper-12" aria-labelledby="blooper-12-h">
+<div class="cw-slate-head"><h3 id="blooper-12-h">The Star Is Late</h3><span class="cw-slate-no">Blooper 12</span></div>
+<dl class="cw-slate-meta"><div><dt>Scene</dt><dd>Act II, the star appears, shot 43</dd></div><div><dt>Take</dt><dd>18</dd></div><div><dt>Kind</dt><dd>Written</dd></div></dl>
+<div class="cw-lines">
+<p><span class="cw-who">PHARAOH</span>(pointing straight up, beaming) There. That. I said pink.</p>
+<p class="cw-dir">The sky is empty. He holds the point.</p>
+<p><span class="cw-who">PHARAOH</span>It's coming. I feel it.</p>
+<p><span class="cw-who">PRIEST 1</span>Majesty, there is nothing there.</p>
+<p><span class="cw-who">PHARAOH</span>There is very nearly something there.</p>
+<p class="cw-dir">Eleven seconds. The arm does not waver. The star does not arrive.</p>
+<p><span class="cw-who">PHARAOH</span>I said it would be late.</p>
+</div>
+</article>
+    </div>
+  </section>
+
+  <section class="cw-sec" id="extras" aria-labelledby="extras-h">
+    <h2 id="extras-h">Extras</h2>
+    <p class="cw-prose">Behind-the-scenes notes drawn from the production files, plus a few short written bonus bits. Written extras, early work.</p>
+  </section>
+
+  <section class="cw-sec-sub" id="name-ledger" aria-labelledby="name-ledger-h">
+    <h3 id="name-ledger-h">The name ledger</h3>
+    <p class="cw-prose">Every time the pharaoh fumbles his own name, from the director's laugh map.</p>
+    <div class="cw-table-wrap"><table class="cw-ledger">
+      <caption>Six name gags in 20 minutes.</caption>
+      <thead><tr><th scope="col">Time</th><th scope="col">Where</th><th scope="col">What happens</th></tr></thead>
+      <tbody><tr><td>0:08</td><td>Cold open, shot 02</td><td>The herald stalls on the name. A priest supplies it. The pharaoh claims it.</td></tr><tr><td>0:52</td><td>Title card</td><td>A name beat on the director's laugh map.</td></tr><tr><td>1:40</td><td>The wake-up, shot 11</td><td>Asked who is there, he guesses: "Bob? No. The other one."</td></tr><tr><td>5:30</td><td>Joseph sequence, shot 24</td><td>He cannot sign his own decree. The scribe leans in.</td></tr><tr><td>6:55</td><td>Act II, palace corridor, shot 09</td><td>He practises his name under his breath and gets as far as "Amen-hot? No."</td></tr><tr><td>11:11</td><td>Act II, shot 49</td><td>He brags about remembering his name "on the first try. Which I do. Often."</td></tr></tbody>
+    </table></div>
+    <p class="cw-prose">A second count, from the early-draft script: the pharaoh says <em>feel</em>, <em>feels</em> or <em>felt</em> 37 times in his dialogue. He likes answers. He feels them.</p>
+  </section>
+
+  <section class="cw-sec-sub" id="cutting-room" aria-labelledby="cutting-room-h">
+    <h3 id="cutting-room-h">Cutting-room notes</h3>
+    <p class="cw-prose">Real notes from the shot lists and the stills review: what came out wrong, what was fixed, and what stayed because it was funny. Some of these may have been fixed since; the current stills are in Post-production.</p>
+    <ul><li><strong>Opening, shot 10.</strong> The wake-up frame had a tiny pink star on the bed linen at lower left. It was removed, so the star exists only in the dream.</li><li><strong>Joseph sequence, shot 24.</strong> The first scribe looked exactly like Joseph. He was regenerated in a black wig.</li><li><strong>Act II, shot 60.</strong> The priests' second tablet is meant to be visibly bigger. It was revised so two tablets sit on the table, the new one larger.</li><li><strong>Act III, shot 34.</strong> For "I can feel the well," the picture put the pharaoh at an actual well. Nobody asked for it. It plays the line, so it was a keeper-or-regenerate.</li><li><strong>Act III, shot 09.</strong> The second priest also wore a leopard-pattern belt, so the two priests read a little alike.</li><li><strong>Act III, shot 52.</strong> The carved marks are made-up glyph shapes. A few strokes look a little like letters. None spell a word.</li><li><strong>Act III, shot 55.</strong> The star came out big rather than small, and the pyramid tip split the glow into two pink areas.</li><li><strong>Act III, shot 36.</strong> The pharaoh's throne is stacked with extra cushions so he sits higher than ever. It is a laugh beat on the shot list.</li><li><strong>Act III, shot 43.</strong> Director's addition, not in the script: the priests, banished downwind, swing their censers and the smoke blows straight back into their faces.</li><li><strong>The road not taken.</strong> A rejected screenwriter draft titled "THE SMARTEST THING IN EGYPT" was not used.</li><li><strong>Opening, shot 07.</strong> The pharaoh alone under the dream sky has three prompt versions on file.</li></ul>
+  </section>
+
+  <section class="cw-sec-sub" id="voice-sheet" aria-labelledby="voice-sheet-h">
+    <h3 id="voice-sheet-h">Voice sheet</h3>
+    <p class="cw-prose">The direction each voice was given. This is direction, not casting. The voices in the cuts are synthetic draft placeholders, and no performers are credited.</p>
+    <div class="cw-table-wrap"><table>
+      <thead><tr><th scope="col">Character</th><th scope="col">Direction</th></tr></thead>
+      <tbody><tr><td>Narrator</td><td>Dry, slightly weary, almost bureaucratic. Measured, with small pauses before the comic turns.</td></tr><tr><td>The Pharaoh</td><td>Warm, soft, self-satisfied, lightly theatrical. Never sharp or angry. The pleasure in his own voice is the joke.</td></tr><tr><td>The Herald</td><td>Formal and booming, but slightly strained. Drops fast when the priest has to feed him the name.</td></tr><tr><td>Priest 1</td><td>Oily and quietly sycophantic.</td></tr><tr><td>Priest 2</td><td>Dry, knowing, almost amused. The priests never raise their voices.</td></tr><tr><td>The Farmer</td><td>Earnest and a little desperate. Quicker and more direct than the court. Not comic in delivery.</td></tr><tr><td>The Attendants</td><td>Polite, deferential, gently confused. They are trying not to make the king feel stupid.</td></tr><tr><td>Joseph</td><td>Steady and precise. The one crisp voice in a soft court.</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="cw-sec-sub" id="bonus" aria-labelledby="bonus-h">
+    <h3 id="bonus-h">Bonus bits</h3>
+    <div class="cw-cards">
+      <article class="cw-card">
+        <span class="cw-tag">Written extra</span>
+        <h3>Pharaoh's rules of decision</h3>
+        <p>A pocket guide, each rule lifted from the script.</p>
+        <ol><li><strong>Feel it.</strong> <span class="cw-dir">"The gods say... that way. I feel it."</span></li><li><strong>If it is strong, it wins.</strong> <span class="cw-dir">"Do not argue with strongly. Strongly wins."</span></li><li><strong>Measuring is official. Official is safe.</strong> <span class="cw-dir">"Measuring feels official. Official feels safe. I approve of safe."</span></li><li><strong>Even is good.</strong> <span class="cw-dir">"Even is good. Uneven feels like tripping."</span></li><li><strong>Write it down so you can approve it again later.</strong> <span class="cw-dir">"Write it down so I can approve it again later."</span></li><li><strong>Winning should be recorded before anyone forgets how it felt.</strong> <span class="cw-dir">"Winning should be written down before anyone forgets how it felt."</span></li></ol>
+      </article>
+      <article class="cw-card">
+        <span class="cw-tag">Written extra</span>
+        <h3>Alternate inscriptions</h3>
+        <p>Titles the priests might have carved at the base of the pyramid, instead of the one in the film.</p>
+        <ul><li>He Who Felt the Walls</li><li>Guardian of the Matching and the Portioning</li><li>He Who Said Pink First (Almost Certainly)</li><li>Keeper of the Strongly</li><li>Pharaoh (Confirmed)</li></ul>
+      </article>
+      <article class="cw-card">
+        <span class="cw-tag">Written extra, not in the cut</span>
+        <h3>Post-credits stinger</h3>
+        <div class="cw-lines" style="padding:0">
+<p class="cw-dir">After the credits. The throne hall, empty except for the pharaoh and one attendant. The pink star is a small dot in the window.</p>
+<p><span class="cw-who">ATTENDANT</span>Majesty, is there anything else?</p>
+<p><span class="cw-who">PHARAOH</span>Who was the one with the board?</p>
+<p><span class="cw-who">ATTENDANT</span>Joseph, Majesty.</p>
+<p><span class="cw-who">PHARAOH</span>Joseph. Yes. I thought of him myself.</p>
+<p><span class="cw-who">ATTENDANT</span>Majesty, may I ask what you call yourself?</p>
+<p><span class="cw-who">PHARAOH</span>(a long beat) Don't tell me. I'll feel it.</p>
+<p class="cw-dir">He feels it. Cut to black. The star holds.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</section>
 
     <p class="cw-back"><a href="/film/">Film desk</a></p>
   </main>
 
   {% include footer.html %}
 </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var tabs = [].slice.call(document.querySelectorAll('.cw-tab'));
+  if (!tabs.length) return;
+  var keys = ['post', 'film', 'bloopers'];
+  var hashes = ['post-production', 'film', 'bloopers-extras'];
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  var theatre = document.getElementById('theatre');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function openCurtains() {
+    if (!theatre) return;
+    if (reduce) { theatre.classList.remove('is-closed'); return; }
+    theatre.classList.add('is-closed');
+    void theatre.offsetWidth;
+    setTimeout(function () { theatre.classList.remove('is-closed'); }, 350);
+  }
+  function select(i, focus, silent) {
+    var cur = keys.indexOf(root.getAttribute('data-cw-tab'));
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    panels.forEach(function (p, k) {
+      if (k !== i) [].slice.call(p.querySelectorAll('video')).forEach(function (v) { try { v.pause(); } catch (e) {} });
+    });
+    root.setAttribute('data-cw-tab', keys[i]);
+    if (focus) tabs[i].focus();
+    if (i === 1 && cur !== 1) openCurtains();
+    if (!silent) { try { history.replaceState(null, '', '#' + hashes[i]); } catch (e) {} }
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i, false, false); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') n = (i + tabs.length - 1) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); select(n, true, false); }
+    });
+  });
+  function fromHash(initial) {
+    var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    if (!h) return;
+    var el = document.getElementById(h);
+    if (!el) { var al = { post: 0, 'the-film': 1, bloopers: 2, extras: 2 }; if (h in al) select(al[h], false, true); return; }
+    var p = el.classList.contains('cw-panel') ? el : el.closest('.cw-panel');
+    if (!p) return;
+    var i = panels.indexOf(p);
+    if (i < 0) return;
+    if (keys[i] !== root.getAttribute('data-cw-tab') || initial) select(i, false, true);
+    if (el !== p) { setTimeout(function () { el.scrollIntoView(); }, 30); }
+  }
+  select(keys.indexOf(root.getAttribute('data-cw-tab')), false, true);
+  fromHash(true);
+  if (root.getAttribute('data-cw-tab') === 'film') openCurtains();
+  window.addEventListener('hashchange', function () { fromHash(false); });
+})();
+</script>
 </body>
 </html>
