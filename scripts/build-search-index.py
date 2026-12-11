@@ -130,6 +130,7 @@ def section_for(url: str) -> str:
         "filmstudies": "Film",
         "history": "History",
         "family": "Family",
+        "characters": "Characters",
         "extra": "Extra",
         "suggest": "Suggest",
         "suggestions": "Suggest",
