@@ -60,13 +60,16 @@ h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(52
 .days{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 @media (max-width:900px){.days{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.days{grid-template-columns:1fr 1fr}}
-.day{border:1px solid var(--line,#2c303a);padding:14px 14px 16px;min-height:188px}
+.day{border:1px solid var(--line,#2c303a);padding:14px 14px 16px;min-height:210px}
 .day .when{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 8px}
 .day .wx{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45;color:var(--ink-soft,#9b9a96);margin:0 0 12px;min-height:2.9em}
 .day .hi{font-family:"Bebas Neue",Impact,sans-serif;font-size:32px;line-height:1;margin:0}
 .day .lo{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);color:var(--muted,#63666e);margin:4px 0 0}
 .day .pop{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;color:var(--ink-soft,#9b9a96);margin:10px 0 0}
-.day .amt{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:.04em;color:var(--ink-soft,#9b9a96);margin:6px 0 0;line-height:1.35}
+.day .amt{margin:8px 0 0}
+.day .amt-k{display:block;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e);margin:0 0 2px}
+.day .amt-v{display:flex;flex-wrap:wrap;gap:2px 8px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:.02em;color:var(--ink-soft,#9b9a96);line-height:1.35}
+.day .amt-v span{white-space:nowrap}
 .also{margin-top:36px}
 .also h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.08em;margin:0 0 8px}
 .also a{display:block;border-top:1px solid var(--line,#2c303a);padding:12px 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-13,13px);color:var(--ink,#e8e6e1);text-decoration:none}
@@ -339,6 +342,18 @@ h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(52
   function dualFromCm(cm){
     if(!isFinite(cm)) return '—';
     return fmtInches(cm/CM_PER_IN)+' in. / '+fmtCm(cm)+' cm';
+  }
+  function unitPartsFromMm(mm){
+    if(!isFinite(mm)) return {inch:'—', cm:'—'};
+    return {inch:fmtInches(mm/MM_PER_IN)+' in.', cm:fmtCm(mm/10)+' cm'};
+  }
+  function unitPartsFromCm(cm){
+    if(!isFinite(cm)) return {inch:'—', cm:'—'};
+    return {inch:fmtInches(cm/CM_PER_IN)+' in.', cm:fmtCm(cm)+' cm'};
+  }
+  function dayAmt(label, parts){
+    return '<p class="amt"><span class="amt-k">'+label+'</span>'+
+      '<span class="amt-v"><span>'+esc(parts.inch)+'</span><span>'+esc(parts.cm)+'</span></span></p>';
   }
   var COMPASS16=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
   function degNorm(deg){
@@ -721,8 +736,8 @@ h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(52
         '<p class="hi">'+tempStr(hi)+'</p>'+
         '<p class="lo">Low '+tempStr(lo)+'</p>'+
         '<p class="pop">Precip '+ (isFinite(pop)?(pop+'%'):'—') +'</p>'+
-        '<p class="amt">Rain '+esc(dualFromMm(rainDay))+'</p>'+
-        '<p class="amt">Snow '+esc(dualFromCm(snowDay))+'</p>'+
+        dayAmt('Rain', unitPartsFromMm(rainDay))+
+        dayAmt('Snow', unitPartsFromCm(snowDay))+
       '</article>';
     }
     document.getElementById('days').innerHTML=html;
