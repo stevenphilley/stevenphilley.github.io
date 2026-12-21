@@ -1,0 +1,536 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+{% include head-layout.html %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astronomical interferometry and VLBI — Steven Philley</title>
+<meta name="description" content="Interferometry desk. θ = λ/B. EHT at 10,700 km and 1.3 mm is 1.215 × 10^−10 rad, 25.06 μas. VLTI at 130 m and 2.2 μm is 3.491 mas. Rayleigh dish 1.22 λ/D. Uniform-disk visibility. Educational approximation, not for research or safety use.">
+<link rel="canonical" href="https://stevenphilley.com/science/astronomy/interferometry/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steven Philley">
+<meta property="og:title" content="Astronomical interferometry and VLBI">
+<meta property="og:description" content="θ = λ/B. EHT at 10,700 km and 1.3 mm computes 25.06 μas. VLTI at 130 m and 2.2 μm computes 3.491 mas. Resolution of a baseline, not the collecting area.">
+<meta property="og:url" content="https://stevenphilley.com/science/astronomy/interferometry/">
+<meta property="og:image" content="https://stevenphilley.com/publicphotos/img/earthrise.jpg">
+<meta property="og:image:alt" content="Earthrise over the lunar horizon — NASA / Bill Anders">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Astronomical interferometry and VLBI">
+<meta name="twitter:description" content="θ = λ/B. EHT 10,700 km at 1.3 mm is 25.06 μas. VLTI 130 m at 2.2 μm is 3.491 mas. Not a correlator.">
+<meta name="twitter:image" content="https://stevenphilley.com/publicphotos/img/earthrise.jpg">
+<script src="/js/sp-theme-boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+
+body{background:var(--base-2,#14161c);color:var(--ink,#e8e6e1)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 88px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.12em);text-transform:uppercase}
+.subnav a{border:1px solid var(--line,#2c303a);padding:7px 12px;color:var(--ink-soft,#9b9a96);text-decoration:none}
+.subnav a:hover,.subnav a[aria-current="page"]{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1)}
+.subnav a[aria-current="page"]{background:color-mix(in srgb,var(--accent,#c8b48a) 12%,transparent)}
+.subnav-phone{display:none}
+.kicker{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.16em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:28px 0 10px}
+h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(44px,9vw,88px);line-height:.88;margin:0}
+.lede{max-width:68ch;margin:16px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-135,13.5px);line-height:var(--lh-prose,1.7);color:var(--ink-soft,#9b9a96)}
+.lede a{color:var(--ink,#e8e6e1);text-decoration:underline;text-underline-offset:3px}
+.lede a:hover{color:var(--accent,#c8b48a)}
+.note-schematic{margin:14px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:var(--lh-prose,1.6);color:var(--muted,#63666e);max-width:72ch}
+.note-schematic a{color:var(--ink,#e8e6e1)}
+.band{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.16em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:36px 0 14px;display:flex;align-items:center;gap:14px}
+.band::after{content:"";flex:1;height:1px;background:var(--line,#2c303a)}
+.band.has-help .band-label{min-width:0}
+.help-q{appearance:none;flex:0 0 auto;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));background:transparent;color:var(--accent,#c8b48a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:18px;line-height:1;letter-spacing:0;text-transform:none;cursor:pointer}
+.help-q:hover,.help-q:focus-visible,.help-q[aria-expanded="true"]{border-color:var(--accent,#c8b48a);color:var(--ink,#e8e6e1);outline:none}
+.help-dialog{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;overflow:auto;background:rgba(0,0,0,.62)}
+.help-dialog[hidden]{display:none}
+.help-card{width:min(640px,100%);margin:0 auto;background:var(--base-2,#14161c);border:1px solid var(--line,#2c303a);color:var(--ink,#e8e6e1)}
+.help-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2c303a)}
+.help-head h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:32px;letter-spacing:.06em;margin:0;text-transform:none}
+.help-head button{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:inherit;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;padding:8px 12px;min-height:44px;min-width:44px;cursor:pointer}
+.help-head button:hover,.help-head button:focus-visible{border-color:var(--accent,#c8b48a);color:inherit;outline:none}
+.help-lead{margin:0;padding:10px 14px 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.5;color:var(--muted,#63666e);text-transform:none;letter-spacing:0}
+.help-card h3{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:14px 14px 0}
+.help-card table{width:calc(100% - 28px);margin:4px 14px 0;border-collapse:collapse}
+.help-card caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.help-card th,.help-card td{text-align:left;vertical-align:top;padding:7px 8px 7px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45;font-weight:400;text-transform:none;letter-spacing:0}
+.help-card th{width:34%;color:var(--ink,#e8e6e1)}
+.help-card td{color:var(--ink-soft,#9b9a96)}
+.help-foot{height:12px}
+.stage{display:grid;grid-template-columns:minmax(280px,1.25fr) minmax(250px,.75fr);gap:12px;align-items:stretch}
+.diagram{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.28);padding:12px 12px 14px;position:relative;min-width:0;display:flex;flex-direction:column}
+.diagram .hint{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e);margin:0 0 8px}
+.diagram canvas{display:block;width:100%;height:auto;touch-action:manipulation;background:transparent}
+.diagram canvas:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;color:var(--muted,#63666e)}
+.swatch{width:18px;height:0;border-top:2px solid var(--accent,#c8b48a);flex:0 0 auto}
+.swatch.line{border-top-style:dashed;border-top-color:var(--ink-soft,#9b9a96)}
+.swatch.dot{width:10px;height:10px;border:0;border-radius:50%;background:var(--ink,#e8e6e1)}
+.scale-note{margin:10px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-115,11.5px);line-height:1.5;color:var(--ink-soft,#9b9a96)}
+.controls{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.pick-label{margin:2px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e)}
+.slider-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slider-row label{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.1em);text-transform:uppercase;color:var(--muted,#63666e);min-width:7.5ch}
+.slider-row input[type="range"]{flex:1 1 140px;min-width:120px;min-height:44px;accent-color:var(--accent,#c8b48a)}
+.slider-row input[type="range"]:focus-visible,.slider-row select:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+.num{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:var(--ink,#e8e6e1);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:16px;min-height:44px;padding:0 10px;width:18ch;min-width:0}
+.num:focus-visible{outline:none;border-color:var(--accent,#c8b48a)}
+.num[aria-invalid="true"]{border-color:var(--accent,#c8b48a)}
+.field-error{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);line-height:1.45;color:var(--accent,#c8b48a)}
+.field-error[hidden]{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{appearance:none;background:transparent;border:1px solid var(--line,#2c303a);color:var(--ink-soft,#9b9a96);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.08em);text-transform:uppercase;padding:10px 12px;min-height:44px;min-width:44px;cursor:pointer;line-height:1.25;text-align:center}
+.presets button:hover,.presets button:focus-visible{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1);outline:none}
+.presets button[aria-pressed="true"]{color:var(--base-2,#14161c);background:var(--ink,#e8e6e1);border-color:var(--ink,#e8e6e1)}
+.detail{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:20px 20px 18px;display:flex;flex-direction:column;min-width:0}
+.detail .tier{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.detail h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);letter-spacing:.04em;margin:0 0 8px;line-height:.95}
+.detail h2 .unit{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:.38em;letter-spacing:0;font-weight:400}
+.detail .range{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);letter-spacing:var(--sp-track,.04em);color:var(--accent,#c8b48a);margin:0 0 12px}
+.stats{margin:0 0 12px;padding:0;list-style:none;border-top:1px solid var(--line,#2c303a)}
+.stats li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-12,12px);line-height:1.45}
+.stats .k{color:var(--muted,#63666e);letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.stats .v{color:var(--ink,#e8e6e1);text-align:right}
+.why{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-13,13px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96)}
+.why + .why{margin-top:10px}
+.why a,.myth a,.refs a,.page-credit a,.glossary a,.note-schematic a,.scale-note a,.lede a,.means a{color:var(--ink,#e8e6e1)}
+.myth{margin-top:14px;border:1px solid color-mix(in srgb,var(--accent,#c8b48a) 35%,var(--line,#2c303a));background:rgba(0,0,0,.14);padding:16px 16px 14px}
+.myth .tag{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 8px}
+.myth h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(26px,4vw,34px);letter-spacing:.04em;margin:0 0 8px;line-height:1}
+.myth p{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96)}
+.myth p + p{margin-top:10px}
+.means{display:grid;grid-template-columns:1fr;gap:10px}
+.means p{margin:0;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:14px 16px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.65);color:var(--ink-soft,#9b9a96)}
+.means strong{color:var(--ink,#e8e6e1);font-weight:500}
+.glossary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gloss{border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:14px 16px}
+.gloss dt{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.gloss dd{margin:0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.6);color:var(--ink-soft,#9b9a96)}
+.gloss-wide{grid-column:1 / -1}
+.refs{margin-top:8px;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:18px 18px 16px}
+.refs h3{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 12px}
+.refs ul{margin:0;padding:0;list-style:none}
+.refs li{padding:8px 0;border-top:1px solid var(--line,#2c303a);font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.55);color:var(--ink-soft,#9b9a96)}
+.refs li:first-child{border-top:0;padding-top:0}
+.page-credit{margin-top:14px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-105,10.5px);line-height:var(--lh-prose,1.55);color:var(--muted,#63666e);max-width:72ch}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.more a{display:block;border:1px solid var(--line,#2c303a);background:rgba(0,0,0,.14);padding:16px;text-decoration:none;color:inherit}
+.more a:hover{border-color:color-mix(in srgb,var(--accent,#c8b48a) 40%,var(--line,#2c303a))}
+.more .n{font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-10,10px);letter-spacing:var(--sp-track-upper,.14em);text-transform:uppercase;color:var(--accent,#c8b48a);margin:0 0 6px}
+.more h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.04em;margin:0;line-height:1}
+.more p{margin:8px 0 0;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-125,12.5px);line-height:var(--lh-prose,1.55);color:var(--ink-soft,#9b9a96)}
+.panel-hide[hidden]{display:none}
+.dial-link{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line,#2c303a);color:var(--accent,#c8b48a);letter-spacing:0;flex-shrink:0}
+.dial-link:hover,.dial-link:focus-visible{border-color:color-mix(in srgb,var(--accent,#c8b48a) 45%,var(--line,#2c303a));color:var(--ink,#e8e6e1);outline:none}
+.dial-link svg{width:14px;height:14px;display:block}
+.top-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media (max-width:899px){
+  .subnav-desk{display:none}
+  .subnav-phone{display:block;margin:18px 0 0}
+  .subnav-phone summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line,#2c303a);padding:0 14px;font-family:var(--font-ui,'IBM Plex Mono',ui-monospace,monospace);font-size:var(--fs-11,11px);letter-spacing:var(--sp-track-upper,.12em);text-transform:uppercase;color:var(--ink,#e8e6e1)}
+  .subnav-phone summary::-webkit-details-marker{display:none}
+  .subnav-phone summary:focus-visible{outline:1px solid var(--accent,#c8b48a);outline-offset:2px}
+  .subnav-phone summary::after{content:"Open";color:var(--accent,#c8b48a);font-size:var(--fs-10,10px)}
+  .subnav-phone[open] summary::after{content:"Close"}
+  .subnav-phone .subnav{margin-top:8px}
+  .help-dialog{padding:12px 10px 24px}
+  .help-head{align-items:flex-start}
+  .help-head h2{font-size:28px}
+  .help-card th,.help-card td{display:block;width:auto}
+  .help-card td{border-top:0;padding-top:2px}
+}
+@media (max-width:860px){
+  .stage,.glossary,.more{grid-template-columns:1fr}
+  .stats li{flex-direction:column;gap:2px}
+  .stats .v{text-align:left}
+}
+</style>
+<noscript>
+<style>
+@media (max-width:899px){
+  .subnav-desk{display:flex !important}
+  .subnav-phone{display:none !important}
+}
+</style>
+</noscript>
+</head>
+<body>
+{% include nav.html %}
+
+<div class="wrap">
+  <div class="sp-subnav">
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <a href="/science/">Science</a>
+      <a href="/science/astronomy/">Astronomy</a>
+      <a href="/science/atmosphere/">Atmosphere</a>
+      <div class="top-tools">
+      <a class="dial-link" href="/circular-calendar.html" aria-label="Annual Dial" title="Annual Dial">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 7.25v5.1l3.35 1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      </div>
+    </div>
+  </div>
+
+<nav class="subnav subnav-desk" aria-label="Astronomy sections">
+    <a href="/science/astronomy/">Solar map</a>
+    <a href="/science/astronomy/moon/">Moon</a>
+    <a href="/science/astronomy/libration/">Libration</a>
+    <a href="/science/astronomy/eclipses/">Eclipses</a>
+    <a href="/science/astronomy/occultations/">Occultations</a>
+    <a href="/science/astronomy/tides/">Tides</a>
+    <a href="/science/astronomy/tidal-locking/">Tidal locking</a>
+    <a href="/science/astronomy/local-sky/">Local sky</a>
+    <a href="/science/astronomy/seasons/">Seasons</a>
+    <a href="/science/astronomy/obliquity/">Obliquity</a>
+    <a href="/science/astronomy/twilight/">Twilight</a>
+    <a href="/science/astronomy/airmass/">Airmass</a>
+    <a href="/science/astronomy/refraction/">Refraction</a>
+    <a href="/science/astronomy/precession/">Precession</a>
+    <a href="/science/astronomy/analemma/">Analemma</a>
+    <a href="/science/astronomy/sundial/">Sundial</a>
+    <a href="/science/astronomy/sidereal/">Sidereal</a>
+    <a href="/science/astronomy/star-trails/">Star trails</a>
+    <a href="/science/astronomy/foucault/">Foucault</a>
+    <a href="/science/astronomy/planet-days/">Planet days</a>
+    <a href="/science/astronomy/synodic/">Synodic</a>
+    <a href="/science/astronomy/retrograde/">Retrograde</a>
+    <a href="/science/astronomy/opposition/">Opposition</a>
+    <a href="/science/astronomy/kepler/">Kepler</a>
+    <a href="/science/astronomy/binary-stars/">Binary stars</a>
+    <a href="/science/astronomy/barycenter/">Barycenter</a>
+    <a href="/science/astronomy/resonances/">Resonances</a>
+    <a href="/science/astronomy/asteroids/">Asteroids</a>
+    <a href="/science/astronomy/escape/">Escape</a>
+    <a href="/science/astronomy/atmospheric-escape/">Gases</a>
+    <a href="/science/astronomy/entry/">Entry</a>
+    <a href="/science/astronomy/hohmann/">Hohmann</a>
+    <a href="/science/astronomy/vis-viva/">Vis-viva</a>
+    <a href="/science/astronomy/satellites/">Satellites</a>
+    <a href="/science/astronomy/sun-synchronous/">Sun-synchronous</a>
+    <a href="/science/astronomy/spin-gravity/">Spin gravity</a>
+    <a href="/science/astronomy/time-dilation/">Time dilation</a>
+    <a href="/science/astronomy/light-time/">Light time</a>
+    <a href="/science/astronomy/link-budget/">Link budget</a>
+    <a href="/science/astronomy/eccentricity/">Eccentricity</a>
+    <a href="/science/astronomy/comets/">Comets</a>
+    <a href="/science/astronomy/interstellar/">Interstellar</a>
+    <a href="/science/astronomy/solar-cycle/">Solar cycle</a>
+    <a href="/science/astronomy/aurora/">Aurora</a>
+    <a href="/science/astronomy/magnetospheres/">Magnetospheres</a>
+    <a href="/science/astronomy/van-allen/">Van Allen</a>
+    <a href="/science/astronomy/cme/">Solar wind</a>
+    <a href="/science/astronomy/parker-spiral/">Parker spiral</a>
+    <a href="/science/astronomy/oberth/">Oberth</a>
+    <a href="/science/astronomy/rocket/">Rocket</a>
+    <a href="/science/astronomy/solar-sail/">Solar sail</a>
+    <a href="/science/astronomy/dust/">Dust</a>
+    <a href="/science/astronomy/gravity-assist/">Gravity assist</a>
+    <a href="/science/astronomy/c3/">C3</a>
+    <a href="/science/astronomy/lagrange/">Lagrange</a>
+    <a href="/science/astronomy/roche/">Roche</a>
+    <a href="/science/astronomy/rings/">Rings</a>
+    <a href="/science/astronomy/hill/">Hill</a>
+    <a href="/science/astronomy/angular-size/">Angular size</a>
+    <a href="/science/astronomy/telescope/">Telescope</a>
+    <a href="/science/astronomy/seeing/">Seeing</a>
+    <a href="/science/astronomy/interferometry/" aria-current="page">Interferometry</a>
+    <a href="/science/astronomy/venus/">Venus</a>
+    <a href="/science/astronomy/mercury/">Mercury</a>
+    <a href="/science/astronomy/mars/">Mars</a>
+    <a href="/science/astronomy/jupiter/">Jupiter</a>
+    <a href="/science/astronomy/saturn/">Saturn</a>
+    <a href="/science/astronomy/uranus/">Uranus</a>
+    <a href="/science/astronomy/neptune/">Neptune</a>
+    <a href="/science/astronomy/dwarf-planets/">Dwarf planets</a>
+    <a href="/science/astronomy/ocean-worlds/">Ocean worlds</a>
+    <a href="/science/astronomy/phases/">Phases</a>
+    <a href="/science/astronomy/stars/">Stars</a>
+    <a href="/science/astronomy/magnitude/">Magnitude</a>
+    <a href="/science/astronomy/extinction/">Extinction</a>
+    <a href="/science/astronomy/meteors/">Meteors</a>
+    <a href="/science/astronomy/impacts/">Impacts</a>
+    <a href="/science/astronomy/radiometric-dating/">Radiometric dating</a>
+    <a href="/science/astronomy/blackbody/">Blackbody</a>
+    <a href="/science/astronomy/spectra/">Spectra</a>
+    <a href="/science/astronomy/21cm/">21 cm</a>
+    <a href="/science/astronomy/hr/">HR diagram</a>
+    <a href="/science/astronomy/stellar-lifetime/">Stellar lifetime</a>
+    <a href="/science/astronomy/star-formation/">Star formation</a>
+    <a href="/science/astronomy/fusion/">Fusion</a>
+    <a href="/science/astronomy/neutrinos/">Neutrinos</a>
+    <a href="/science/astronomy/cosmic-rays/">Cosmic rays</a>
+    <a href="/science/astronomy/black-holes/">Black holes</a>
+    <a href="/science/astronomy/accretion/">Accretion</a>
+    <a href="/science/astronomy/superluminal/">Superluminal</a>
+    <a href="/science/astronomy/compact-stars/">Compact stars</a>
+    <a href="/science/astronomy/supernovae/">Supernovae</a>
+    <a href="/science/astronomy/gravitational-waves/">Gravitational waves</a>
+    <a href="/science/astronomy/pulsars/">Pulsars</a>
+    <a href="/science/astronomy/lensing/">Lensing</a>
+    <a href="/science/astronomy/redshift/">Redshift</a>
+    <a href="/science/astronomy/parallax/">Parallax</a>
+    <a href="/science/astronomy/proper-motion/">Proper motion</a>
+    <a href="/science/astronomy/aberration/">Aberration</a>
+    <a href="/science/astronomy/distance-ladder/">Distance ladder</a>
+    <a href="/science/astronomy/cosmology/">Cosmology</a>
+    <a href="/science/astronomy/cmb/">CMB</a>
+    <a href="/science/astronomy/nearest-stars/">Nearest stars</a>
+    <a href="/science/astronomy/exoplanets/">Exoplanets</a>
+    <a href="/science/astronomy/direct-imaging/">Direct imaging</a>
+    <a href="/science/astronomy/transit/">Transit</a>
+    <a href="/science/astronomy/transmission-spectra/">Transmission spectra</a>
+    <a href="/science/astronomy/radial-velocity/">Radial velocity</a>
+    <a href="/science/astronomy/frost-line/">Frost line</a>
+    <a href="/science/astronomy/habitable-zone/">Habitable zone</a>
+    <a href="/science/astronomy/temperatures/">Temperatures</a>
+    <a href="/science/astronomy/scale-height/">Scale height</a>
+    <a href="/science/astronomy/density/">Density</a>
+    <a href="/science/astronomy/rotation-curve/">Rotation curves</a>
+    <a href="/science/astronomy/virial/">Virial mass</a>
+    <a href="/science/astronomy/galaxy/">Galaxy</a>
+  </nav>
+
+  <details class="subnav-phone">
+    <summary>Sections · Interferometry</summary>
+    <nav class="subnav" id="phone-sections" aria-label="Astronomy sections"></nav>
+  </details>
+
+  <p class="kicker">Vol. Science · Astronomy · The baseline</p>
+  <h1>Astronomical interferometry<br>and VLBI</h1>
+  <p class="lede">Two dishes separated by a baseline <strong>B</strong> measure one Fourier component of the sky. The fringe spacing, and the classroom angular resolution used on this page, is <strong>θ = λ / B</strong>. That matches the diffraction scale of a filled aperture of diameter B. It does not match the collecting area. Sensitivity still follows the dishes you actually built. The opening view is the Event Horizon Telescope preset: <strong>B = 10,700 km</strong>, <strong>λ = 1.3 mm</strong>. Then <strong>λ/B = 1.215 × 10<sup>−10</sup> rad</strong>, which is <strong>25.06 μas</strong>. VLTI at 130 m and 2.2 μm is <strong>3.491 mas</strong>. Pair this with the <a href="/science/astronomy/telescope/">telescope</a> desk for a single aperture, <a href="/science/astronomy/angular-size/">angular size</a> for the angle itself, <a href="/science/astronomy/black-holes/">black holes</a> for the EHT targets, and <a href="/science/astronomy/21cm/">21 cm</a> for a radio wavelength those arrays can observe.</p>
+  <p class="note-schematic">Educational approximation. Not for research or safety use. Not a correlator, not a uv-coverage planner, and not an image reconstruction. Some facilities print λ/(2B). A synthesized beam is a weighted FWHM. Those published figures stay cited and are not substituted for λ/B. The visibility curve is the uniform-disk approximation. Missing short spacings are named and not filled in.</p>
+
+  <div class="band has-help">
+    <span class="band-label">Interactive · Baseline and resolution</span>
+    <button type="button" class="help-q" id="if-help" aria-haspopup="dialog" aria-controls="if-help-dialog" aria-expanded="false" aria-label="How this interferometry desk works">?</button>
+  </div>
+  <div class="stage">
+    <div class="diagram">
+      <p class="hint">θ = λ / B · fringe spacing · optional single dish for Rayleigh 1.22 λ/D</p>
+      <div class="controls">
+        <p class="pick-label">Presets · cited inputs</p>
+        <div class="presets" id="obs-presets" role="group" aria-label="Observatory presets">
+          <button type="button" data-preset="vlti" aria-pressed="false">VLTI · 130 m</button>
+          <button type="button" data-preset="chara" aria-pressed="false">CHARA · 330 m</button>
+          <button type="button" data-preset="alma" aria-pressed="false">ALMA · 16 km</button>
+          <button type="button" data-preset="vla-c" aria-pressed="false">VLA A · 6 cm</button>
+          <button type="button" data-preset="vla-q" aria-pressed="false">VLA A · 0.7 cm</button>
+          <button type="button" data-preset="vlba" aria-pressed="false">VLBA · 8,611 km</button>
+          <button type="button" data-preset="eht" aria-pressed="true">EHT · 10,700 km</button>
+        </div>
+        <div class="slider-row">
+          <label for="b-num">Baseline</label>
+          <input type="range" id="b-slider" min="0" max="1000" step="1" value="900" aria-valuemin="0" aria-valuemax="1000" aria-valuetext="baseline 10,700 km">
+          <input type="text" class="num" id="b-num" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" value="10700" aria-label="Baseline length" aria-describedby="calc-err" aria-invalid="false">
+          <select class="num" id="b-unit" aria-label="Baseline unit">
+            <option value="m">m</option>
+            <option value="km" selected>km</option>
+          </select>
+        </div>
+        <div class="slider-row">
+          <label for="l-num">Wavelength</label>
+          <input type="range" id="l-slider" min="0" max="1000" step="1" value="400" aria-valuemin="0" aria-valuemax="1000" aria-valuetext="wavelength 1.3 mm">
+          <input type="text" class="num" id="l-num" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" value="1.3" aria-label="Observing wavelength or frequency" aria-invalid="false">
+          <select class="num" id="l-unit" aria-label="Wavelength or frequency unit">
+            <option value="um">μm · optical/IR</option>
+            <option value="mm" selected>mm · mm/sub-mm</option>
+            <option value="cm">cm · radio</option>
+            <option value="ghz">GHz · c = λν</option>
+          </select>
+        </div>
+        <div class="slider-row">
+          <label for="d-num">Dish D</label>
+          <input type="text" class="num" id="d-num" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" value="12" aria-label="Optional single-dish diameter in metres" aria-invalid="false">
+        </div>
+        <p class="pick-label">Distance for the linear size</p>
+        <div class="presets" id="target-presets" role="group" aria-label="Target distance">
+          <button type="button" data-target="moon" aria-pressed="false">Moon · 384,400 km</button>
+          <button type="button" data-target="mars" aria-pressed="false">Mars · 78.34×10^6 km</button>
+          <button type="button" data-target="betelgeuse" aria-pressed="false">Betelgeuse · 168.1 pc</button>
+          <button type="button" data-target="sgra" aria-pressed="false">Sgr A* · 8277 pc</button>
+          <button type="button" data-target="m87" aria-pressed="true">M87* · 16.8 Mpc</button>
+        </div>
+        <p class="field-error" id="calc-err" hidden>Baseline from 1 m to 20,000 km. Wavelength from 0.1 μm to 30 m. Dish from 5 cm to 500 m, or blank. Source diameter from 0 to about 1°.</p>
+      </div>
+    </div>
+    <div class="detail">
+      <p class="tier">Fringe spacing λ/B</p>
+      <h2 id="res-main">25.06 μas · 1.215 × 10^-10 rad</h2>
+      <p class="range" id="res-range">10700 km · 1.300 mm · 230.610 GHz</p>
+      <ul class="stats" id="calc-stats">
+        <li><span class="k">λ / B</span><span class="v">1.2150 × 10^-10 rad · 0.000025″ · 0.025 mas · 25.06 μas</span></li>
+        <li><span class="k">Rayleigh 1.22 λ/D</span><span class="v">27.261″ · 27261.33 mas</span></li>
+        <li><span class="k">Equivalent diameter</span><span class="v">10700 km</span></li>
+        <li><span class="k">D for 1.22 λ/D = λ/B</span><span class="v">13054 km</span></li>
+        <li><span class="k">Linear size at M87*</span><span class="v">421.0115 AU</span></li>
+        <li><span class="k">Frequency</span><span class="v">230.610 GHz</span></li>
+      </ul>
+      <p class="why" id="calc-why">EHT 2019: baselines toward M87* up to 10,700 km at 1.3 mm. θ = λ/B. Educational approximation. Not for research or safety use.</p>
+    </div>
+  </div>
+
+  <p class="band">Two-element fringes and visibility</p>
+  <div class="stage">
+    <div class="diagram">
+      <p class="hint">Two dishes, fringe spacing λ/B, and the uniform-disk visibility curve</p>
+      <div class="presets" id="view-toggle" role="group" aria-label="Drawing">
+        <button type="button" data-view="fringe" aria-pressed="true">Fringes and visibility</button>
+        <button type="button" data-view="uv" aria-pressed="false">Earth-rotation u-v tracks</button>
+      </div>
+      <div id="fringe-panel" class="panel-hide">
+        <canvas id="fringe-canvas" width="880" height="340" tabindex="0" role="img" aria-label="Two dishes on a baseline make interference fringes of spacing λ/B. Uniform-disk visibility falls as the source grows. Schematic, not a correlator."></canvas>
+        <ul class="legend" aria-label="Fringe drawing key">
+          <li><span class="swatch" aria-hidden="true"></span> Baseline B and visibility curve</li>
+          <li><span class="swatch line" aria-hidden="true"></span> Incoming wavefronts, schematic</li>
+          <li><span class="swatch dot" aria-hidden="true"></span> Current B φ / λ</li>
+        </ul>
+      </div>
+      <div id="uv-panel" class="panel-hide" hidden>
+        <canvas id="uv-canvas" width="880" height="280" tabindex="0" role="img" aria-label="Schematic Earth-rotation tracks in the u-v plane. Not a station layout."></canvas>
+        <div class="slider-row">
+          <label for="ha-slider">Hour angle</label>
+          <input type="range" id="ha-slider" min="5" max="100" step="1" value="35" aria-valuemin="5" aria-valuemax="100" aria-valuetext="hour-angle span 4.2 hours">
+        </div>
+        <p class="scale-note">As Earth rotates, a baseline traces an ellipse in the u-v plane. Longer tracks fill more of that ellipse. This drawing is a classroom ellipse, not a map of VLA, VLBA, or EHT stations.</p>
+      </div>
+      <div class="controls">
+        <div class="slider-row">
+          <label for="phi-num">Source φ</label>
+          <input type="range" id="phi-slider" min="0" max="1000" step="1" value="400" aria-valuemin="0" aria-valuemax="1000" aria-valuetext="source diameter">
+          <input type="text" class="num" id="phi-num" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" value="0.0420" aria-label="Uniform-disk angular diameter in milliarcseconds" aria-invalid="false">
+        </div>
+        <p class="scale-note" id="target-note">EHT 2019, 16.8 Mpc, ring 42 μas. Moon and Mars buttons load a fact-sheet angular diameter as a uniform disk, which is a classroom stand-in for those bodies.</p>
+        <p class="scale-note">V(B) = |2 J₁(π B φ / λ) / (π B φ / λ)|. Uniform-disk approximation. Unresolved means V ≈ 1. The first null is near B φ / λ ≈ 1.22.</p>
+      </div>
+    </div>
+    <div class="detail">
+      <p class="tier">Visibility amplitude</p>
+      <h2 id="vis-main">0.1312</h2>
+      <p class="range" id="vis-range">resolved · Bφ/λ = 1.6760</p>
+      <ul class="stats" id="vis-stats">
+        <li><span class="k">Visibility V</span><span class="v">0.1312</span></li>
+        <li><span class="k">B φ / λ</span><span class="v">1.6760</span></li>
+        <li><span class="k">Class</span><span class="v">resolved</span></li>
+        <li><span class="k">Source φ</span><span class="v">42.00 μas</span></li>
+        <li><span class="k">Target</span><span class="v">M87*</span></li>
+      </ul>
+      <p class="why" id="vis-why">Uniform-disk approximation. Educational approximation. Not for research or safety use.</p>
+    </div>
+  </div>
+
+  <p class="band">What interferometry does and does not do</p>
+  <div class="means">
+    <p><strong>It matches the angular resolution of a telescope of diameter B.</strong> The fringe spacing is λ/B. A filled dish of that diameter would have the same diffraction scale. Rayleigh’s single-dish limit on the <a href="/science/astronomy/telescope/">telescope</a> desk is 1.22 λ/D. Setting 1.22 λ/D equal to λ/B needs D = 1.22 B. The EHT opening numbers are 10,700 km for the λ/B match and 13,054 km for the Rayleigh match.</p>
+    <p><strong>It does not match the light-collecting area of that giant telescope.</strong> Four 8.2 m Unit Telescopes still collect like four 8.2 m mirrors. GRAVITY’s first-light paper quotes an equivalent 130 m diameter for resolution and a collecting area of 200 m². Sensitivity follows that area, the system temperature, and the bandwidth. Stretching B sharpens the fringe. It does not fill the missing mirror.</p>
+    <p><strong>It filters out structure larger than the shortest baseline.</strong> NRAO’s VLA summary says emission larger than the detectable range is simply invisible to the array, and that no later processing fully recovers those missing short spacings. A compact configuration, a large single dish, or a compact array of smaller antennas is how that information is put back. This page does not combine those datasets.</p>
+    <p><strong>λ/B is the classroom fringe spacing. Published beams use other conventions.</strong> CHARA prints 0.5 λ/B. GRAVITY first light prints λ/(2B) ≈ 1.7 mas at ~130 m. ALMA’s Cycle 13 table lists a guideline synthesized beam of 0.022″ to 0.025″ for C-10 at 230 GHz. The VLA OSS lists 0.33″ at C band and 0.043″ at Q band in A configuration. Those are facility figures. This desk still evaluates λ/B from the inputs on the sliders.</p>
+  </div>
+
+  <div class="myth">
+    <p class="tag">A common mix-up</p>
+    <h2>A longer baseline is not a bigger mirror</h2>
+    <p>VLBI records the wave at each station and correlates later. The longest EHT baselines toward M87* reached 10,700 km, comparable to the Earth. The array’s theoretical diffraction limit at 1.3 mm is ∼25 μas, and this page’s λ/B is 25.06 μas. The M87* ring is 42 ± 3 μas. The Sgr A* ring is 51.8 ± 2.3 μas. Both sit above that fringe scale, which is why an Earth-sized array can resolve them. The collecting area is still the sum of the dishes, including ALMA’s 12 m antennas when they join as a phased station.</p>
+  </div>
+
+  <p class="band">Glossary</p>
+  <dl class="glossary">
+    <div class="gloss"><dt>Baseline B</dt><dd>The distance between two antennas, projected toward the source. Longer B means finer fringes.</dd></div>
+    <div class="gloss"><dt>Fringe spacing λ/B</dt><dd>The angle between neighbouring interference maxima for a two-element interferometer. This desk uses that quotient as the nominal resolution.</dd></div>
+    <div class="gloss"><dt>Visibility V</dt><dd>The fringe contrast. A point source has V = 1. A uniform disk follows |2 J₁(x)/x| with x = π B φ / λ. Real sources are not uniform disks.</dd></div>
+    <div class="gloss"><dt>u-v plane</dt><dd>The Fourier plane of the sky. Each baseline is one sample. Earth rotation moves that sample along a track.</dd></div>
+    <div class="gloss gloss-wide"><dt>Aperture synthesis</dt><dd>Many baselines, and the turning Earth, fill more of the u-v plane. An inverse transform of those samples is an image. This desk draws the tracks and does not invert them.</dd></div>
+    <div class="gloss gloss-wide"><dt>Missing short spacings</dt><dd>The shortest baseline sets the largest scale the array measures. Larger emission is filtered out. Compact arrays and single dishes measure those scales.</dd></div>
+  </dl>
+
+  <div class="refs">
+    <h3>Sources</h3>
+    <ul>
+      <li><a href="https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlti/" rel="noopener" target="_blank">ESO — Very Large Telescope Interferometer</a> — Unit Telescopes: maximum 130 m baseline. Auxiliary Telescopes: maximum 200 m. The 130 m figure is the VLTI / GRAVITY preset.</li>
+      <li><a href="https://www.eso.org/public/teles-instr/paranal-observatory/vlt/vlt-instr/gravity/" rel="noopener" target="_blank">ESO — GRAVITY</a> — K-band 2.0–2.4 μm. Spatial resolution up to 3 milliarcseconds. Equivalent telescope up to 130 m in certain directions. Collecting area is the four telescopes, not a 130 m mirror.</li>
+      <li><a href="https://www.aanda.org/articles/aa/full_html/2017/06/aa30838-17/aa30838-17.html" rel="noopener" target="_blank">GRAVITY Collaboration 2017, A&amp;A 602, A94</a> — first light. Equivalent 130 m diameter angular resolution and collecting area 200 m². With B ~ 130 m they quote θ = λ / 2B ≈ 1.7 mas at Brγ. That λ/(2B) figure is not substituted for λ/B.</li>
+      <li><a href="https://chara.gsu.edu/instrumentation/chara-array" rel="noopener" target="_blank">CHARA Array — facility page</a> — six 1 m telescopes. Longest baseline E1–S1 = 330.66 m. The classroom preset uses 330 m and 1.65 μm. CHARA’s planning page prints 0.5 λ/B, 0.52 mas in H at 1.67 μm on 331 m.</li>
+      <li><a href="https://chara.gsu.edu/observers/planning-an-observation" rel="noopener" target="_blank">CHARA — planning an observation</a> — angular resolution given as 0.5 λ/B. 0.52 mas in H at 1.67 μm on the 331 m baseline.</li>
+      <li><a href="https://almascience.nrao.edu/documents-and-tools/cycle13/alma-proposers-guide" rel="noopener" target="_blank">ALMA Cycle 13 Proposer’s Guide</a> — C-10 maximum baseline 16.2 km. Band 6 representative frequency 230 GHz. Guideline resolution 0.022″ to 0.025″. The classroom preset uses 16 km and 1.3 mm. λ/B is 16.759 mas. The guideline beam is not substituted.</li>
+      <li><a href="https://science.nrao.edu/facilities/vla/docs/manuals/oss2026b/performance/resolution" rel="noopener" target="_blank">NRAO — VLA resolution, OSS</a> — A-configuration B_max = 36.4 km, B_min = 0.68 km. Synthesized beam 0.33″ at 6.0 GHz C band and 0.043″ at 45 GHz Q band, uniform weighting, full synthesis. Largest angular scale 8.9″ at C and 1.2″ at Q. The page also states that emission larger than that range is invisible to the array.</li>
+      <li><a href="https://public.nrao.edu/telescopes/vlba/" rel="noopener" target="_blank">NRAO — Very Long Baseline Array</a> — ten 25 m dishes. Maximum baseline 8,611 km, Mauna Kea to St. Croix. Resolution quoted 0.17–22 milliarcseconds across the receiver range.</li>
+      <li><a href="https://science.nrao.edu/facilities/vlba/docs/manuals/oss2026b/ang-res" rel="noopener" target="_blank">NRAO — VLBA angular resolution</a> — longest VLBA baseline 8,611 km. θ_HPBW ∼ 2063 × λ_cm / B_km mas. At 1.3 cm that formula is the λ/B scale used here.</li>
+      <li><a href="https://doi.org/10.3847/2041-8213/ab0ec7" rel="noopener" target="_blank">EHT Collaboration 2019, ApJL 875, L1</a> — M87* Paper I. Wavelength 1.3 mm. Baselines toward M87* from 160 m to 10,700 km. Theoretical diffraction-limit resolution ∼25 μas. Ring diameter 42 ± 3 μas.</li>
+      <li><a href="https://doi.org/10.3847/2041-8213/ab0c96" rel="noopener" target="_blank">EHT Collaboration 2019, ApJL 875, L2</a> — array and instrumentation. λ/D ≃ 25 μas at 1.3 mm on the longest baselines.</li>
+      <li><a href="https://doi.org/10.3847/2041-8213/ab1141" rel="noopener" target="_blank">EHT Collaboration 2019, ApJL 875, L6</a> — M87* Paper VI. Distance 16.8 Mpc, uncertainties +0.8 and −0.7. The same distance is on the <a href="/science/astronomy/black-holes/">black-holes</a> desk.</li>
+      <li><a href="https://doi.org/10.3847/2041-8213/ac6674" rel="noopener" target="_blank">EHT Collaboration 2022, ApJL 930, L12</a> — Sgr A* Paper I. Ring diameter 51.8 ± 2.3 μas.</li>
+      <li><a href="https://doi.org/10.1051/0004-6361/202142465" rel="noopener" target="_blank">GRAVITY Collaboration 2022, A&amp;A 657, L12</a> — R₀ = (8277 ± 9) pc. The Sgr A* distance button uses 8277 pc.</li>
+      <li><a href="https://doi.org/10.3847/1538-4357/abb8db" rel="noopener" target="_blank">Joyce et al. 2020, ApJ 902, 63</a> — Betelgeuse distance 168.1 (+27.5, −14.9) pc in Table 2, and 168 (+27, −15) pc in the abstract. Angular diameter 42.28 ± 0.43 mas. The button uses 168.1 pc.</li>
+      <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" rel="noopener" target="_blank">NASA NSSDCA — Moon Fact Sheet</a> — semimajor axis 0.3844 × 10^6 km.</li>
+      <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" rel="noopener" target="_blank">NASA NSSDCA — Mars Fact Sheet</a> — mean distance at opposition 78.34 × 10^6 km. The rounded 0.5 AU companion is not substituted.</li>
+      <li><a href="https://link.springer.com/book/10.1007/978-3-319-44431-4" rel="noopener" target="_blank">Thompson, Moran, and Swenson, Interferometry and Synthesis in Radio Astronomy</a> — the standard textbook for visibility, aperture synthesis, and VLBI. This desk uses the classroom λ/B and uniform-disk formulae, not a chapter-length treatment.</li>
+    </ul>
+  </div>
+  <p class="page-credit">Classroom interferometry desk. θ = λ/B. EHT at 10,700 km and 1.3 mm is 1.215 × 10^−10 rad, 25.06 μas. VLTI at 130 m and 2.2 μm is 3.491 mas. CHARA at 330 m and 1.65 μm is 1.031 mas. ALMA at 16 km and 1.3 mm is 16.759 mas. VLA A at 36.4 km is 339.997 mas at 6 cm and 39.666 mas at 0.7 cm. VLBA at 8,611 km and 1.3 cm is 0.311 mas. Uniform-disk visibility. Educational approximation. Not for research or safety use. Earthrise preview: NASA / Bill Anders (public domain).</p>
+
+  <p class="band">Keep going</p>
+  <div class="more">
+    <a href="/science/astronomy/telescope/"><p class="n">One aperture</p><h3>Telescope</h3><p>Rayleigh’s 1.22 λ/D and Dawes’s 116/D. A 200 mm classroom telescope at 550 nm is 0.692″. This desk replaces D with the baseline B.</p></a>
+    <a href="/science/astronomy/angular-size/"><p class="n">The angle</p><h3>Angular size</h3><p>δ = 2·arctan(d / 2D). The fringe spacing is an angle of that same kind, set by λ and B.</p></a>
+    <a href="/science/astronomy/seeing/"><p class="n">The air</p><h3>Seeing</h3><p>Fried’s r0 and a seeing disk of 0.98 λ/r0. Optical interferometers still fight that air. Radio VLBI mostly does not.</p></a>
+    <a href="/science/astronomy/black-holes/"><p class="n">The shadows</p><h3>Black holes</h3><p>Schwarzschild radii for Sgr A* and M87*. The EHT rings, 51.8 μas and 42 μas, are the angles this baseline is built to reach.</p></a>
+    <a href="/science/astronomy/21cm/"><p class="n">A radio line</p><h3>21 cm</h3><p>1420.405751768 MHz, which is 21.106114 cm. A VLA or VLBA baseline at that wavelength is the same λ/B arithmetic.</p></a>
+    <a href="/science/astronomy/direct-imaging/"><p class="n">The glare</p><h3>Direct imaging</h3><p>Planet–star contrast and an inner working angle of n·λ/D. An interferometer’s λ/B is a different n, and a different aperture.</p></a>
+  </div>
+
+  {% include footer.html %}
+</div>
+
+<div id="if-help-dialog" class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="if-help-title" hidden>
+  <div class="help-card">
+    <div class="help-head">
+      <h2 id="if-help-title">Interferometry desk</h2>
+      <button type="button" data-help-close>Close</button>
+    </div>
+    <p class="help-lead">A classroom λ/B, a uniform-disk visibility, and a schematic u-v track. Not a correlator.</p>
+    <h3>Resolution</h3>
+    <table>
+      <caption>Baseline and wavelength controls</caption>
+      <tbody>
+        <tr><th scope="row">Baseline B</th><td>Metres or kilometres. The slider is logarithmic from 1 m to 20,000 km. θ = λ/B.</td></tr>
+        <tr><th scope="row">Wavelength</th><td>μm for optical and infrared, mm for millimetre and sub-millimetre, cm for radio, or GHz. Frequency uses c = λν with c = 299792458 m/s.</td></tr>
+        <tr><th scope="row">Dish D</th><td>Optional. Rayleigh’s single-dish limit is 1.22 λ/D. Leave it blank to skip that comparison.</td></tr>
+        <tr><th scope="row">EHT opening</th><td>10,700 km and 1.3 mm. λ/B = 1.215 × 10^−10 rad, 25.06 μas. M87* ring 42 μas. Sgr A* ring 51.8 μas.</td></tr>
+        <tr><th scope="row">VLTI</th><td>130 m and 2.2 μm. λ/B = 3.491 mas. GRAVITY first light’s λ/(2B) ≈ 1.7 mas is cited and not substituted.</td></tr>
+        <tr><th scope="row">Linear size</th><td>The fringe angle times the selected distance. Moon 384,400 km. Mars mean opposition 78.34 × 10^6 km. Betelgeuse 168.1 pc. Sgr A* 8277 pc. M87* 16.8 Mpc.</td></tr>
+      </tbody>
+    </table>
+    <h3>Fringes</h3>
+    <table>
+      <caption>Visibility and u-v controls</caption>
+      <tbody>
+        <tr><th scope="row">Source φ</th><td>Uniform-disk diameter in milliarcseconds. Target buttons load a cited diameter when one is on this page.</td></tr>
+        <tr><th scope="row">Visibility</th><td>V = |2 J₁(π B φ / λ) / (π B φ / λ)|. Unresolved if V ≈ 1. First null near B φ / λ ≈ 1.22.</td></tr>
+        <tr><th scope="row">u-v tracks</th><td>A schematic ellipse that lengthens with hour angle. Not a station layout.</td></tr>
+      </tbody>
+    </table>
+    <h3>Keyboard and touch</h3>
+    <table>
+      <caption>Keyboard and touch</caption>
+      <tbody>
+        <tr><th scope="row">Buttons</th><td>Enter or Space selects. The pressed button is aria-pressed. Targets are at least 44 pixels on a side.</td></tr>
+        <tr><th scope="row">Phone</th><td>Below 900 pixels the long section row becomes a single Sections control. Open it for the same links. The site menu is the Menu button in the top bar.</td></tr>
+        <tr><th scope="row">This dialog</th><td>The question mark, or ?, opens it. Escape closes it. Tab stays inside until you close it. Click the dim page behind the card to close it.</td></tr>
+      </tbody>
+    </table>
+    <div class="help-foot"></div>
+  </div>
+</div>
+
+<script src="/science/astronomy/interferometry/interferometry.js"></script>
+<script src="/science/astronomy/interferometry/interferometry-page.js"></script>
+
+</body>
+</html>
