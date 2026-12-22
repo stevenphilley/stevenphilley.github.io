@@ -65,5 +65,6 @@ window.NH_TIME_GALLERY = {
   60: { unit: "hauterivian", note: "Amargasaurus on a Patagonian floodplain. At about 129 Ma on this chart, that date falls in the Hauterivian." },
   61: { unit: "selandian", note: "Titanoboa in a Paleocene swamp in what is now northern Colombia, about 60 Ma. On this chart that date falls in the Selandian, within the Paleocene epoch of the Paleogene." },
   62: { unit: "chattian", note: "Pelagornis sandersi off a South Carolina coast, about 25 Ma. The type comes from the Chandler Bridge Formation, which is late Oligocene (Chattian)." },
-  63: { unit: "late-pleistocene", note: "A giant short-faced bear (Arctodus simus) in a snowy North American parkland. The species ranged through much of the Pleistocene; the scene is placed in the Late Pleistocene." }
+  63: { unit: "late-pleistocene", note: "A giant short-faced bear (Arctodus simus) in a snowy North American parkland. The species ranged through much of the Pleistocene; the scene is placed in the Late Pleistocene." },
+  64: { unit: "serravallian", note: "A herd of Platybelodon on a misty Miocene marsh. The caption gives a broad range of roughly 15 to 4 Ma; like the earlier Platybelodon entry (#51), it is placed in the Serravallian of the Miocene epoch, within the Neogene period of the Cenozoic." }
 };
