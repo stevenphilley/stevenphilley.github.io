@@ -310,6 +310,50 @@
   .seg-btn:hover{color:var(--ink);}
   .seg-btn[aria-pressed="true"]{background:var(--accent); color:var(--base-2);}
 
+  /* ---- High scores ---- */
+  .hs-prompt{
+    display:none; margin-top:14px; align-items:center; gap:12px; flex-wrap:wrap;
+    animation:rise .5s ease both;
+  }
+  .hs-prompt.show{display:flex;}
+  .hs-prompt p{margin:0; font-style:italic; color:var(--ink-soft); font-size:15px;}
+  .hs-prompt form{display:flex; gap:10px; flex-wrap:wrap; align-items:center; flex:1 1 240px;}
+  .hs-prompt input{
+    flex:1 1 160px; min-width:0; font-family:"Newsreader",serif; font-size:16px;
+    color:var(--ink); background:var(--panel); border:1px solid var(--panel-line);
+    border-radius:10px; padding:9px 12px;
+  }
+  .hs-prompt input:focus{outline:none; border-color:var(--accent);}
+
+  .hs-card{
+    margin-top:22px; background:var(--panel); border:1px solid var(--panel-line);
+    border-radius:20px; padding:22px 22px 16px; backdrop-filter:blur(6px);
+  }
+  .hs-head{display:flex; justify-content:space-between; align-items:baseline;
+    gap:12px; flex-wrap:wrap; margin-bottom:6px;}
+  .hs-head h2{font-family:"Fraunces",serif; font-weight:500; font-size:18px; margin:0;
+    letter-spacing:-0.01em;}
+  .hs-note{margin:0 0 12px; color:var(--ink-soft); font-size:13.5px; font-style:italic;}
+  .hs-clear{font-family:"Newsreader",serif; font-size:13px; font-style:italic;
+    background:none; border:none; color:var(--ink-soft); cursor:pointer; padding:0;}
+  .hs-clear:hover{color:var(--ink);}
+  .hs-table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  .hs-table{width:100%; border-collapse:collapse; font-size:15px;}
+  .hs-table th{
+    font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:400; text-align:left; padding:8px 10px;
+    border-bottom:1px solid var(--panel-line);
+  }
+  .hs-table td{padding:9px 10px; border-bottom:1px solid var(--panel-line);
+    font-variant-numeric:tabular-nums;}
+  .hs-table td.hs-num, .hs-table th.hs-num{
+    text-align:right; font-family:"Spline Sans Mono",monospace; font-size:13.5px;
+  }
+  .hs-table td.hs-name{font-family:"Fraunces",serif;}
+  .hs-table tr.hs-new td{background:color-mix(in srgb, var(--accent) 16%, transparent);}
+  .hs-empty{margin:8px 0 4px; color:var(--ink-soft); font-style:italic; font-size:14px;}
+  .hs-empty[hidden]{display:none;}
+
   @media (max-width:560px){
     .panel{padding:22px 18px;}
     .key{min-width:26px; height:32px; font-size:11px; padding:0 3px;}
@@ -317,6 +361,12 @@
     .key .finger{display:none;}
     .beginner-cta{margin-left:0;}
     .stats{grid-template-columns:repeat(2,1fr);}
+    .hs-card{padding:18px 14px 12px;}
+    .hs-table{font-size:13.5px;}
+    .hs-table th, .hs-table td{padding:8px 7px;}
+    .hs-table td.hs-num, .hs-table th.hs-num{font-size:12.5px;}
+    .hs-table th:last-child, .hs-table td:last-child{white-space:nowrap; padding-left:10px;}
+    .hs-prompt form{flex:1 1 100%;}
   }
 </style>
 </head>
@@ -406,6 +456,38 @@
       <span id="share-status">Copy this link to share your result:</span>
       <input id="share-url" readonly onclick="this.select()">
     </div>
+
+    <div class="hs-prompt" id="hs-prompt">
+      <p id="hs-prompt-text">That run made the top 25. Add a name:</p>
+      <form id="hs-form">
+        <input id="hs-name" name="name" maxlength="20" autocomplete="nickname"
+          spellcheck="false" placeholder="Your name" aria-label="Name for this high score">
+        <button class="btn primary" type="submit">Save</button>
+      </form>
+    </div>
+
+    <section class="hs-card" id="hs-card" aria-labelledby="hs-title">
+      <div class="hs-head">
+        <h2 id="hs-title">High Scores</h2>
+        <button type="button" class="hs-clear" id="hs-clear">Clear scores</button>
+      </div>
+      <p class="hs-note">Scores are saved in this browser.</p>
+      <div class="hs-table-wrap">
+        <table class="hs-table">
+          <thead>
+            <tr>
+              <th class="hs-num">#</th>
+              <th>Name</th>
+              <th class="hs-num">WPM</th>
+              <th class="hs-num">Accuracy</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="hs-body"></tbody>
+        </table>
+      </div>
+      <p class="hs-empty" id="hs-empty">No scores yet — finish a passage to add one.</p>
+    </section>
   </div>
 
 <script>
@@ -693,6 +775,9 @@
   ];
 
   const LS_KEY = 'sp-stilltype-lessons';
+  const HS_KEY = 'typingTutorHighScores';
+  const HS_MAX = 25;
+  const HS_NAME_MAX = 20;
 
   // ---- State ----
   let mode = 'free'; // 'free' | 'lessons'
@@ -712,6 +797,8 @@
   let showFingerHints = true;
   let lessonDrillIdx = -1;
   let pendingUnlock = false;
+  let pendingHighScore = null;
+  let highlightedScoreId = null;
 
   const passageEl = document.getElementById('passage');
   const hintText   = document.getElementById('hint-text');
@@ -736,6 +823,12 @@
   const kbWrap = document.getElementById('kb-wrap');
   const kbEl = document.getElementById('keyboard');
   const kbToggle = document.getElementById('kb-toggle');
+  const hsPrompt = document.getElementById('hs-prompt');
+  const hsForm = document.getElementById('hs-form');
+  const hsName = document.getElementById('hs-name');
+  const hsBody = document.getElementById('hs-body');
+  const hsEmpty = document.getElementById('hs-empty');
+  const hsClear = document.getElementById('hs-clear');
 
   function loadProgress(){
     try{
@@ -756,6 +849,143 @@
         unlockedThrough, lessonIndex, completed, showKb, showFingerHints, mode
       }));
     }catch(e){}
+  }
+
+  // ---- High scores (one shared list for lessons and free practice) ----
+  function compareHighScores(a, b){
+    if (b.wpm !== a.wpm) return b.wpm - a.wpm;
+    if (b.acc !== a.acc) return b.acc - a.acc;
+    return (b.at || 0) - (a.at || 0);
+  }
+
+  function sanitizeHighScore(raw){
+    if (!raw || typeof raw !== 'object') return null;
+    const wpm = Number(raw.wpm);
+    const acc = Number(raw.acc);
+    if (!isFinite(wpm) || !isFinite(acc)) return null;
+    let name = typeof raw.name === 'string' ? raw.name.trim().slice(0, HS_NAME_MAX) : '';
+    if (!name) name = 'Anonymous';
+    const at = Number(raw.at);
+    const id = (typeof raw.id === 'string' && raw.id) ? raw.id : ('hs-' + (isFinite(at) ? at : Date.now()));
+    return {
+      id: id,
+      name: name,
+      wpm: Math.max(0, Math.round(wpm)),
+      acc: Math.max(0, Math.min(100, Math.round(acc))),
+      at: isFinite(at) ? at : 0
+    };
+  }
+
+  function loadHighScores(){
+    try{
+      const raw = localStorage.getItem(HS_KEY);
+      if (!raw) return [];
+      const data = JSON.parse(raw);
+      if (!Array.isArray(data)) return [];
+      return data.map(sanitizeHighScore).filter(Boolean).sort(compareHighScores).slice(0, HS_MAX);
+    }catch(e){
+      return [];
+    }
+  }
+
+  function saveHighScores(list){
+    try{
+      localStorage.setItem(HS_KEY, JSON.stringify(list.slice(0, HS_MAX)));
+    }catch(e){}
+  }
+
+  function highScoreQualifies(wpm, acc){
+    if (!isFinite(wpm) || wpm < 0) return false;
+    const list = loadHighScores();
+    if (list.length < HS_MAX) return true;
+    const last = list[list.length - 1];
+    if (wpm > last.wpm) return true;
+    if (wpm === last.wpm && acc > last.acc) return true;
+    return false;
+  }
+
+  function formatScoreDate(at){
+    if (!at) return '—';
+    try{
+      return new Date(at).toLocaleDateString(undefined, { year:'numeric', month:'short', day:'numeric' });
+    }catch(e){
+      return '—';
+    }
+  }
+
+  function renderHighScores(){
+    const list = loadHighScores();
+    hsBody.textContent = '';
+    list.forEach((row, i)=>{
+      const tr = document.createElement('tr');
+      if (highlightedScoreId && row.id === highlightedScoreId) tr.className = 'hs-new';
+      const rank = document.createElement('td');
+      rank.className = 'hs-num';
+      rank.textContent = String(i + 1);
+      const name = document.createElement('td');
+      name.className = 'hs-name';
+      name.textContent = row.name;
+      const wpm = document.createElement('td');
+      wpm.className = 'hs-num';
+      wpm.textContent = String(row.wpm);
+      const acc = document.createElement('td');
+      acc.className = 'hs-num';
+      acc.textContent = row.acc + '%';
+      const date = document.createElement('td');
+      date.textContent = formatScoreDate(row.at);
+      tr.appendChild(rank);
+      tr.appendChild(name);
+      tr.appendChild(wpm);
+      tr.appendChild(acc);
+      tr.appendChild(date);
+      hsBody.appendChild(tr);
+    });
+    hsEmpty.hidden = list.length > 0;
+  }
+
+  function hideHighScorePrompt(){
+    pendingHighScore = null;
+    hsPrompt.classList.remove('show');
+    hsName.value = '';
+  }
+
+  function maybeOfferHighScore(wpm, acc){
+    if (!highScoreQualifies(wpm, acc)){
+      hideHighScorePrompt();
+      return;
+    }
+    pendingHighScore = { wpm: wpm, acc: acc };
+    hsPrompt.classList.add('show');
+    hsName.value = '';
+    try{ hsName.focus(); }catch(e){}
+  }
+
+  function savePendingHighScore(){
+    if (!pendingHighScore) return;
+    let name = (hsName.value || '').trim().slice(0, HS_NAME_MAX);
+    if (!name) name = 'Anonymous';
+    const entry = {
+      id: 'hs-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+      name: name,
+      wpm: pendingHighScore.wpm,
+      acc: pendingHighScore.acc,
+      at: Date.now()
+    };
+    const list = loadHighScores();
+    list.push(entry);
+    list.sort(compareHighScores);
+    saveHighScores(list.slice(0, HS_MAX));
+    highlightedScoreId = entry.id;
+    hideHighScorePrompt();
+    renderHighScores();
+  }
+
+  function clearHighScores(){
+    if (!confirm('Clear all high scores saved in this browser?')) return;
+    try{ localStorage.removeItem(HS_KEY); }catch(e){}
+    highlightedScoreId = null;
+    hideHighScorePrompt();
+    renderHighScores();
   }
 
   // ---- Keyboard guide ----
@@ -984,6 +1214,7 @@
     document.getElementById('restart').textContent = 'Restart this passage';
     shareBtn.style.display = 'none';
     shareBox.classList.remove('show');
+    hideHighScorePrompt();
     if (!opts.keepUrl) cleanURL();
     renderPassage();
     if (opts.lesson){
@@ -1062,6 +1293,7 @@
   let typedWrong = {};
 
   function onKey(e){
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
     if (finished) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
 
@@ -1151,9 +1383,10 @@
     updateStats();
     const el = elapsed();
     const mins = el/60;
-    const netWpm = Math.round((correctSoFar()/5)/mins);
+    const netWpm = mins > 0 ? Math.round((correctSoFar()/5)/mins) : 0;
     const peak = Math.round(peakWpm());
     const m = mistakeCount();
+    const acc = currentAccuracy();
     if (mode === 'lessons'){
       evaluateLessonFinish();
     } else {
@@ -1161,6 +1394,7 @@
       shareBtn.style.display = '';
       shareBox.classList.remove('show');
     }
+    maybeOfferHighScore(netWpm, acc);
     revealChart();
   }
 
@@ -1410,6 +1644,12 @@
   document.getElementById('next').addEventListener('click', pickNew);
   shareBtn.addEventListener('click', doShare);
 
+  hsForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    savePendingHighScore();
+  });
+  hsClear.addEventListener('click', clearHighScores);
+
   segBtns.forEach(b=> b.addEventListener('click', ()=>{
     setDifficulty(+b.dataset.diff);
     pickNew();
@@ -1442,6 +1682,7 @@
   loadProgress();
   buildKeyboard();
   updateKbVisibility();
+  renderHighScores();
 
   if (!initFromQuery()){
     if (mode === 'lessons'){
